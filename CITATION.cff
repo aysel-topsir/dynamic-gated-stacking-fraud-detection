@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Dynamic Gated Stacking Framework for Simulated Depreciation Expense Manipulation Detection"
+type: software
+version: 1.0.0
+authors:
+  - family-names: "Topşır"
+    given-names: "Aysel"
+  - family-names: "Ağraz"
+    given-names: "Melih"
+  - family-names: "Çebi"
+    given-names: "Selçuk"
+repository-code: "https://github.com/aysel-topsir/dynamic-gated-stacking-fraud-detection"
+license: MIT
