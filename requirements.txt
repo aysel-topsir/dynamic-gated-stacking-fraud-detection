@@ -1,0 +1,18 @@
+# Core scientific computing
+numpy
+pandas
+scipy
+
+# Machine learning
+scikit-learn==1.6.1
+xgboost==3.4.1
+tabpfn==10.3.0
+torch
+
+# Visualization and reporting
+matplotlib
+openpyxl
+
+# Notebook environment
+ipython
+jupyter
