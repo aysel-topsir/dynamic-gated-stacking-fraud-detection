@@ -61,7 +61,7 @@ pip install -r requirements.txt
 
 Consult notebook-specific paths and configurations. Downstream notebooks may require intermediate outputs and additional dependencies. The supplied numerical workbooks permit inspection of results without rerunning every model.
 
-The adapted notebooks have not been independently rerun end-to-end. This V2 repository is a work in progress: additional dependencies, complete manipulation records, complementary matched-pair controlled classification and negative-control materials remain pending. Full computational reproducibility is not yet claimed.
+The adapted notebooks have not been independently rerun end-to-end. The repository provides the currently shared experimental materials. Full computational reproducibility has not been independently verified.
 
 ## Interpretation and limitations
 
