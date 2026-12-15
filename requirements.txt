@@ -2,12 +2,17 @@
 numpy
 pandas
 scipy
+numba
+statsmodels
 
 # Machine learning
 scikit-learn==1.6.1
 xgboost==3.4.1
 tabpfn==10.3.0
 torch
+huggingface-hub
+imbalanced-learn
+DESlib
 
 # Visualization and reporting
 matplotlib
