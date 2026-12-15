@@ -1,0 +1,451 @@
+Row_ID,Dataset_Name,Class,Original_Company_Group,Validation_Group
+0,2022 ACISELSAN,1,aciselsan,aciselsan
+1,2022 ADEL KALEM,1,adel kalem,adel kalem
+2,2022 ADESE GAYRİMENKUL,1,adese gayrimenkul,adese gayrimenkul
+3,2022 ALARKO CARRIER,1,alarko carrier,alarko carrier
+4,2022 ALARKO GAYRİMENKUL,1,alarko gayrimenkul,alarko gayrimenkul
+5,2022 ALKİM ALKALİ,1,alkim alkali,alkim alkali
+6,2022 ALKİM KAĞIT,1,alkim kagit,alkim kagit
+7,2022 ALTIN YUNUS,1,altin yunus,altin yunus
+8,2022 ARÇELİK,1,arcelik,arcelik
+9,2022 ATP TİCARİ,1,atp ticari,atp ticari
+10,2022 AVRASYA GAYRİMENKUL,1,avrasya gayrimenkul,avrasya gayrimenkul
+11,2022 AVRASYA PETROL,1,avrasya petrol,avrasya petrol
+12,2022 AYGAZ,1,aygaz,aygaz
+13,2022 BATISÖKE,1,batisoke,batisoke
+14,2022 BİRLİK MENSUCAT,1,birlik mensucat,birlik mensucat
+15,2022 BİZİM TOPTAN,1,bizim toptan,birlesim muhendislik
+16,2022 BMS BİRLEŞİK,1,bms birlesik,bms birlesik
+17,2022 BMS ÇELİK,1,bms celik,bms celik
+18,2022 BOĞAZİÇİ BETON,1,bogazici beton,bogazici beton
+19,2022 BORUSAN,1,borusan,borusan
+20,2022 BOSCH FREN,1,bosch fren,bosch fren
+21,2022 CASA EMTİA,1,casa emtia,casa emtia
+22,2022 ÇEMAŞ DÖKÜM,1,cemas dokum,cemas dokum
+23,2022 ÇEMTAŞ ÇELİK,1,cemtas celik,cemtas celik
+24,2022 DAGİ GİYİM,1,dagi giyim,dagi giyim
+25,2022 DATAGATE,1,datagate,datagate
+26,2022 DEMİSAŞ DÖKÜM,1,demisas dokum,demisas dokum
+27,2022 DOĞAN BURDA,1,dogan burda,dogan burda
+28,2022 DOĞUSAN BORU,1,dogusan boru,dogusan boru
+29,2022 EDİP GAYRİMENKUL,1,edip gayrimenkul,edip gayrimenkul
+30,2022 EGE PROFİL,1,ege profil,ege profil
+31,2022 EGE SERAMİK,1,ege seramik,ege seramik
+32,2022 EMLAK KONUT,1,emlak konut,emlak konut
+33,2022 ENEJİSA ENERJİ,1,enejisa enerji,enejisa enerji
+34,2022 ENKA İNŞAAT,1,enka insaat,enka insaat
+35,2022 ENSARİ GIDA,1,ensari gida,ensari gida
+36,2022 ERSAN ALIŞVERİŞ,1,ersan alisveris,ersan alisveris
+37,2022 ERSU MEYVE,1,ersu meyve,ersu meyve
+38,2022 FORMET METAL,1,formet metal,formet metal
+39,2022 GEDİZ AMBALAJ,1,gediz ambalaj,gediz ambalaj
+40,2022 GİRİŞİM ELEKTRİK,1,girisim elektrik,girisim elektrik
+41,2022 GİRİŞİM HOLDİNG,1,girisim holding,girisim holding
+42,2022 GÖLTAŞ GÖLLER,1,goltas goller,goltas goller
+43,2022 HUN YENİLENEBİLİR,1,hun yenilenebilir,hun yenilenebilir
+44,2022 IŞIKLAR ENERJİ,1,isiklar enerji,isiklar enerji
+45,2022 İHLAS GAZATECİLİK,1,ihlas gazatecilik,ihlas gazatecilik
+46,2022 KALEKİM KİMYEVİ,1,kalekim kimyevi,kalekim kimyevi
+47,2022 KARDEMİR KARABÜK,1,kardemir karabuk,kalekim kimyevi
+48,2022 KOÇ HOLDİNG,1,koc holding,koc holding
+49,2022 KÜTAHYA ŞEKER,1,kutahya seker,kutahya seker
+50,EFOR ÇAY,1,efor cay,efor cay
+51,EKİZ KİMYA ,1,ekiz kimya,ekiz kimya
+52,EKSUN GIDA ,1,eksun gida,eksun gida
+53,ELITE NATUREL,1,elite naturel,elite naturel
+54,ETİLER GIDA ,1,etiler gida,etiler gida
+55,EURO KAPİTAL,1,euro kapital,euro kapital
+56,EURO MENKUL,1,euro menkul,euro menkul
+57,EURO TREND,1,euro trend,euro trend
+58,EUROPOWER ENERJİ ,1,europower enerji,europower enerji
+59,FORTE BİLGİ İLETİŞİM,1,forte bilgi iletisim,forte bilgi iletisim
+60,FRİGO PAK GIDA,1,frigo pak gida,frigo pak gida
+61,GEDİZ AMBALAJ,1,gediz ambalaj,gediz ambalaj
+62,GEZİNOMİ,1,gezinomi,gezinomi
+63,GIPTA OFİS,1,gipta ofis,gipta ofis
+64,GIRISIM ELEKTRİK ,1,girisim elektrik,girisim elektrik
+65,GÜNDOĞDU GIDA ,1,gundogdu gida,gundogdu gida
+66,HEDEF GİRİŞİM,1,hedef girisim,hedef girisim
+67,HEDEF HOLDİNG,1,hedef holding,hedef holding
+68,HUN YENİLENEBİLİR ENERJİ,1,hun yenilenebilir enerji,hun yenilenebilir enerji
+69,ICU GİRİŞİM ,1,icu girisim,icu girisim
+70,IHLAS EV ALETLERİ,1,ihlas ev aletleri,ihlas ev aletleri
+71,IHLAS GAYRİMENKUL,1,ihlas gayrimenkul,ihlas gayrimenkul
+72,IHLAS GAZETECİLİK,1,ihlas gazetecilik,ihlas gazetecilik
+73,IHLAS HABER AJANS ,1,ihlas haber ajans,ihlas haber ajans
+74,IHLAS HOLDİNG,1,ihlas holding,ihlas holding
+75,IHLAS YAYIN,1,ihlas yayin,ihlas yayin
+76,IZ YATIRIM HOLDİNG,1,iz yatirim holding,iz yatirim holding
+77,İZDEMİR ENERJİ,1,izdemir enerji,izdemir enerji
+78,İZMİR FIRÇA,1,izmir firca,izmir firca
+79,JANTSA JANT,1,jantsa jant,jantsa jant
+80,KARSU TEKSTİL,1,karsu tekstil,karsu tekstil
+81,KARTONSAN KARTON ,1,kartonsan karton,kartonsan karton
+82,KATMERCİLER ARAÇ,1,katmerciler arac,katmerciler arac
+83,KERVANSARAY YATIRIM,1,kervansaray yatirim,kervansaray yatirim
+84,KIRAÇ GALVANİZ,1,kirac galvaniz,kirac galvaniz
+85,KONYA KAĞIT SANAYİ,1,konya kagit sanayi,konya kagit sanayi
+86,KRİSTAL KOLA,1,kristal kola,kristal kola
+87,KÜTAHYA PORSELEN,1,kutahya porselen,kutahya porselen
+88,KUVVA GIDA,1,kuvva gida,kuvva gida
+89,KUZEY BORU,1,kuzey boru,kuzey boru
+90,LDR TURİZM,1,ldr turizm,ldr turizm
+91,LİNK BİLGİSAYAR,1,link bilgisayar,link bilgisayar
+92,LÜKS KADİFE,1,luks kadife,luks kadife
+93,MAKİM MAKİNA,1,makim makina,makim makina
+94,MARTI GAYRİMENKUL,1,marti gayrimenkul,marti gayrimenkul
+95,MARTI OTEL,1,marti otel,marti otel
+96,MATRİKS FİNANSAL,1,matriks finansal,matriks finansal
+97,MEGA METAL SANAYİ,1,mega metal sanayi,mega metal sanayi
+98,METEMTUR YATIRIM,1,metemtur yatirim,metemtur yatirim
+99,MONDI TURKEY,1,mondi turkey,mondi turkey
+100,NASMED,1,nasmed,nasmed
+101,ORÇAY,1,orcay,orcay
+102,OTTO HOLDİNG,1,otto holding,otto holding
+103,OYLUM SINAİ,1,oylum sinai,oylum sinai
+104,ÖZYAŞAR TEL VE GALVANİZ,1,ozyasar tel ve galvaniz,ozyasar tel ve galvaniz
+105,PANELSAN ÇATI,1,panelsan cati,panelsan cati
+106,PAPİLON SAVUNMA,1,papilon savunma,papilon savunma
+107,PASİFİK EUROSIA,1,pasifik eurosia,pasifik eurosia
+108,PASİFİK GAYRİMENKUL,1,pasifik gayrimenkul,pasifik gayrimenkul
+109,PASİFİK TEKNOLOJİ,1,pasifik teknoloji,pasifik teknoloji
+110,PETROKENT,1,petrokent,petrokent
+111,PRİZMA PRES,1,prizma pres,prizma pres
+112,Q YATIRIM,1,q yatirim,q yatirim
+113,QUA GRANİTE,1,qua granite,qua granite
+114,RODRİGO,1,rodrigo,rodrigo
+115,SAFKAR EGE,1,safkar ege,safkar ege
+116,SARKUYSAN,1,sarkuysan,sarkuysan
+117,SAY YENİLENEBİLİR,1,say yenilenebilir,say yenilenebilir
+118,SDT UZAY,1,sdt uzay,sdt uzay
+119,SEĞMEN KARDEŞLER,1,segmen kardesler,segmen kardesler
+120,SKYALP,1,skyalp,skyalp
+121,SMARTİKS,1,smartiks,smartiks
+122,SONMEZ PAMUKLU,1,sonmez pamuklu,sonmez pamuklu
+123,SUN TEKSTİL,1,sun tekstil,sun tekstil
+124,TAPDİ OKSİJEN,1,tapdi oksijen,tapdi oksijen
+125,TATLIPINAR ENERJİ,1,tatlipinar enerji,tatlipinar enerji
+126,TEK ART,1,tek art,tek art
+127,TEMAPOL POLİMER,1,temapol polimer,temapol polimer
+128,TREND GAYRİMENKUL,1,trend gayrimenkul,trend gayrimenkul
+129,TUĞÇELİK ALÜMİNYUM,1,tugcelik aluminyum,tugcelik aluminyum
+130,TUKAŞ GIDA,1,tukas gida,tukas gida
+131,TURK İLAÇ,1,turk ilac,turk ilac
+132,ULAŞLAR TURİZM,1,ulaslar turizm,ulaslar turizm
+133,UŞAK SERAMİK,1,usak seramik,usak seramik
+134,VBT YAZILIM,1,vbt yazilim,vbt yazilim
+135,VERA KONSEPT,1,vera konsept,vera konsept
+136,YAPRAK SÜT ,1,yaprak sut,yaprak sut
+137,YİĞİT AKÜ,1,yigit aku,yigit aku
+138,YÜKSELEN ÇELİK,1,yukselen celik,yukselen celik
+139,ZEDUR ENERJİ,1,zedur enerji,zedur enerji
+140,2023-BİEN YAPI,1,bien yapi,bien yapi
+141,2023-BİOTREND,1,biotrend,biotrend
+142,2023-BİRLİK MENSUCAT,1,birlik mensucat,birlik mensucat
+143,2023-BÜLBÜLOĞLU,1,bulbuloglu,bulbuloglu
+144,2023-BURÇELİK BURSA,1,burcelik bursa,burcelik bursa
+145,2023-BÜYÜK ŞEFLER,1,buyuk sefler,buyuk sefler
+146,2023-ÇALIK DENİM,1,calik denim,calik denim
+147,2023-CONSUS ENERJİ,1,consus enerji,consus enerji
+148,2023-COSMOS YATIRIM,1,cosmos yatirim,cosmos yatirim
+149,2023-CVK MADEN,1,cvk maden,cvk maden
+150,2023- A.V.O.D,0,a v o d,a v o d
+151,2023-ADESE GAYRİMENKUL,0,adese gayrimenkul,adese gayrimenkul
+152,2023-AHLATCI DOĞAL GAZ,0,ahlatci dogal gaz,ahlatci dogal gaz
+153,2023- AKÇA KİMYEVİ MAD.,0,akca kimyevi mad,akca kimyevi mad
+154,2023- AKFEN YENİLENEBİLİR,0,akfen yenilenebilir,akfen yenilenebilir
+155,2023- AKIN TEKSTİL,0,akin tekstil,akin tekstil
+156,2023- AKSA ENERJİ,0,aksa enerji,aksa enerji
+157,2023-ALORKO HOLDİNG,0,alorko holding,alorko holding
+158,2023- ALKİM ALKALİ KİMYA,0,alkim alkali kimya,alkim alkali kimya
+159,2023- ANEL ELEKTRİK,0,anel elektrik,anel elektrik
+160,2023- ARD GRUP,0,ard grup,ard grup
+161,2023-ARSAN TEKSTİL,0,arsan tekstil,arsan tekstil
+162,2023-ASELSAN ELEKTRONİK,0,aselsan elektronik,aselsan elektronik
+163,2023- ASTOR ENERJİ,0,astor enerji,astor enerji
+164,2023- ATAKULE GYO,0,atakule gyo,atakule gyo
+165,2023- ATLANTİS YATIRIM,0,atlantis yatirim,atlantis yatirim
+166,2023- AVRUPA YATIRIM,0,avrupa yatirim,avrupa yatirim
+167,2023-AYDEM YENILENEBILIR,0,aydem yenilenebilir,aydem yenilenebilir
+168,2023-AYEN ENERJI,0,ayen enerji,ayen enerji
+169,2023-BAGFAS BANDIRMA,0,bagfas bandirma,bagfas bandirma
+170,2023-BAK AMBALAJ,0,bak ambalaj,bak ambalaj
+171,2023-BATICIM BATI,0,baticim bati,baticim bati
+172,2023-BAYDONER,0,baydoner,baydoner
+173,2023-BERA HOLDING,0,bera holding,bera holding
+174,2023-BERKOSAN YALITIM,0,berkosan yalitim,berkosan yalitim
+175,A.V.O.D,0,a v o d,a v o d
+176,ADRA GAYRİMENKUL,0,adra gayrimenkul,adra gayrimenkul
+177,AKÇA KİMYEVİ,0,akca kimyevi,akca kimyevi
+178,AKDENİZ YATIRIM,0,akdeniz yatirim,akdeniz yatirim
+179,AKSU ENERJİ,0,aksu enerji,aksu enerji
+180,ALFA SOLAR ,0,alfa solar,alfa solar
+181,ALVES KABLO,0,alves kablo,alves kablo
+182,ARSAN TEKSTİL,0,arsan tekstil,arsan tekstil
+183,ARTEMİS HALI,0,artemis hali,artemis hali
+184,BAGFAS FİNANSAL ,0,bagfas finansal,bagfas finansal
+185,BAHADIR BDR,0,bahadir bdr,bahadir bdr
+186,BAYRAK BDR,0,bayrak bdr,bayrak bdr
+187,BERA HOLDİNG,0,bera holding,bera holding
+188,BİEN YAPI ÜRÜNLERİ,0,bien yapi urunleri,bien yapi urunleri
+189,BİRKO BİRLEŞİK,0,birko birlesik,birko birlesik
+190,BMS BİRLEŞİK,0,bms birlesik,bms birlesik
+191,BOĞAZİÇİ BETON,0,bogazici beton,bogazici beton
+192,BURSA ÇİMENTO,0,bursa cimento,bursa cimento
+193,ÇEMTAŞ ÇELİK,0,cemtas celik,cemtas celik
+194,CVK MADEN,0,cvk maden,cvk maden
+195,DATAGATE BİLGİSAYAR,0,datagate bilgisayar,datagate bilgisayar
+196,DENGE YATIRIM HOLDİNG,0,denge yatirim holding,denge yatirim holding
+197,DESA DERİ,0,desa deri,desa deri
+198,DOFER YAPI MALZEMELERİ,0,dofer yapi malzemeleri,dofer yapi malzemeleri
+199,E-DATA,0,e data,e data
+200,2023-HEKTAŞ TİCARET,0,hektas ticaret,hektas ticaret
+201,2023-HİDROPAR,0,hidropar,hidropar
+202,2023-HÜRRİYET GAZETE,0,hurriyet gazete,hurriyet gazete
+203,2023-ICU GİRİŞİM,0,icu girisim,icu girisim
+204,2023-İHLAS EV ALETLERİ,0,ihlas ev aletleri,ihlas ev aletleri
+205,2023-İHLAS GAYRİMENKUL,0,ihlas gayrimenkul,ihlas gayrimenkul
+206,2023-İHLAS HOLDİNG,0,ihlas holding,ihlas holding
+207,2023-İHLAS YAYIN HOLDİİNG,0,ihlas yayin holdiing,ihlas yayin holdiing
+208,2023-İNDEKS BİLGİSAYAR,0,indeks bilgisayar,indeks bilgisayar
+209,2023-INGRAM,0,ingram,ingram
+210,2023-IŞIK PLASTİK,0,isik plastik,isik plastik
+211,2023-IŞIKLAR ENERJİ,0,isiklar enerji,isiklar enerji
+212,2023-İZDEMİR ENERJİ,0,izdemir enerji,izdemir enerji
+213,2023-İZMİR DEMİR,0,izmir demir,izmir demir
+214,2023-İZMİR FIRÇA,0,izmir firca,izmir firca
+215,2023-KAFEİN YAZILIM,0,kafein yazilim,kafein yazilim
+216,2023-KALESERAMİK,0,kaleseramik,kaleseramik
+217,2023-KARTONSAN,0,kartonsan,kartonsan
+218,2023-KAYSERİ ŞEKER,0,kayseri seker,kayseri seker
+219,2023-KEREVİTAŞ,0,kerevitas,kerevitas
+220,2023-KERVAN GIDA,0,kervan gida,kervan gida
+221,2023-KİLER HOLDİNG,0,kiler holding,kiler holding
+222,2023-KOLEKSİYON MOBİLYA,0,koleksiyon mobilya,koleksiyon mobilya
+223,2023-KONFRUT,0,konfrut,konfrut
+224,2023-KONTROLMATİK,0,kontrolmatik,kontrolmatik
+225,2023-KORAY GAYRİMENKUL,0,koray gayrimenkul,koray gayrimenkul
+226,2023-KORTEKS MENKUL,0,korteks menkul,korteks menkul
+227,2023-KRON TEKNOLOJİ,0,kron teknoloji,kron teknoloji
+228,2023-KÜTAHYA PORSELEN,0,kutahya porselen,kutahya porselen
+229,2023-KUVVA GIDA,0,kuvva gida,kuvva gida
+230,2023-KUYAŞ YATIRIM,0,kuyas yatirim,kuyas yatirim
+231,2023-LOKMAN HEKİM,0,lokman hekim,lokman hekim
+232,2023-LÜKS KADİFE,0,luks kadife,luks kadife
+233,2023-MARGÜN ENERJİ,0,margun enerji,margun enerji
+234,2023-MARKA MAĞAZACILIK,0,marka magazacilik,marka magazacilik
+235,2023-MARKA YATIRIM,0,marka yatirim,marka yatirim
+236,2023-MAVİ GİYİM,0,mavi giyim,mavi giyim
+237,2023-MEGA POLİETİ,0,mega polieti,mega polieti
+238,2023-MEKSA YATIRIM,0,meksa yatirim,meksa yatirim
+239,2023-MEPET METRO,0,mepet metro,mepet metro
+240,2023-MERCAN KİMYA,0,mercan kimya,mercan kimya
+241,2023-MOBİLTEL İLETİŞİM,0,mobiltel iletisim,mobiltel iletisim
+242,2023-MONDİ TURKEY,0,mondi turkey,mondi turkey
+243,2023-NASMED,0,nasmed,nasmed
+244,2023-NATUREL YENİLENEBİLİR,0,naturel yenilenebilir,naturel yenilenebilir
+245,2023-NET HOLDİNG,0,net holding,net holding
+246,2023-NETAŞ TELEKOM,0,netas telekom,netas telekom
+247,2023-NUH ÇİMENTO,0,nuh cimento,nuh cimento
+248,2023-NUROL HOLDİNG,0,nurol holding,nurol holding
+249,2023-NUROL İNŞAAT,0,nurol insaat,nurol insaat
+250,2023-OBASE BİLGİSAYAR,0,obase bilgisayar,obase bilgisayar
+251,2023-ODAŞ ELEKTRİK,0,odas elektrik,odas elektrik
+252,2023-OFİS YEM,0,ofis yem,ofis yem
+253,2023-ORGE ENERJİ,0,orge enerji,orge enerji
+254,2023-OYAK ÇİMENTO,0,oyak cimento,oyak cimento
+255,2023-ÖZAK GAYRİMENKUL,0,ozak gayrimenkul,ozak gayrimenkul
+256,2023-ÖZERDEN AMBALAJ,0,ozerden ambalaj,ozerden ambalaj
+257,2023-ÖZSU BALIK,0,ozsu balik,ozsu balik
+258,2023-PAMEL YENİLENEBİLİR,0,pamel yenilenebilir,pamel yenilenebilir
+259,2023-PAPİLON SAVUNMA,0,papilon savunma,papilon savunma
+260,2023-PARK ELEKTRİK,0,park elektrik,park elektrik
+261,2023-PARSAN MAKİNA,0,parsan makina,parsan makina
+262,2023-PC İLETİŞİM,0,pc iletisim,pc iletisim
+263,2023-PEKER GAYRİMENKUL,0,peker gayrimenkul,peker gayrimenkul
+264,2023-PENGUEN GIDA,0,penguen gida,penguen gida
+265,2023-QUA GRANİT,0,qua granit,qua granit
+266,2023-SEKURO PLASTİK,0,sekuro plastik,sekuro plastik
+267,2023-SELVA GIDA,0,selva gida,selva gida
+268,2023-SERVET GAYRİ,0,servet gayri,servet gayri
+269,2023-SİNPAŞ GAYRİ,0,sinpas gayri,sinpas gayri
+270,2023-SMART GÜNEŞ,0,smart gunes,smart gunes
+271,2023-SMARTİKS YAZILIM,0,smartiks yazilim,smartiks yazilim
+272,2023-ŞOK MARKET,0,sok market,sok market
+273,2023-SÖKE DEĞİRMEN,0,soke degirmen,soke degirmen
+274,2023-SUN TEKSTİL,0,sun tekstil,sun tekstil
+275,2023-TACİRLER YATIRIM,0,tacirler yatirim,tacirler yatirim
+276,2023-TAPDİ OKSİJEN,0,tapdi oksijen,tapdi oksijen
+277,2023-TATLIPINAR ENERJİ,0,tatlipinar enerji,tatlipinar enerji
+278,2023-TEMAPOL POLİMER,0,temapol polimer,temapol polimer
+279,2023-TORUNLAR GAYRMENKUL,0,torunlar gayrmenkul,torunlar gayrmenkul
+280,2023-TUKAŞ GIDA,0,tukas gida,tukas gida
+281,2023-TÜMOSAN MOTOR,0,tumosan motor,tumosan motor
+282,2023-TUREKS TURİZM,0,tureks turizm,tureks turizm
+283,2023-TÜRK TUBORG,0,turk tuborg,turk tuborg
+284,2023-TURKCELL İLETİŞİM,0,turkcell iletisim,turkcell iletisim
+285,2023-ÜLKER BİSKÜVİ,0,ulker biskuvi,ulker biskuvi
+286,2023-ULUSOY ELEKTRİK,0,ulusoy elektrik,ulusoy elektrik
+287,2023-ULUSOY UN SANAYİ,0,ulusoy un sanayi,ulusoy un sanayi
+288,2023-ÜNLÜ YATIRIM,0,unlu yatirim,unlu yatirim
+289,2023-VERUSA HOLDİNG,0,verusa holding,verusa holding
+290,AFYON ÇİMENTO,0,afyon cimento,afyon cimento
+291,AKSA ENERJİ ,0,aksa enerji,aksa enerji
+292,ALARKO HOLDİNG,0,alarko holding,alarko holding
+293,ASELSAN ELEKTRİK,0,aselsan elektrik,aselsan elektrik
+294,AYDEM YENİLENEBİLİR,0,aydem yenilenebilir,aydem yenilenebilir
+295,AZTEK TEKNOLOJİ,0,aztek teknoloji,aztek teknoloji
+296,BAK AMBALAJ,0,bak ambalaj,bak ambalaj
+297,BAŞTAŞ BAŞKENT,0,bastas baskent,bastas baskent
+298,BATISÖKE SÖKE,0,batisoke soke,batisoke soke
+299,BAYDÖNER RESTORANT,0,baydoner restorant,baydoner restorant
+300,BİRLEŞİM MÜHENDİSLİK,0,birlesim muhendislik,birlesim muhendislik
+301,BİZİM TOPTAN,0,bizim toptan,birlesim muhendislik
+302,BORUSAN BİRLEŞİK,0,borusan birlesik,borusan birlesik
+303,BOSCH FREN,0,bosch fren,bosch fren
+304,BRİSA BRIDGE,0,brisa bridge,brisa bridge
+305,BÜYÜK ŞEFLER,0,buyuk sefler,buyuk sefler
+306,CARREFOURSA,0,carrefoursa,carrefoursa
+307,ÇATES ELEKTRİK,0,cates elektrik,cates elektrik
+308,ÇELEBİ HAVE,0,celebi have,celebi have
+309,ÇELİK MOTOR,0,celik motor,celik motor
+310,ÇİMBETON,0,cimbeton,cimbeton
+311,DÖKTAŞ DÖKÜM,0,doktas dokum,doktas dokum
+312,DYO BOYA,0,dyo boya,dyo boya
+313,EGE ENDÜSTRİ,0,ege endustri,ege endustri
+314,EGE PROFİL,0,ege profil,ege profil
+315,EKER SÜT ÜRÜNLERİ,0,eker sut urunleri,eker sut urunleri
+316,ESCAR FİLO,0,escar filo,escar filo
+317,GAP İNŞAAT,0,gap insaat,gap insaat
+318,HEDEF ARAÇ,0,hedef arac,hedef arac
+319,İZMİR DEMİR,0,izmir demir,izmir demir
+320,KAFEİN YAZILIM,0,kafein yazilim,kafein yazilim
+321,KALE SERAMİK ÇAN.,0,kale seramik can,kale seramik can
+322,KENT GIDA,0,kent gida,kent gida
+323,KOÇ HOLDİNG,0,koc holding,koc holding
+324,KONYA ÇİMENTO,0,konya cimento,konya cimento
+325,MAKİNA TAKIM,0,makina takim,makina takim
+326,MARMARİS ALTIN,0,marmaris altin,marmaris altin
+327,NUROL GAYRİM,0,nurol gayrim,nurol gayrim
+328,OPET PETROL,0,opet petrol,opet petrol
+329,OYAK ÇİMENTO,0,oyak cimento,oyak cimento
+330,PARSAN MAKİNA,0,parsan makina,parsan makina
+331,PEGASUS,0,pegasus,pegasus
+332,PENTA TEKNOLOJİ,0,penta teknoloji,penta teknoloji
+333,PINAR SU,0,pinar su,pinar su
+334,SETUR SERVİS,0,setur servis,setur servis
+335,ŞOK MARKET,0,sok market,sok market
+336,TAB GIDA,0,tab gida,tab gida
+337,TAT GIDA,0,tat gida,tat gida
+338,TİRYAKİ ARGO,0,tiryaki argo,tiryaki argo
+339,TÜPRAŞ,0,tupras,tupras
+340,THY,0,thy,thy
+341,TÜRK TRAKTÖR,0,turk traktor,turk traktor
+342,TÜRKİYE ŞİŞE,0,turkiye sise,turkiye sise
+343,ULUSOY ELEKTRİK,0,ulusoy elektrik,ulusoy elektrik
+344,VAKIF GAYRİMENKUL,0,vakif gayrimenkul,vakif gayrimenkul
+345,VDF FİLO KİRALAMA,0,vdf filo kiralama,vdf filo kiralama
+346,VERUSA HOLDİNG,0,verusa holding,verusa holding
+347,VİKİNG KAĞIT,0,viking kagit,viking kagit
+348,YÜNSA YÜNLÜ,0,yunsa yunlu,yunsa yunlu
+349,ZORLU ENERJİ,0,zorlu enerji,zorlu enerji
+350,2022 YEO TEKNOLOJİ ENERJİ VE ENDÜSTRİ A.Ş.,0,yeo teknoloji enerji ve endustri,yeo teknoloji enerji ve endustri
+351,2022 YATAŞ YATAK VE YORGAN SANAYİ VE TİCARET A.Ş.,0,yatas yatak ve yorgan sanayi ve ticaret,yatas yatak ve yorgan sanayi ve ticaret
+352,2022 VESTEL ELEKTRONİK SANAYİ VE TİCARET A.Ş.,0,vestel elektronik sanayi ve ticaret,vestel elektronik sanayi ve ticaret
+353,2022 ÜNLÜ YATIRIM HOLDİNG A.Ş.,0,unlu yatirim holding,unlu yatirim holding
+354,2022 UTOPYA TURİZM İNŞAAT İŞLETMECİLİK TİCARET A.Ş.,0,utopya turizm insaat isletmecilik ticaret,utopya turizm insaat isletmecilik ticaret
+355,2022 TÜRK TUBORG BİRA VE MALT SANAYİİ A.Ş.,0,turk tuborg bira ve malt sanayii,turk tuborg bira ve malt sanayii
+356,2022 TORUNLAR GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.,0,torunlar gayrimenkul yatirim ortakligi,torunlar gayrimenkul yatirim ortakligi
+357,2022 TETAMAT GIDA YATIRIMLARI A.Ş.,0,tetamat gida yatirimlari,tetamat gida yatirimlari
+358,2022 TERA YATIRIM MENKUL DEĞERLER A.Ş.,0,tera yatirim menkul degerler,tera yatirim menkul degerler
+359,2022 TARKİM BİTKİ KORUMA SANAYİ VE TİCARET A.Ş.,0,tarkim bitki koruma sanayi ve ticaret,tarkim bitki koruma sanayi ve ticaret
+360,2022 SÖKTAŞ TEKSTİL SANAYİ VE TİCARET A.Ş.,0,soktas tekstil sanayi ve ticaret,soktas tekstil sanayi ve ticaret
+361,2022 SMARTİKS YAZILIM A.Ş.,0,smartiks yazilim,smartiks yazilim
+362,2022 SİNPAŞ GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.,0,sinpas gayrimenkul yatirim ortakligi,sinpas gayrimenkul yatirim ortakligi
+363,2022 SERVET GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.,0,servet gayrimenkul yatirim ortakligi,servet gayrimenkul yatirim ortakligi
+364,2022 SEKURO PLASTİK AMBALAJ SANAYİ A.Ş.,0,sekuro plastik ambalaj sanayi,sekuro plastik ambalaj sanayi
+365,2022 SARTEN AMBALAJ SANAYİ VE TİCARET A.Ş.,0,sarten ambalaj sanayi ve ticaret,sarten ambalaj sanayi ve ticaret
+366,2022 SARKUYSAN ELEKTROLİTİK BAKIR SANAYİ VE TİCARET A.Ş.,0,sarkuysan elektrolitik bakir sanayi ve ticaret,sarkuysan elektrolitik bakir sanayi ve ticaret
+367,2022 SAN-EL MÜHENDİSLİK ELEKTRİK TAAHHÜT SANAYİ VE TİCARET A.Ş.,0,san el muhendislik elektrik taahhut sanayi ve ticaret,san el muhendislik elektrik taahhut sanayi ve ticaret
+368,2022 RTA LABORATUVARLARI BİYOLOJİK ÜRÜNLER İLAÇ VE MAKİNE SANAYİ TİCARET A.Ş.,0,rta laboratuvarlari biyolojik urunler ilac ve makine sanayi ticaret,rta laboratuvarlari biyolojik urunler ilac ve makine sanayi ticaret
+369,2022 RAL YATIRIM HOLDİNG A.Ş.,0,ral yatirim holding,ral yatirim holding
+370,2022 QUA GRANITE HAYAL YAPI VE ÜRÜNLERİ SANAYİ TİCARET A.Ş.,0,qua granite hayal yapi ve urunleri sanayi ticaret,qua granite hayal yapi ve urunleri sanayi ticaret
+371,2022 PERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.,0,pera gayrimenkul yatirim ortakligi,pera gayrimenkul yatirim ortakligi
+372,2022 PENGUEN GIDA SANAYİ A.Ş.,0,penguen gida sanayi,penguen gida sanayi
+373,2022 PEKER GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.,0,peker gayrimenkul yatirim ortakligi,peker gayrimenkul yatirim ortakligi
+374,2022 PEKER GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. (2),0,peker gayrimenkul yatirim ortakligi a s 2,peker gayrimenkul yatirim ortakligi a s 2
+375,2022 PC İLETİŞİM VE MEDYA HİZMETLERİ SANAYİ TİCARET A.Ş.,0,pc iletisim ve medya hizmetleri sanayi ticaret,pc iletisim ve medya hizmetleri sanayi ticaret
+376,2022 PARK ELEKTRİK ÜRETİM MADENCİLİK SANAYİ VE TİCARET A.Ş.,0,park elektrik uretim madencilik sanayi ve ticaret,park elektrik uretim madencilik sanayi ve ticaret
+377,2022 OYAK ÇİMENTO FABRİKALARI A.Ş.,0,oyak cimento fabrikalari,oyak cimento fabrikalari
+378,2022 OSTİM ENDÜSTRİYEL YATIRIMLAR VE İŞLETME A.Ş.,0,ostim endustriyel yatirimlar ve isletme,ostim endustriyel yatirimlar ve isletme
+379,2022 NUROL İNŞAAT VE TİCARET A.Ş.,0,nurol insaat ve ticaret,nurol insaat ve ticaret
+380,2022 NUROL HOLDİNG A.Ş.,0,nurol holding,nurol holding
+381,2022 NUH ÇİMENTO SANAYİ A.Ş.,0,nuh cimento sanayi,nuh cimento sanayi
+382,2022 NETAŞ TELEKOMÜNİKASYON A.Ş.,0,netas telekomunikasyon,netas telekomunikasyon
+383,2022 NET HOLDİNG A.Ş.,0,net holding,net holding
+384,2022 MOBİLTEL İLETİŞİM HİZMETLERİ SANAYİ VE TİCARET A.Ş.,0,mobiltel iletisim hizmetleri sanayi ve ticaret,mobiltel iletisim hizmetleri sanayi ve ticaret
+385,2022 MEPET METRO PETROL VE TESİSLERİ SANAYİ TİCARET A.Ş.,0,mepet metro petrol ve tesisleri sanayi ticaret,mepet metro petrol ve tesisleri sanayi ticaret
+386,2022 MEGA POLİETİLEN KÖPÜK SANAYİ VE TİCARET A.Ş.,0,mega polietilen kopuk sanayi ve ticaret,mega polietilen kopuk sanayi ve ticaret
+387,2022 MAVİ GİYİM SANAYİ VE TİCARET A.Ş.,0,mavi giyim sanayi ve ticaret,mavi giyim sanayi ve ticaret
+388,2022 MATRİKS BİLGİ DAĞITIM HİZMETLERİ A.Ş.,0,matriks bilgi dagitim hizmetleri,matriks bilgi dagitim hizmetleri
+389,2022 MARKA YATIRIM HOLDİNG A.Ş.,0,marka yatirim holding,marka yatirim holding
+390,2022 LÜKS KADİFE TİCARET VE SANAYİİ A.Ş.,0,luks kadife ticaret ve sanayii,luks kadife ticaret ve sanayii
+391,2022 KÜTAHYA PORSELEN SANAYİ A.Ş.,0,kutahya porselen sanayi,kutahya porselen sanayi
+392,2022 KORTEKS MENSUCAT SANAYİ VE TİCARET A.Ş.,0,korteks mensucat sanayi ve ticaret,korteks mensucat sanayi ve ticaret
+393,2022 KORAY GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.,0,koray gayrimenkul yatirim ortakligi,koray gayrimenkul yatirim ortakligi
+394,2022 KOLEKSİYON MOBİLYA SANAYİ A.Ş.,0,koleksiyon mobilya sanayi,koleksiyon mobilya sanayi
+395,2022 KLİMASAN KLİMA SANAYİ VE TİCARET A.Ş.,0,klimasan klima sanayi ve ticaret,klimasan klima sanayi ve ticaret
+396,2022 KAPLAMİN AMBALAJ SANAYİ VE TİCARET A.Ş.,0,kaplamin ambalaj sanayi ve ticaret,kaplamin ambalaj sanayi ve ticaret
+397,2022 İZMİR FIRÇA SANAYİ VE TİCARET A.Ş.,0,izmir firca sanayi ve ticaret,izmir firca sanayi ve ticaret
+398,2022 İZ YATIRIM HOLDİNG A.Ş.,0,iz yatirim holding,iz yatirim holding
+399,2022 İHLAS YAYIN HOLDİNG A.Ş.,0,ihlas yayin holding,ihlas yayin holding
+400,2022 İHLAS HOLDİNG A.Ş.,0,ihlas holding,ihlas holding
+401,2022 İHLAS GAYRİMENKUL PROJE GELİŞTİRME VE TİCARET A.Ş.,0,ihlas gayrimenkul proje gelistirme ve ticaret,ihlas gayrimenkul proje gelistirme ve ticaret
+402,2022 İHLAS EV ALETLERİ İMALAT SANAYİ VE TİCARET A.Ş.,0,ihlas ev aletleri imalat sanayi ve ticaret,ihlas ev aletleri imalat sanayi ve ticaret
+403,2022 İDEAL FİNANSAL TEKNOLOJİLER VE DANIŞMANLIK A.Ş.,0,ideal finansal teknolojiler ve danismanlik,ideal finansal teknolojiler ve danismanlik
+404,2022 HÜRRİYET GAZETECİLİK VE MATBAACILIK A.Ş.,0,hurriyet gazetecilik ve matbaacilik,hurriyet gazetecilik ve matbaacilik
+405,2022 HİDROPAR HAREKET KONTROL TEKNOLOJİLERİ MERKEZİ SANAYİ VE TİCARET A.Ş.,0,hidropar hareket kontrol teknolojileri merkezi sanayi ve ticaret,hidropar hareket kontrol teknolojileri merkezi sanayi ve ticaret
+406,2022 HEDEF ARAÇ KİRALAMA VE SERVİS A.Ş.,0,hedef arac kiralama ve servis,hedef arac kiralama ve servis
+407,2022 GÜR-SEL TURİZM TAŞIMACILIK VE SERVİS TİCARET A.Ş.,0,gur sel turizm tasimacilik ve servis ticaret,gur sel turizm tasimacilik ve servis ticaret
+408,2022 GÜLER YATIRIM HOLDİNG A.Ş.,0,guler yatirim holding,guler yatirim holding
+409,2022 GSD HOLDİNG A.Ş.,0,gsd holding,gsd holding
+410,2022 GSD DENİZCİLİK GAYRİMENKUL İNŞAAT SANAYİ VE TİCARET A.Ş.,0,gsd denizcilik gayrimenkul insaat sanayi ve ticaret,gsd denizcilik gayrimenkul insaat sanayi ve ticaret
+411,2022 GLOBAL YATIRIM HOLDİNG A.Ş.,0,global yatirim holding,global yatirim holding
+412,2022 GLOBAL MENKUL DEĞERLER A.Ş.,0,global menkul degerler,global menkul degerler
+413,2022 GERSAN ELEKTRİK TİCARET VE SANAYİ A.Ş.,0,gersan elektrik ticaret ve sanayi,gersan elektrik ticaret ve sanayi
+414,2022 FRİGO-PAK GIDA MADDELERİ SANAYİ VE TİCARET A.Ş.,0,frigo pak gida maddeleri sanayi ve ticaret,frigo pak gida maddeleri sanayi ve ticaret
+415,2022 FASDAT GIDA DAĞITIM SANAYİ VE TİCARET A.Ş.,0,fasdat gida dagitim sanayi ve ticaret,fasdat gida dagitim sanayi ve ticaret
+416,2022 FADE GIDA YATIRIM SANAYİ TİCARET A.Ş.,0,fade gida yatirim sanayi ticaret,fade gida yatirim sanayi ticaret
+417,2022 EUROPAP TEZOL KAĞIT SANAYİ VE TİCARET A.Ş.,0,europap tezol kagit sanayi ve ticaret,europap tezol kagit sanayi ve ticaret
+418,2022 EREĞLİ TEKSTİL TURİZM SANAYİ VE TİCARET A.Ş.,0,eregli tekstil turizm sanayi ve ticaret,eregli tekstil turizm sanayi ve ticaret
+419,2022 EMEK ELEKTRİK ENDÜSTRİSİ A.Ş.,0,emek elektrik endustrisi,emek elektrik endustrisi
+420,2022 ELİTE NATUREL ORGANİK GIDA SANAYİ VE TİCARET A.Ş.,0,elite naturel organik gida sanayi ve ticaret,elite naturel organik gida sanayi ve ticaret
+421,2022 DURAN DOĞAN BASIM VE AMBALAJ SANAYİ A.Ş.,0,duran dogan basim ve ambalaj sanayi,duran dogan basim ve ambalaj sanayi
+422,2022 DOĞUŞ OTOMOTİV SERVİS VE TİCARET A.Ş.,0,dogus otomotiv servis ve ticaret,dogus otomotiv servis ve ticaret
+423,2022 DOĞAN TREND OTOMOTİV TİCARET HİZMET VE TEKNOLOJİ A.Ş.,0,dogan trend otomotiv ticaret hizmet ve teknoloji,dogan trend otomotiv ticaret hizmet ve teknoloji
+424,2022 DENGE YATIRIM HOLDİNG A.Ş.,0,denge yatirim holding,denge yatirim holding
+425,2022 DARDANEL ÖNENTAŞ GIDA SANAYİ A.Ş.,0,dardanel onentas gida sanayi,dardanel onentas gida sanayi
+426,2022 DAP GAYRİMENKUL GELİŞTİRME A.Ş.,0,dap gayrimenkul gelistirme,dap gayrimenkul gelistirme
+427,2022 ÇELEBİ HAVA SERVİSİ A.Ş.,0,celebi hava servisi,celebi hava servisi
+428,2022 ÇALIK DENİM TEKSTİL SANAYİ VE TİCARET A.Ş.,0,calik denim tekstil sanayi ve ticaret,calik denim tekstil sanayi ve ticaret
+429,2022 COSMOS YATIRIM HOLDİNG A.Ş.,0,cosmos yatirim holding,cosmos yatirim holding
+430,2022 CONSUS ENERJİ İŞLETMECİLİĞİ VE HİZMETLERİ A.Ş.,0,consus enerji isletmeciligi ve hizmetleri,consus enerji isletmeciligi ve hizmetleri
+431,2022 CEO EVENT MEDYA A.Ş.,0,ceo event medya,ceo event medya
+432,2022 CASA EMTİA PETROL KİMYEVİ VE TÜREVLERİ SANAYİ TİCARET A.Ş.,0,casa emtia petrol kimyevi ve turevleri sanayi ticaret,casa emtia petrol kimyevi ve turevleri sanayi ticaret
+433,2022 BİRKO BİRLEŞİK KOYUNLULULAR MENSUCAT TİCARET VE SANAYİ A.Ş.,0,birko birlesik koyunlulular mensucat ticaret ve sanayi,birko birlesik koyunlulular mensucat ticaret ve sanayi
+434,2022 BİOTREND ÇEVRE VE ENERJİ YATIRIMLARI A.Ş.,0,biotrend cevre ve enerji yatirimlari,biotrend cevre ve enerji yatirimlari
+435,2022 BİLKOM BİLİŞİM HİZMETLERİ A.Ş.,0,bilkom bilisim hizmetleri,bilkom bilisim hizmetleri
+436,2022 BERKOSAN YALITIM VE TECRİT MADDELERİ ÜRETİM VE TİCARET A.Ş.,0,berkosan yalitim ve tecrit maddeleri uretim ve ticaret,berkosan yalitim ve tecrit maddeleri uretim ve ticaret
+437,2022 BAREM AMBALAJ SANAYİ VE TİCARET A.Ş.,0,barem ambalaj sanayi ve ticaret,barem ambalaj sanayi ve ticaret
+438,2022 BAGFAŞ BANDIRMA GÜBRE FABRİKALARI A.Ş.,0,bagfas bandirma gubre fabrikalari,bagfas bandirma gubre fabrikalari
+439,2022 AZTEK TEKNOLOJİ ÜRÜNLERİ TİCARET A.Ş.,0,aztek teknoloji urunleri ticaret,aztek teknoloji urunleri ticaret
+440,2022 ATAKULE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.,0,atakule gayrimenkul yatirim ortakligi,atakule gayrimenkul yatirim ortakligi
+441,2022 ALCATEL LUCENT TELETAŞ TELEKOMÜNİKASYON A.Ş.,0,alcatel lucent teletas telekomunikasyon,alcatel lucent teletas telekomunikasyon
+442,2022 ALARKO HOLDİNG A.Ş.,0,alarko holding,alarko holding
+443,2023 REYSAŞ TAŞIMACILIK VE LOJİSTİK TİCARET A.Ş.,0,reysas tasimacilik ve lojistik ticaret,reysas tasimacilik ve lojistik ticaret
+444,2023 RTA LABORATUVARLARI BİYOLOJİK ÜRÜNLER İLAÇ VE MAKİNE SANAYİ TİCARET A.Ş.,0,rta laboratuvarlari biyolojik urunler ilac ve makine sanayi ticaret,rta laboratuvarlari biyolojik urunler ilac ve makine sanayi ticaret
+445,2023 SANİCA ISI SANAYİ A.Ş.,0,sanica isi sanayi,sanica isi sanayi
+446,2023 SANİFOAM ENDÜSTRİ VE TÜKETİM ÜRÜNLERİ SANAYİ TİCARET A.Ş.,0,sanifoam endustri ve tuketim urunleri sanayi ticaret,sanifoam endustri ve tuketim urunleri sanayi ticaret
+447,2023 SARKUYSAN ELEKTROLİTİK BAKIR SANAYİ VE TİCARET A.Ş.,0,sarkuysan elektrolitik bakir sanayi ve ticaret,sarkuysan elektrolitik bakir sanayi ve ticaret
+448,2023 SARTEN AMBALAJ SANAYİ VE TİCARET A.Ş.,0,sarten ambalaj sanayi ve ticaret,sarten ambalaj sanayi ve ticaret
+449,2023 SAY YENİLENEBİLİR ENERJİ EKİPMANLARI SANAYİ VE TİCARET A.Ş.,0,say yenilenebilir enerji ekipmanlari sanayi ve ticaret,say yenilenebilir enerji ekipmanlari sanayi ve ticaret
