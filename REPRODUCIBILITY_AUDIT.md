@@ -3,13 +3,13 @@
 **Date:** 17 December 2026  
 **Scope:** A Dynamic Gated Stacking Framework for Detecting Simulated Depreciation Expense Manipulation under Data-Constrained Conditions.
 
-This report distinguishes recorded experimental checks from independent verification and from outstanding archive-deposition tasks. It does not certify the entire repository as independently reproducible.
+This report describes recorded experimental checks and the scope of reproducibility evidence. It does not certify the entire repository as independently reproducible.
 
 ## 1. Primary dataset and grouping limitations
 
 The primary dataset contains 450 observations (300 unmodified, 150 simulated manipulation), 21 financial ratios, 396 initial company-name-based groups and 394 duplicate-aware groups. Two repetitions of five outer folds yield 900 repeated predictions per model. The primary evaluation is duplicate-aware grouped validation, not strictly company-disjoint validation. Prior grouping audits identified unresolved company-name variants and a same-company/same-period overlap involving COMP_041 and COMP_042. Canonical grouping of the primary dataset has not been resolved in EXP42. The earlier exploratory evaluation likewise must not be described as strictly firm-disjoint.
 
-The original decision-threshold protocol is retained for manipulation-intensity sensitivity analyses, whereas the primary comparative evaluation uses the extended grid. These analyses should not be conflated. Repeated development on the same dataset and residual company overlap may affect generalization estimates. Independent external and temporal validation remain outstanding.
+The original decision-threshold protocol is retained for manipulation-intensity sensitivity analyses, whereas the primary comparative evaluation uses the extended grid. These analyses should not be conflated. Repeated development on the same dataset and residual company overlap may affect generalization estimates. The evaluation constitutes internal validation rather than independent external or temporal validation.
 
 ## 2. Corrected complementary dataset and locked partitions
 
@@ -49,23 +49,19 @@ Evidence: results/EXP42_negative_control_metrics.csv, results/EXP42_negative_con
 
 EXP42 ran on CUDA (Tesla T4), Python 3.13.18, torch 2.14.1+cu130, TabPFN 10.3.0, scikit-learn 1.6.1, XGBoost 3.2.0, NumPy 2.4.6, pandas 2.2.3, SciPy 1.16.3, matplotlib 3.10.0 and openpyxl 3.1.5. See logs/execution_environment.json. Third-party pretrained weights are not bundled; users must obtain them under applicable terms. Exact prediction identity with the historical run is not claimed.
 
-## 6. Archive integrity and deposition status
+## 6. Archive integrity and repository scope
 
 The supplied EXP42_Reproduction_Outputs.zip was checked on 17 December 2026: ZIP CRC test passed; all 35 entries in its SHA-256 manifest matched their recorded sizes and digests (36 files including the manifest).
 
 SHA-256 of that input ZIP:
 `16378ba94a70e4a2f018ba1ae5596bd922bfa7a2fb1ced557794866fe8861974`
 
-The SHA-256 above identifies the input reproduction archive, not a final Zenodo release. A new release manifest must be generated after assembly. The EXP42 directory is now deposited on GitHub, including training scripts, prediction outputs, statistical post-processing, negative-control outputs, environment records and EXP42_SHA256_MANIFEST.json. Publication CSVs are under EXP42/postprocessing/final/. Paths in Sections 2–5 are relative to EXP42/ or its postprocessing/final/ directory as applicable. The complete Zenodo candidate contains additional supporting inputs and historical materials not yet mirrored on GitHub. Full archive-to-repository byte comparison remains outstanding.
+The SHA-256 above identifies the input reproduction archive, not a final Zenodo release. The EXP42 directory is now deposited on GitHub, including training scripts, prediction outputs, statistical post-processing, negative-control outputs, environment records and EXP42_SHA256_MANIFEST.json. Publication CSVs are under EXP42/postprocessing/final/. Paths in Sections 2–5 are relative to EXP42/ or its postprocessing/final/ directory as applicable. The Zenodo V2 archive is the designated archival location for additional supporting inputs and historical materials. This audit does not certify byte-for-byte identity between the two repositories.
 
-## 7. Outstanding checks before release
+## 7. Scope of verification
 
-- Verify deposited EXP42 artifacts against the reviewed archive and provide the remaining supporting inputs or their archival location.
-- Retain historical outputs distinctly labeled as superseded; update table-to-file mapping and release documentation.
-- Verify final manuscript and supplementary values against publication-source tables.
-- Complete final package integrity and disclosure checks and archive the release with a version-specific DOI.
-- The primary notebooks have not been independently rerun end-to-end, primary canonical grouping remains unresolved, and raw KAP source-level verification was not completed in EXP42.
+The primary notebooks are documented rather than independently rerun end-to-end. Primary canonical company grouping and raw KAP source-level verification are outside the completed EXP42 checks. The S2–S5 source workbook and notebook are not identified in the reviewed mapping, and primary inner partitions are generated within notebooks rather than separately stored.
 
 **Conclusion:** The corrected complementary rerun has documented partition-integrity and execution evidence. This is a partial reproducibility audit, not approval of the final release or a claim of independent end-to-end replication. Simulated labels do not establish actual fraud by the companies concerned.
 
-The reviewed V2 candidate has reserved Zenodo DOI 10.5281/zenodo.25322007; publication is not confirmed. S2–S5 source artifacts and separately stored primary inner partitions remain limitations of the deposited materials.
+Reserved version-specific Zenodo DOI: `10.5281/zenodo.25322007`.
