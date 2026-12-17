@@ -1,6 +1,6 @@
 # Table-to-file mapping (revision 2.0.0)
 
-This file maps every table and data-derived figure in the revised manuscript and Supplementary Information to the code that produced it and the repository file (and worksheet) that holds its numerical values. It supersedes `historical_superseded/TABLE_TO_FILE_MAPPING.md`, whose table numbering predates the current revision.
+This file maps every table and data-derived figure in the revised manuscript and Supplementary Information to the code that produced it and the repository file (and worksheet) that holds its numerical values.
 
 **How the mapping was checked.** For each table, all decimal values printed in the LaTeX source were compared with the values stored in the listed source. The *Check* column reports how many printed values were found (layout constants such as column widths are excluded). "Recomputed" means the table is a direct summary of the listed data file and was reproduced from it.
 
@@ -96,8 +96,4 @@ Paths are relative to the repository root. `V2_results/` workbooks are unchanged
 
 ---
 
-## 4. Open items before release (remove this section once resolved)
 
-1. **Table 9.** The current manuscript still prints the pre-EXP42 values (e.g. hybrid ROC-AUC 0.6785, within-pair concordance 72.33%). The publication source above gives 0.6762 and 74.00%. The manuscript text, abstract, discussion and conclusion must be updated to `Table9_Publication.csv` and S55.
-2. **S2–S5.** The initial 17-classifier baseline results (AdaBoost, Bagging, Decision Tree, Gaussian Naive Bayes, …) are not contained in any file of this package. Deposit the corresponding workbook and notebook, or state where they are archived.
-3. **Primary inner partitions.** Inner validation splits for the primary experiment are generated inside the notebooks and are not stored as a separate file; only outer partitions are provided.
