@@ -8,11 +8,13 @@ Authors: Aysel Topsir, Melih Agraz, Selcuk Cebi
 
 ## Overview
 
-This repository accompanies the revised manuscript. The proposed framework combines TabPFN v3.5, XGBoost, Random Forest and Bagged Trees through observation-specific softmax gating. Duplicate-aware grouped validation is the primary evaluation protocol; earlier firm-disjoint experiments are exploratory.
+This repository accompanies the revised manuscript. The proposed framework combines TabPFN v3.5, XGBoost, Random Forest and Bagged Trees through observation-specific softmax gating. Duplicate-aware grouped validation is the primary evaluation protocol; earlier company-name-based grouped experiments are exploratory. Exact feature-duplicate overlap is screened by the grouping procedure, but unresolved company-name variants leave residual company-level overlap. The primary evaluation must not be interpreted as strictly company-disjoint.
 
 ## Dataset
 
 The primary dataset comprises 450 observations derived from Borsa Istanbul financial disclosures (2019–2024): 300 unmodified and 150 expert-guided simulated manipulation observations, represented by 21 financial ratios. The validation metadata identifies 396 initial groups and 394 duplicate-aware groups. Two repetitions yield 900 out-of-fold predictions per model, not 900 independent observations.
+
+The complementary controlled experiment comprises 150 original–manipulated scenario pairs (300 observations) derived from 149 distinct original financial statements and 144 canonical companies. Its nested validation uses company-disjoint partitions. The balanced class composition follows from the paired design and is not an estimate of real-world fraud prevalence.
 
 **Simulated manipulation labels do not indicate actual fraud or misconduct by the identified companies.** Unmodified observations are not independently verified fraud-free. Source identifiers are provided for traceability.
 
@@ -23,6 +25,7 @@ The primary dataset comprises 450 observations derived from Borsa Istanbul finan
 | [V2_clean_code](V2_clean_code/) | 18 revised notebooks and documentation |
 | [V2_data](V2_data/) | Processed dataset, source-record mappings, duplicate-aware groups and locked validation partitions |
 | [V2_results](V2_results/) | 13 numerical result workbooks |
+| [EXP42](EXP42/) | Updated matched-pair publication tables currently deposited in this repository; additional reproduction materials are pending deposit |
 
 The previous revision is preserved in the [archive-v1 branch](https://github.com/aysel-topsir/dynamic-gated-stacking-fraud-detection/tree/archive-v1). Legacy root notebooks are historical materials.
 
@@ -30,7 +33,7 @@ The previous revision is preserved in the [archive-v1 branch](https://github.com
 
 | Experiment | Purpose |
 |---|---|
-| EXP29, EXP31 | Exploratory firm-disjoint evaluation and statistics |
+| EXP29, EXP31 | Exploratory company-name-based grouped evaluation and statistics |
 | EXP32 V2 | Primary duplicate-aware validation |
 | EXP33 | Statistical comparisons |
 | EXP35A/B | Integrity and manipulation intensity mapping |
@@ -40,6 +43,17 @@ The previous revision is preserved in the [archive-v1 branch](https://github.com
 | EXP38D | Accounting-data audit and statistical comparisons |
 | EXP40 | Calibration and calibration figure |
 | EXP41 | Ablation and supplementary statistics |
+| EXP42 | Complementary company-disjoint matched-pair and negative-control reproduction |
+
+The manipulation-intensity sensitivity analyses retain the original threshold-selection grid (0.250–0.600 in increments of 0.005, plus 0.333). The primary comparative evaluation uses the subsequently extended grid (0.010–0.990 in increments of 0.005, plus 0.333). Threshold-dependent results can therefore differ even when the underlying full-dataset predicted probabilities are unchanged.
+
+## EXP42: updated complementary experiment
+
+The updated matched-pair publication summaries are [Table 9](EXP42/Table9_Publication.csv) and [Supplementary Table S57](EXP42/S57_Publication.csv). These supersede the corresponding earlier matched-pair summaries for the revised manuscript. They do not replace results from the 450-observation primary dataset.
+
+For the proposed hybrid, the updated pooled ROC-AUC is 0.6762, AP is 0.7490, Brier score is 0.2062, log loss is 0.5803 and within-pair concordance is 74.00%. The complementary negative-control analyses are intended to assess behavior under invariant predictors and randomized within-pair labels; they do not establish the absence of pre-existing class differences in the unpaired primary dataset.
+
+The complete EXP42 training scripts, prediction-level outputs, supplementary statistics, negative-control outputs and environment records are not yet deposited in this GitHub directory. The two publication CSVs alone are insufficient for independent computational reproduction.
 
 ## Data files
 
@@ -61,11 +75,11 @@ pip install -r requirements.txt
 
 Consult notebook-specific paths and configurations. Downstream notebooks may require intermediate outputs and additional dependencies. The supplied numerical workbooks permit inspection of results without rerunning every model.
 
-The adapted notebooks have not been independently rerun end-to-end. The repository provides the currently shared experimental materials. Full computational reproducibility has not been independently verified.
+The adapted notebooks have not been independently rerun end-to-end. EXP42 is a separate rerun of the complementary experiments; exact numerical identity with the earlier execution environment is not claimed. Full computational reproducibility has not been independently verified. The revised archival release and its DOI will be documented only after the complete materials have been deposited and checked.
 
 ## Interpretation and limitations
 
-The framework is not uniformly superior to TabPFN or simpler ensemble alternatives. Findings are restricted to the investigated simulated depreciation understatement scenario. Repeated development on the same dataset may introduce model-selection bias; independent external and temporal validation remain necessary.
+The framework is not uniformly superior to TabPFN or simpler ensemble alternatives. Findings are restricted to the investigated simulated depreciation understatement scenario. Residual company overlap in the primary evaluation and repeated development on the same dataset may introduce optimistic performance estimates or model-selection bias. The complementary company-disjoint evaluation addresses a distinct controlled question and does not eliminate these limitations of the primary evaluation. Independent external and temporal validation remain necessary.
 
 FraudLens (https://fraudlens.online) is an illustrative research interface, not an independently evaluated decision-support intervention.
 
