@@ -14,7 +14,7 @@ This repository accompanies the revised manuscript. The proposed framework combi
 
 The primary dataset comprises 450 observations derived from Borsa Istanbul financial disclosures (2019–2024): 300 unmodified and 150 expert-guided simulated manipulation observations, represented by 21 financial ratios. The validation metadata identifies 396 initial groups and 394 duplicate-aware groups. Two repetitions yield 900 out-of-fold predictions per model, not 900 independent observations.
 
-The complementary controlled experiment comprises 150 original–manipulated scenario pairs (300 observations) derived from 149 distinct original financial statements and 144 canonical companies. Its nested validation uses company-disjoint partitions. The balanced class composition follows from the paired design and is not an estimate of real-world fraud prevalence.
+The complementary controlled experiment comprises 150 original–manipulated scenario pairs (300 observations) and 144 canonical companies. Its nested validation uses company-disjoint partitions. The balanced class composition follows from the paired design and is not an estimate of real-world fraud prevalence.
 
 **Simulated manipulation labels do not indicate actual fraud or misconduct by the identified companies.** Unmodified observations are not independently verified fraud-free. Source identifiers are provided for traceability.
 
@@ -53,7 +53,7 @@ The updated matched-pair publication summaries are [Table 9](EXP42/postprocessin
 
 For the proposed hybrid, the updated pooled ROC-AUC is 0.6762, AP is 0.7490, Brier score is 0.2062, log loss is 0.5803 and within-pair concordance is 74.00%. The complementary negative-control analyses are intended to assess behavior under invariant predictors and randomized within-pair labels; they do not establish the absence of pre-existing class differences in the unpaired primary dataset.
 
-The EXP42 scripts, prediction-level outputs, supplementary statistics, negative-control outputs and environment records are now available under [EXP42/](EXP42/). Use the canonical publication CSVs in EXP42/postprocessing/final/ and the S58 source EXP42/results/EXP42_negative_control_metrics.csv. The root-level EXP42 publication CSV copies are superseded by these canonical paths. Consult [TABLE_TO_FILE_MAPPING.md](TABLE_TO_FILE_MAPPING.md). Additional matched input data and supporting metadata are included in the Zenodo V2 candidate; GitHub does not yet mirror every archive file.
+The EXP42 scripts, prediction-level outputs, supplementary statistics, negative-control outputs and environment records are now available under [EXP42/](EXP42/). Use the canonical publication CSVs in EXP42/postprocessing/final/ and the S58 source EXP42/results/EXP42_negative_control_metrics.csv. The root-level EXP42 publication CSV copies are superseded by these canonical paths. Consult [TABLE_TO_FILE_MAPPING.md](TABLE_TO_FILE_MAPPING.md). The Zenodo V2 archive is the designated archival location for additional matched input data and supporting metadata.
 
 ## Data files
 
@@ -75,7 +75,7 @@ pip install -r requirements.txt
 
 Consult notebook-specific paths and configurations. Downstream notebooks may require intermediate outputs and additional dependencies. The supplied numerical workbooks permit inspection of results without rerunning every model.
 
-The adapted notebooks have not been independently rerun end-to-end. EXP42 is a separate rerun of the complementary experiments; exact numerical identity with the earlier execution environment is not claimed. Full computational reproducibility has not been independently verified. The revised Zenodo V2.0.0 candidate has reserved DOI 10.5281/zenodo.25322007; publication and final manuscript reconciliation remain pending.
+EXP42 documents a separate rerun of the complementary experiments. The reproducibility documentation describes the recorded execution environment and verification scope; it does not certify independent end-to-end replication.
 
 ## Interpretation and limitations
 
@@ -85,13 +85,13 @@ FraudLens (https://fraudlens.online) is an illustrative research interface, not 
 
 ## Citation and contact
 
-Citation metadata identifies version 2.0.0. The version-specific Zenodo DOI will be linked as a published record after release.
+Citation metadata identifies version 2.0.0. Reserved Zenodo DOI: `10.5281/zenodo.25322007`.
 
 Aysel Topsir  
 Department of Industrial Engineering  
 Yildiz Technical University, Istanbul, Türkiye  
 Email: aysel.topsir@std.yildiz.edu.tr
 
-## Remaining verification items
+## Documentation and licensing
 
-The initial S2–S5 baseline source workbook and notebook are not identified in the reviewed archive mapping. Primary inner splits are generated in notebooks rather than separately deposited. Final manuscript reconciliation, raw KAP verification and independent end-to-end reproduction remain outstanding. The MIT license covers original software and associated documentation; third-party source materials and financial disclosure data remain subject to their applicable rights and terms.
+The initial S2–S5 baseline source workbook and notebook are not identified in the reviewed archive mapping. Primary inner splits are generated in the notebooks. The EXP42 audit covers processed inputs and recorded execution outputs rather than independent raw KAP verification. The MIT license covers original software and associated documentation; third-party source materials and financial disclosure data remain subject to their applicable rights and terms.
