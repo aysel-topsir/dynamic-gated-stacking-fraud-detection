@@ -56,14 +56,16 @@ The supplied EXP42_Reproduction_Outputs.zip was checked on 17 December 2026: ZIP
 SHA-256 of that input ZIP:
 `16378ba94a70e4a2f018ba1ae5596bd922bfa7a2fb1ced557794866fe8861974`
 
-The SHA-256 above identifies the input reproduction archive, not a final Zenodo release. A new release manifest must be generated after assembly. As of this report, Table9_Publication.csv and S57_Publication.csv have been deposited under EXP42/ on GitHub. The complete reproduction ZIP, remaining statistical tables, training scripts, prediction outputs and environment records have not yet been deposited there. Paths cited in Sections 2–5 refer to the local EXP42 reproduction archive and post-processing outputs; they are not claims that all files are already on GitHub.
+The SHA-256 above identifies the input reproduction archive, not a final Zenodo release. A new release manifest must be generated after assembly. The EXP42 directory is now deposited on GitHub, including training scripts, prediction outputs, statistical post-processing, negative-control outputs, environment records and EXP42_SHA256_MANIFEST.json. Publication CSVs are under EXP42/postprocessing/final/. Paths in Sections 2–5 are relative to EXP42/ or its postprocessing/final/ directory as applicable. The complete Zenodo candidate contains additional supporting inputs and historical materials not yet mirrored on GitHub. Full archive-to-repository byte comparison remains outstanding.
 
 ## 7. Outstanding checks before release
 
-- Deposit and verify the complete corrected experiment and statistical post-processing artifacts, including S54–S58.
+- Verify deposited EXP42 artifacts against the reviewed archive and provide the remaining supporting inputs or their archival location.
 - Retain historical outputs distinctly labeled as superseded; update table-to-file mapping and release documentation.
 - Verify final manuscript and supplementary values against publication-source tables.
 - Complete final package integrity and disclosure checks and archive the release with a version-specific DOI.
 - The primary notebooks have not been independently rerun end-to-end, primary canonical grouping remains unresolved, and raw KAP source-level verification was not completed in EXP42.
 
 **Conclusion:** The corrected complementary rerun has documented partition-integrity and execution evidence. This is a partial reproducibility audit, not approval of the final release or a claim of independent end-to-end replication. Simulated labels do not establish actual fraud by the companies concerned.
+
+The reviewed V2 candidate has reserved Zenodo DOI 10.5281/zenodo.25322007; publication is not confirmed. S2–S5 source artifacts and separately stored primary inner partitions remain limitations of the deposited materials.
