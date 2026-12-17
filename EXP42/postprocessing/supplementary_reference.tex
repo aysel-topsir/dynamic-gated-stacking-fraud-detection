@@ -1,0 +1,3335 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs,longtable,array,graphicx,amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{float}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Supplementary Information}\\[5pt]
+{\large A Dynamic Gated Stacking Framework for Detecting Simulated Depreciation Expense Manipulation under Data-Constrained Conditions}\\[5pt]
+Aysel Topsir, Melih Agraz, Selcuk Cebi
+\end{center}
+
+This supplement reports the comparative and component-wise ablation analyses accompanying the manuscript. The initial firm-disjoint evaluation (396 company groups) is exploratory. The primary duplicate-aware evaluation comprises 450 observations, 394 validation groups and ten outer folds (two repetitions of five-fold grouped cross-validation). The pooled results contain 900 repeated predictions, not 900 independent observations. Fold-mean metrics and pooled metrics are identified separately. Class 1 denotes simulated manipulation, not independently verified fraud.
+
+\section{Exploratory meta-level feature selection}
+The number of additional financial ratios was selected within training partitions. The exploratory distribution is retained to document the original firm-disjoint investigation. Selection frequency alone does not establish incremental predictive benefit.
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrr@{}}
+\caption{Selected number of additional financial ratios in the exploratory firm-disjoint M18 evaluation.}\label{tab:s_exploratory_k}\\
+\toprule
+Selected $K$ & Outer folds & Share (\%)\\
+\midrule\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Selected $K$ & Outer folds & Share (\%)\\\midrule\endhead
+\midrule\multicolumn{3}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+0 & 4 & 40 \\
+7 & 2 & 20 \\
+14 & 4 & 40 \\
+Total & 10 & 100 \\
+\end{longtable}\endgroup
+
+
+\section{Initial firm-disjoint baseline evaluation}
+The conventional baseline results are obtained from the firm-disjoint subset of the baseline protocol comparison, and the TabPFN results from the corresponding TabPFN protocol comparison. Values are means and standard deviations (SD) across ten outer folds. A dash denotes an unavailable result, not zero. Linear SVM SGD did not have an Inner-F1 result in this experiment. AP denotes average precision (recorded as PR\_AUC in the original workbooks).
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{3cm}rrrrrr@{}}
+\caption{Initial firm-disjoint baseline classification results: Default. Means $\pm$ SD (percentage points except MCC).}\\
+\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & MCC\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & MCC\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+AdaBoost & 69.12 $\pm$ 4.64 & 66.99 $\pm$ 4.91 & 58.22 $\pm$ 11.98 & 36.57 $\pm$ 7.00 & 43.85 $\pm$ 4.57 & 0.2627 $\pm$ 0.0817 \\
+Bagging & 68.18 $\pm$ 5.29 & 66.31 $\pm$ 5.75 & 54.52 $\pm$ 10.67 & 37.64 $\pm$ 9.89 & 43.51 $\pm$ 8.19 & 0.2393 $\pm$ 0.0989 \\
+Decision Tree & 64.15 $\pm$ 4.27 & 64.05 $\pm$ 4.45 & 46.07 $\pm$ 6.33 & 45.29 $\pm$ 6.93 & 45.46 $\pm$ 5.97 & 0.1880 $\pm$ 0.0779 \\
+Gaussian Naive Bayes & 39.48 $\pm$ 9.22 & 33.36 $\pm$ 11.33 & 34.19 $\pm$ 7.22 & 84.83 $\pm$ 9.53 & 48.32 $\pm$ 7.60 & 0.0197 $\pm$ 0.1450 \\
+Gradient Boosting & 69.08 $\pm$ 3.51 & 66.92 $\pm$ 4.25 & 55.96 $\pm$ 7.78 & 36.24 $\pm$ 8.57 & 43.28 $\pm$ 7.13 & 0.2501 $\pm$ 0.0658 \\
+KNN & 64.08 $\pm$ 6.28 & 60.73 $\pm$ 7.28 & 43.75 $\pm$ 14.31 & 24.27 $\pm$ 7.84 & 30.78 $\pm$ 9.65 & 0.1035 $\pm$ 0.1385 \\
+Linear SVM SGD & 61.94 $\pm$ 5.62 & 60.83 $\pm$ 5.22 & 44.47 $\pm$ 16.18 & 38.28 $\pm$ 17.64 & 38.60 $\pm$ 11.57 & 0.1393 $\pm$ 0.1496 \\
+Logistic Regression & 68.82 $\pm$ 5.77 & 60.63 $\pm$ 7.75 & 68.60 $\pm$ 24.85 & 12.82 $\pm$ 8.88 & 20.78 $\pm$ 12.46 & 0.1855 $\pm$ 0.1442 \\
+Logistic Regression SGD & 64.13 $\pm$ 6.60 & 63.45 $\pm$ 7.17 & 45.65 $\pm$ 11.83 & 46.38 $\pm$ 19.16 & 44.52 $\pm$ 14.47 & 0.1934 $\pm$ 0.1513 \\
+MLP 1x5 & 33.06 $\pm$ 4.97 & 17.33 $\pm$ 4.16 & 33.04 $\pm$ 4.92 & 97.83 $\pm$ 2.58 & 49.23 $\pm$ 5.76 & -0.0668 $\pm$ 0.0982 \\
+MLP 2x5 & 65.74 $\pm$ 5.69 & 63.86 $\pm$ 6.55 & 48.78 $\pm$ 13.29 & 34.40 $\pm$ 10.82 & 39.49 $\pm$ 10.48 & 0.1804 $\pm$ 0.1360 \\
+MLP LBFGS & 63.80 $\pm$ 4.13 & 63.39 $\pm$ 3.74 & 45.33 $\pm$ 10.33 & 41.75 $\pm$ 9.56 & 42.97 $\pm$ 9.07 & 0.1680 $\pm$ 0.0957 \\
+Random Forest & 70.82 $\pm$ 5.71 & 67.64 $\pm$ 6.64 & 62.45 $\pm$ 9.39 & 32.10 $\pm$ 7.47 & 42.13 $\pm$ 8.05 & 0.2799 $\pm$ 0.1057 \\
+SVM Linear & 68.52 $\pm$ 4.34 & 58.50 $\pm$ 5.48 & 79.17 $\pm$ 18.94 & 7.63 $\pm$ 3.48 & 13.76 $\pm$ 5.89 & 0.1734 $\pm$ 0.0756 \\
+SVM RBF & 67.62 $\pm$ 5.28 & 56.62 $\pm$ 6.36 & 80.42 $\pm$ 35.25 & 5.08 $\pm$ 3.31 & 9.26 $\pm$ 5.64 & 0.1390 $\pm$ 0.0864 \\
+TabPFN v3.5 & 73.73 $\pm$ 4.22 & 71.71 $\pm$ 5.41 & 67.48 $\pm$ 3.61 & 42.43 $\pm$ 8.23 & 51.48 $\pm$ 5.93 & 0.3721 $\pm$ 0.0568 \\
+XGBoost & 69.73 $\pm$ 5.58 & 68.71 $\pm$ 5.77 & 56.10 $\pm$ 7.18 & 44.34 $\pm$ 6.97 & 49.35 $\pm$ 6.41 & 0.2861 $\pm$ 0.1002 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{3cm}rrrrr@{}}
+\caption{Initial firm-disjoint baseline discrimination and probability results: Default. Means $\pm$ SD.}\\
+\toprule
+Model & Balanced ACC (\%) & ROC-AUC & AP & Brier & Log loss\\
+\midrule\endfirsthead
+\multicolumn{6}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & Balanced ACC (\%) & ROC-AUC & AP & Brier & Log loss\\\midrule\endhead
+\midrule\multicolumn{6}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+AdaBoost & 61.23 $\pm$ 3.32 & 0.6934 $\pm$ 0.0507 & 0.5395 $\pm$ 0.0608 & 0.2219 $\pm$ 0.0072 & 0.6359 $\pm$ 0.0147 \\
+Bagging & 60.63 $\pm$ 4.77 & 0.6869 $\pm$ 0.0731 & 0.5014 $\pm$ 0.0791 & 0.2135 $\pm$ 0.0323 & 1.0323 $\pm$ 0.5613 \\
+Decision Tree & 59.39 $\pm$ 3.99 & 0.5939 $\pm$ 0.0399 & 0.3933 $\pm$ 0.0544 & 0.3585 $\pm$ 0.0427 & 9.9069 $\pm$ 1.1785 \\
+Gaussian Naive Bayes & 50.88 $\pm$ 6.55 & 0.5501 $\pm$ 0.0551 & 0.3940 $\pm$ 0.0671 & 0.5526 $\pm$ 0.1303 & 4.9746 $\pm$ 2.5149 \\
+Gradient Boosting & 60.94 $\pm$ 3.40 & 0.7122 $\pm$ 0.0393 & 0.5597 $\pm$ 0.0654 & 0.2056 $\pm$ 0.0200 & 0.6142 $\pm$ 0.0547 \\
+KNN & 54.26 $\pm$ 5.56 & 0.5680 $\pm$ 0.0599 & 0.4017 $\pm$ 0.0682 & 0.2468 $\pm$ 0.0343 & 1.9694 $\pm$ 0.6314 \\
+Linear SVM SGD & 56.43 $\pm$ 6.93 & 0.5891 $\pm$ 0.0973 & 0.4490 $\pm$ 0.1317 & -- & -- \\
+Logistic Regression & 54.90 $\pm$ 4.81 & 0.6212 $\pm$ 0.0949 & 0.5171 $\pm$ 0.1395 & 0.2141 $\pm$ 0.0242 & 0.6969 $\pm$ 0.1337 \\
+Logistic Regression SGD & 59.69 $\pm$ 7.36 & 0.6250 $\pm$ 0.0589 & 0.4839 $\pm$ 0.0799 & 0.3084 $\pm$ 0.0562 & 2.2682 $\pm$ 0.8510 \\
+MLP 1x5 & 49.16 $\pm$ 1.37 & 0.4720 $\pm$ 0.0612 & 0.3507 $\pm$ 0.0441 & 0.4006 $\pm$ 0.0243 & 1.2116 $\pm$ 0.1887 \\
+MLP 2x5 & 58.14 $\pm$ 6.17 & 0.6369 $\pm$ 0.0588 & 0.4984 $\pm$ 0.1097 & 0.2392 $\pm$ 0.0329 & 0.8368 $\pm$ 0.1828 \\
+MLP LBFGS & 58.15 $\pm$ 4.64 & 0.6008 $\pm$ 0.0533 & 0.4570 $\pm$ 0.0915 & 0.3523 $\pm$ 0.0421 & 7.2773 $\pm$ 1.1876 \\
+Random Forest & 61.24 $\pm$ 4.48 & 0.7188 $\pm$ 0.0547 & 0.5622 $\pm$ 0.0769 & 0.1940 $\pm$ 0.0179 & 0.5717 $\pm$ 0.0428 \\
+SVM Linear & 53.32 $\pm$ 1.90 & 0.6279 $\pm$ 0.0938 & 0.5201 $\pm$ 0.1312 & 0.2206 $\pm$ 0.0159 & 0.6894 $\pm$ 0.1160 \\
+SVM RBF & 52.00 $\pm$ 1.58 & 0.6472 $\pm$ 0.0962 & 0.5091 $\pm$ 0.0992 & 0.2130 $\pm$ 0.0242 & 0.6162 $\pm$ 0.0523 \\
+TabPFN v3.5 & 66.17 $\pm$ 3.47 & 0.7732 $\pm$ 0.0364 & 0.6384 $\pm$ 0.0510 & 0.1770 $\pm$ 0.0182 & 0.5134 $\pm$ 0.0511 \\
+XGBoost & 63.38 $\pm$ 4.84 & 0.6955 $\pm$ 0.0564 & 0.5405 $\pm$ 0.0627 & 0.2332 $\pm$ 0.0376 & 0.8256 $\pm$ 0.1341 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{3cm}rrrrrr@{}}
+\caption{Initial firm-disjoint baseline classification results: Inner-F1. Means $\pm$ SD (percentage points except MCC).}\\
+\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & MCC\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & MCC\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+AdaBoost & 57.77 $\pm$ 7.07 & 57.48 $\pm$ 9.04 & 43.23 $\pm$ 4.16 & 81.41 $\pm$ 5.16 & 56.28 $\pm$ 3.40 & 0.2599 $\pm$ 0.0792 \\
+Bagging & 58.79 $\pm$ 5.65 & 59.45 $\pm$ 5.78 & 43.62 $\pm$ 6.56 & 79.36 $\pm$ 8.59 & 56.01 $\pm$ 6.22 & 0.2689 $\pm$ 0.1080 \\
+Decision Tree & 64.15 $\pm$ 4.27 & 64.05 $\pm$ 4.45 & 46.07 $\pm$ 6.33 & 45.29 $\pm$ 6.93 & 45.46 $\pm$ 5.97 & 0.1880 $\pm$ 0.0779 \\
+Gaussian Naive Bayes & 37.13 $\pm$ 5.96 & 29.98 $\pm$ 5.72 & 33.03 $\pm$ 6.03 & 86.08 $\pm$ 9.60 & 47.54 $\pm$ 7.25 & -0.0095 $\pm$ 0.1250 \\
+Gradient Boosting & 66.62 $\pm$ 3.63 & 67.42 $\pm$ 3.43 & 50.22 $\pm$ 7.26 & 65.90 $\pm$ 8.68 & 56.49 $\pm$ 5.48 & 0.3151 $\pm$ 0.0667 \\
+KNN & 55.98 $\pm$ 3.45 & 57.21 $\pm$ 3.61 & 38.68 $\pm$ 5.54 & 55.07 $\pm$ 9.45 & 45.08 $\pm$ 5.73 & 0.1101 $\pm$ 0.0823 \\
+Logistic Regression & 48.91 $\pm$ 8.44 & 47.45 $\pm$ 9.40 & 37.99 $\pm$ 7.60 & 76.22 $\pm$ 14.15 & 49.62 $\pm$ 6.05 & 0.1217 $\pm$ 0.1028 \\
+Logistic Regression SGD & 62.72 $\pm$ 6.27 & 62.19 $\pm$ 6.58 & 44.17 $\pm$ 9.50 & 49.14 $\pm$ 20.76 & 44.63 $\pm$ 14.55 & 0.1827 $\pm$ 0.1327 \\
+MLP 1x5 & 32.84 $\pm$ 4.95 & 16.87 $\pm$ 4.05 & 32.96 $\pm$ 4.93 & 97.83 $\pm$ 2.58 & 49.15 $\pm$ 5.76 & -0.0772 $\pm$ 0.0823 \\
+MLP 2x5 & 57.97 $\pm$ 5.64 & 58.86 $\pm$ 5.12 & 41.43 $\pm$ 6.57 & 59.64 $\pm$ 10.69 & 48.25 $\pm$ 6.21 & 0.1594 $\pm$ 0.0730 \\
+MLP LBFGS & 63.57 $\pm$ 4.50 & 63.24 $\pm$ 3.94 & 45.27 $\pm$ 10.35 & 42.10 $\pm$ 8.89 & 43.12 $\pm$ 8.51 & 0.1666 $\pm$ 0.0945 \\
+Random Forest & 60.14 $\pm$ 5.24 & 60.85 $\pm$ 5.18 & 44.73 $\pm$ 7.27 & 76.42 $\pm$ 10.68 & 55.79 $\pm$ 5.99 & 0.2772 $\pm$ 0.0770 \\
+SVM Linear & 35.98 $\pm$ 8.20 & 22.97 $\pm$ 12.62 & 34.07 $\pm$ 5.47 & 94.99 $\pm$ 10.44 & 49.59 $\pm$ 5.17 & 0.0260 $\pm$ 0.0792 \\
+SVM RBF & 40.79 $\pm$ 15.32 & 30.48 $\pm$ 21.95 & 37.40 $\pm$ 11.41 & 88.38 $\pm$ 19.44 & 49.91 $\pm$ 6.99 & 0.0860 $\pm$ 0.1660 \\
+TabPFN v3.5 & 63.20 $\pm$ 5.21 & 63.57 $\pm$ 6.21 & 47.40 $\pm$ 6.30 & 78.89 $\pm$ 12.37 & 58.45 $\pm$ 5.06 & 0.3299 $\pm$ 0.0671 \\
+XGBoost & 67.02 $\pm$ 5.82 & 67.40 $\pm$ 5.67 & 50.56 $\pm$ 7.23 & 57.17 $\pm$ 9.19 & 53.40 $\pm$ 7.13 & 0.2810 $\pm$ 0.1046 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{3cm}rrrrr@{}}
+\caption{Initial firm-disjoint baseline discrimination and probability results: Inner-F1. Means $\pm$ SD.}\\
+\toprule
+Model & Balanced ACC (\%) & ROC-AUC & AP & Brier & Log loss\\
+\midrule\endfirsthead
+\multicolumn{6}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & Balanced ACC (\%) & ROC-AUC & AP & Brier & Log loss\\\midrule\endhead
+\midrule\multicolumn{6}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+AdaBoost & 63.32 $\pm$ 5.20 & 0.6934 $\pm$ 0.0507 & 0.5395 $\pm$ 0.0608 & 0.2219 $\pm$ 0.0072 & 0.6359 $\pm$ 0.0147 \\
+Bagging & 63.99 $\pm$ 5.76 & 0.6869 $\pm$ 0.0731 & 0.5014 $\pm$ 0.0791 & 0.2135 $\pm$ 0.0323 & 1.0323 $\pm$ 0.5613 \\
+Decision Tree & 59.39 $\pm$ 3.99 & 0.5939 $\pm$ 0.0399 & 0.3933 $\pm$ 0.0544 & 0.3585 $\pm$ 0.0427 & 9.9069 $\pm$ 1.1785 \\
+Gaussian Naive Bayes & 49.32 $\pm$ 4.91 & 0.5501 $\pm$ 0.0551 & 0.3940 $\pm$ 0.0671 & 0.5526 $\pm$ 0.1303 & 4.9746 $\pm$ 2.5149 \\
+Gradient Boosting & 66.54 $\pm$ 3.42 & 0.7122 $\pm$ 0.0393 & 0.5597 $\pm$ 0.0654 & 0.2056 $\pm$ 0.0200 & 0.6142 $\pm$ 0.0547 \\
+KNN & 55.89 $\pm$ 4.41 & 0.5680 $\pm$ 0.0599 & 0.4017 $\pm$ 0.0682 & 0.2468 $\pm$ 0.0343 & 1.9694 $\pm$ 0.6314 \\
+Logistic Regression & 55.73 $\pm$ 4.98 & 0.6212 $\pm$ 0.0949 & 0.5171 $\pm$ 0.1395 & 0.2141 $\pm$ 0.0242 & 0.6969 $\pm$ 0.1337 \\
+Logistic Regression SGD & 59.24 $\pm$ 6.70 & 0.6250 $\pm$ 0.0589 & 0.4839 $\pm$ 0.0799 & 0.3084 $\pm$ 0.0562 & 2.2682 $\pm$ 0.8510 \\
+MLP 1x5 & 49.00 $\pm$ 1.12 & 0.4720 $\pm$ 0.0612 & 0.3507 $\pm$ 0.0441 & 0.4006 $\pm$ 0.0243 & 1.2116 $\pm$ 0.1887 \\
+MLP 2x5 & 58.27 $\pm$ 3.65 & 0.6369 $\pm$ 0.0588 & 0.4984 $\pm$ 0.1097 & 0.2392 $\pm$ 0.0329 & 0.8368 $\pm$ 0.1828 \\
+MLP LBFGS & 58.07 $\pm$ 4.53 & 0.6008 $\pm$ 0.0533 & 0.4570 $\pm$ 0.0915 & 0.3523 $\pm$ 0.0421 & 7.2773 $\pm$ 1.1876 \\
+Random Forest & 64.40 $\pm$ 3.86 & 0.7188 $\pm$ 0.0547 & 0.5622 $\pm$ 0.0769 & 0.1940 $\pm$ 0.0179 & 0.5717 $\pm$ 0.0428 \\
+SVM Linear & 50.94 $\pm$ 2.31 & 0.6279 $\pm$ 0.0938 & 0.5201 $\pm$ 0.1312 & 0.2206 $\pm$ 0.0159 & 0.6894 $\pm$ 0.1160 \\
+SVM RBF & 53.84 $\pm$ 7.94 & 0.6472 $\pm$ 0.0962 & 0.5091 $\pm$ 0.0992 & 0.2130 $\pm$ 0.0242 & 0.6162 $\pm$ 0.0523 \\
+TabPFN v3.5 & 67.09 $\pm$ 4.17 & 0.7732 $\pm$ 0.0364 & 0.6384 $\pm$ 0.0510 & 0.1770 $\pm$ 0.0182 & 0.5134 $\pm$ 0.0511 \\
+XGBoost & 64.39 $\pm$ 5.46 & 0.6955 $\pm$ 0.0564 & 0.5405 $\pm$ 0.0627 & 0.2332 $\pm$ 0.0376 & 0.8256 $\pm$ 0.1341 \\
+\end{longtable}\endgroup
+
+
+\section{Exploratory matched comparison with TabPFN}
+Under the initial firm-disjoint Inner-Accuracy policy, M18 produced 17 additional true-positive predictions at the same aggregate false-positive count. This represents a 13.71\% relative increase in true positives and a 9.66\% relative reduction in false negatives. The result was exploratory and the classification advantage was not retained under the primary duplicate-aware validation. The pooled counts below are repeated predictions, not independent firms.
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrrrrrr@{}}
+\caption{Exploratory firm-disjoint comparison under Inner-Accuracy.}\\
+\toprule
+Model & ACC (\%) & W-F1 (\%) & TN & FP & FN & TP\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & ACC (\%) & W-F1 (\%) & TN & FP & FN & TP\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Matched TabPFN & 72.22 & 70.12 & 526 & 74 & 176 & 124 \\
+M18 & 74.15 & 72.52 & 526 & 74 & 159 & 141 \\
+\end{longtable}\endgroup
+
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.43\linewidth}\centering\textbf{Matched TabPFN}\\[4pt]
+\begin{tabular}{lrr}\toprule Actual / Predicted & 0 & 1\\\midrule 0 & 526 & 74\\1 & 176 & 124\\\bottomrule\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{0.43\linewidth}\centering\textbf{M18}\\[4pt]
+\begin{tabular}{lrr}\toprule Actual / Predicted & 0 & 1\\\midrule 0 & 526 & 74\\1 & 159 & 141\\\bottomrule\end{tabular}
+\end{minipage}
+\caption{Pooled confusion matrices from the exploratory firm-disjoint Inner-Accuracy comparison. These results do not establish superiority under duplicate-aware validation.}
+\label{fig:s_exploratory_cm}
+\end{figure}
+\section{Primary duplicate-aware comparative evaluation}
+The 12-model comparison uses a common duplicate-aware outer partitioning scheme. The literature-based references are methodological adaptations rather than exact replications. The post-hoc extended threshold grid spans 0.010--0.990 at 0.005 increments, with 0.333 additionally included. Threshold selection uses inner predictions only; outer probabilities were unchanged. Inner-FPR25 is an inner-validation target, not a guarantee of 25\% outer FPR. The single threshold-reproduction discrepancy was attributable to tied optimal thresholds: XGBoost, repeat 2, fold 2, had five equally optimal thresholds from 0.415 to 0.435, including the stored 0.425. The stored threshold was retained.
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4cm}rrrrrr@{}}
+\caption{Duplicate-aware classification results: Fixed 0.333. Fold means (\%).}\\
+\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & Bal. ACC\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & Bal. ACC\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & 63.69 & 64.74 & 47.35 & 68.91 & 55.60 & 65.17 \\
+Cost-sensitive LR & 47.98 & 42.11 & 39.11 & 98.16 & 55.72 & 60.36 \\
+DES-RRC (matched) & 65.40 & 65.67 & 49.16 & 53.46 & 50.25 & 62.73 \\
+DES-RRC (RF--Ridge) & 62.37 & 63.29 & 46.14 & 62.96 & 52.35 & 62.93 \\
+Equal Voting & 66.66 & 67.60 & 50.78 & 71.32 & 58.61 & 68.08 \\
+LR Stacking & 68.31 & 69.18 & 52.51 & 72.84 & 60.35 & 69.61 \\
+M18 & 67.09 & 68.01 & 51.01 & 76.49 & 60.57 & 69.61 \\
+RUSBoost & 57.02 & 57.09 & 42.82 & 82.66 & 56.17 & 63.39 \\
+Random Forest & 64.17 & 65.21 & 48.29 & 70.79 & 56.74 & 66.13 \\
+Static weighted & 67.54 & 68.43 & 51.71 & 75.48 & 60.65 & 69.71 \\
+TabPFN & 66.53 & 67.51 & 50.54 & 77.16 & 60.57 & 69.31 \\
+XGBoost & 66.30 & 66.89 & 50.34 & 60.89 & 54.23 & 65.13 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4cm}rrrrrr@{}}
+\caption{Duplicate-aware pooled confusion counts and rates: Fixed 0.333.}\\
+\toprule
+Model & TN & FP & FN & TP & Rec(1) (\%) & FPR (\%)\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & TN & FP & FN & TP & Rec(1) (\%) & FPR (\%)\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & 367 & 233 & 94 & 206 & 68.67 & 38.83 \\
+Cost-sensitive LR & 137 & 463 & 5 & 295 & 98.33 & 77.17 \\
+DES-RRC (matched) & 431 & 169 & 142 & 158 & 52.67 & 28.17 \\
+DES-RRC (RF--Ridge) & 375 & 225 & 114 & 186 & 62.00 & 37.50 \\
+Equal Voting & 387 & 213 & 87 & 213 & 71.00 & 35.50 \\
+LR Stacking & 397 & 203 & 82 & 218 & 72.67 & 33.83 \\
+M18 & 375 & 225 & 71 & 229 & 76.33 & 37.50 \\
+RUSBoost & 265 & 335 & 52 & 248 & 82.67 & 55.83 \\
+Random Forest & 367 & 233 & 89 & 211 & 70.33 & 38.83 \\
+Static weighted & 382 & 218 & 74 & 226 & 75.33 & 36.33 \\
+TabPFN & 367 & 233 & 68 & 232 & 77.33 & 38.83 \\
+XGBoost & 415 & 185 & 118 & 182 & 60.67 & 30.83 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4cm}rrrrrr@{}}
+\caption{Duplicate-aware classification results: Fixed 0.500. Fold means (\%).}\\
+\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & Bal. ACC\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & Bal. ACC\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & 68.30 & 66.86 & 54.34 & 39.74 & 45.13 & 61.34 \\
+Cost-sensitive LR & 60.26 & 60.36 & 45.23 & 87.19 & 59.25 & 66.95 \\
+DES-RRC (matched) & 68.39 & 66.64 & 55.51 & 37.95 & 44.09 & 61.00 \\
+DES-RRC (RF--Ridge) & 68.64 & 65.14 & 56.33 & 29.39 & 37.33 & 58.96 \\
+Equal Voting & 69.56 & 67.05 & 58.60 & 34.10 & 42.45 & 60.87 \\
+LR Stacking & 71.37 & 68.83 & 62.08 & 36.73 & 45.12 & 62.86 \\
+M18 & 70.90 & 68.43 & 62.48 & 35.63 & 44.56 & 62.25 \\
+RUSBoost & 63.03 & 63.77 & 46.44 & 61.77 & 52.54 & 62.56 \\
+Random Forest & 70.80 & 67.70 & 62.16 & 32.81 & 42.19 & 61.44 \\
+Static weighted & 70.92 & 68.41 & 62.39 & 35.64 & 44.48 & 62.27 \\
+TabPFN & 71.35 & 69.38 & 63.75 & 39.33 & 47.40 & 63.57 \\
+XGBoost & 69.71 & 67.82 & 57.46 & 38.37 & 45.41 & 62.07 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4cm}rrrrrr@{}}
+\caption{Duplicate-aware pooled confusion counts and rates: Fixed 0.500.}\\
+\toprule
+Model & TN & FP & FN & TP & Rec(1) (\%) & FPR (\%)\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & TN & FP & FN & TP & Rec(1) (\%) & FPR (\%)\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & 497 & 103 & 182 & 118 & 39.33 & 17.17 \\
+Cost-sensitive LR & 281 & 319 & 38 & 262 & 87.33 & 53.17 \\
+DES-RRC (matched) & 504 & 96 & 188 & 112 & 37.33 & 16.00 \\
+DES-RRC (RF--Ridge) & 531 & 69 & 213 & 87 & 29.00 & 11.50 \\
+Equal Voting & 525 & 75 & 199 & 101 & 33.67 & 12.50 \\
+LR Stacking & 533 & 67 & 191 & 109 & 36.33 & 11.17 \\
+M18 & 532 & 68 & 194 & 106 & 35.33 & 11.33 \\
+RUSBoost & 381 & 219 & 114 & 186 & 62.00 & 36.50 \\
+Random Forest & 540 & 60 & 203 & 97 & 32.33 & 10.00 \\
+Static weighted & 532 & 68 & 194 & 106 & 35.33 & 11.33 \\
+TabPFN & 525 & 75 & 183 & 117 & 39.00 & 12.50 \\
+XGBoost & 514 & 86 & 187 & 113 & 37.67 & 14.33 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4cm}rrrrrr@{}}
+\caption{Duplicate-aware classification results: Inner-Accuracy. Fold means (\%).}\\
+\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & Bal. ACC\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & Bal. ACC\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & 67.20 & 61.92 & 63.79 & 25.11 & 30.25 & 57.26 \\
+Cost-sensitive LR & 70.26 & 68.32 & 62.98 & 43.01 & 47.49 & 64.04 \\
+DES-RRC (matched) & 67.86 & 63.43 & 60.37 & 25.09 & 32.84 & 57.16 \\
+DES-RRC (RF--Ridge) & 69.32 & 66.61 & 58.77 & 35.33 & 42.06 & 61.03 \\
+Equal Voting & 69.67 & 66.58 & 63.55 & 33.93 & 41.35 & 61.30 \\
+LR Stacking & 70.13 & 68.10 & 63.03 & 41.92 & 46.75 & 63.62 \\
+M18 & 70.68 & 68.15 & 63.24 & 37.91 & 44.76 & 62.75 \\
+RUSBoost & 67.79 & 65.37 & 55.34 & 35.80 & 40.78 & 60.04 \\
+Random Forest & 68.91 & 65.44 & 60.52 & 30.75 & 38.37 & 59.69 \\
+Static weighted & 70.31 & 67.87 & 62.06 & 36.78 & 44.36 & 62.32 \\
+TabPFN & 73.00 & 71.26 & 64.76 & 43.22 & 50.77 & 65.59 \\
+XGBoost & 69.93 & 64.87 & 66.41 & 25.81 & 34.47 & 59.21 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4cm}rrrrrr@{}}
+\caption{Duplicate-aware pooled confusion counts and rates: Inner-Accuracy.}\\
+\toprule
+Model & TN & FP & FN & TP & Rec(1) (\%) & FPR (\%)\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & TN & FP & FN & TP & Rec(1) (\%) & FPR (\%)\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & 534 & 66 & 229 & 71 & 23.67 & 11.00 \\
+Cost-sensitive LR & 507 & 93 & 175 & 125 & 41.67 & 15.50 \\
+DES-RRC (matched) & 536 & 64 & 225 & 75 & 25.00 & 10.67 \\
+DES-RRC (RF--Ridge) & 520 & 80 & 196 & 104 & 34.67 & 13.33 \\
+Equal Voting & 529 & 71 & 202 & 98 & 32.67 & 11.83 \\
+LR Stacking & 509 & 91 & 178 & 122 & 40.67 & 15.17 \\
+M18 & 523 & 77 & 187 & 113 & 37.67 & 12.83 \\
+RUSBoost & 504 & 96 & 194 & 106 & 35.33 & 16.00 \\
+Random Forest & 530 & 70 & 210 & 90 & 30.00 & 11.67 \\
+Static weighted & 525 & 75 & 192 & 108 & 36.00 & 12.50 \\
+TabPFN & 527 & 73 & 170 & 130 & 43.33 & 12.17 \\
+XGBoost & 555 & 45 & 226 & 74 & 24.67 & 7.50 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4cm}rrrrrr@{}}
+\caption{Duplicate-aware classification results: Inner-Balanced. Fold means (\%).}\\
+\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & Bal. ACC\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & Bal. ACC\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & 64.79 & 65.62 & 47.90 & 60.29 & 52.99 & 63.69 \\
+Cost-sensitive LR & 68.63 & 69.42 & 52.07 & 73.62 & 60.63 & 69.66 \\
+DES-RRC (matched) & 63.85 & 64.45 & 47.32 & 56.75 & 50.63 & 62.51 \\
+DES-RRC (RF--Ridge) & 64.55 & 65.19 & 47.94 & 59.03 & 52.10 & 63.40 \\
+Equal Voting & 69.86 & 70.54 & 53.97 & 65.24 & 58.80 & 68.75 \\
+LR Stacking & 68.86 & 69.65 & 52.40 & 73.75 & 60.86 & 69.91 \\
+M18 & 69.45 & 70.17 & 53.34 & 67.32 & 59.12 & 68.90 \\
+RUSBoost & 63.14 & 63.82 & 46.75 & 64.03 & 53.44 & 63.14 \\
+Random Forest & 67.26 & 68.03 & 51.24 & 64.38 & 56.48 & 66.66 \\
+Static weighted & 69.34 & 69.99 & 53.19 & 68.18 & 59.31 & 68.89 \\
+TabPFN & 69.45 & 70.15 & 53.45 & 69.93 & 60.11 & 69.46 \\
+XGBoost & 66.73 & 67.46 & 50.38 & 62.63 & 55.33 & 65.74 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4cm}rrrrrr@{}}
+\caption{Duplicate-aware pooled confusion counts and rates: Inner-Balanced.}\\
+\toprule
+Model & TN & FP & FN & TP & Rec(1) (\%) & FPR (\%)\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & TN & FP & FN & TP & Rec(1) (\%) & FPR (\%)\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & 402 & 198 & 119 & 181 & 60.33 & 33.00 \\
+Cost-sensitive LR & 395 & 205 & 77 & 223 & 74.33 & 34.17 \\
+DES-RRC (matched) & 408 & 192 & 133 & 167 & 55.67 & 32.00 \\
+DES-RRC (RF--Ridge) & 406 & 194 & 125 & 175 & 58.33 & 32.33 \\
+Equal Voting & 433 & 167 & 104 & 196 & 65.33 & 27.83 \\
+LR Stacking & 397 & 203 & 77 & 223 & 74.33 & 33.83 \\
+M18 & 422 & 178 & 97 & 203 & 67.67 & 29.67 \\
+RUSBoost & 375 & 225 & 107 & 193 & 64.33 & 37.50 \\
+Random Forest & 413 & 187 & 107 & 193 & 64.33 & 31.17 \\
+Static weighted & 418 & 182 & 94 & 206 & 68.67 & 30.33 \\
+TabPFN & 414 & 186 & 89 & 211 & 70.33 & 31.00 \\
+XGBoost & 413 & 187 & 112 & 188 & 62.67 & 31.17 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4cm}rrrrrr@{}}
+\caption{Duplicate-aware classification results: Inner-F1. Fold means (\%).}\\
+\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & Bal. ACC\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & Bal. ACC\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & 53.85 & 52.92 & 40.64 & 82.87 & 54.28 & 60.88 \\
+Cost-sensitive LR & 64.63 & 65.01 & 48.31 & 82.71 & 60.53 & 68.82 \\
+DES-RRC (matched) & 54.44 & 53.03 & 42.03 & 83.92 & 55.37 & 61.95 \\
+DES-RRC (RF--Ridge) & 50.71 & 47.41 & 39.72 & 79.63 & 51.60 & 58.02 \\
+Equal Voting & 61.38 & 61.83 & 45.73 & 79.58 & 57.60 & 65.90 \\
+LR Stacking & 64.53 & 64.90 & 48.35 & 82.94 & 60.63 & 68.85 \\
+M18 & 64.49 & 65.05 & 48.37 & 80.44 & 59.84 & 68.31 \\
+RUSBoost & 58.08 & 58.32 & 43.29 & 81.58 & 56.26 & 63.87 \\
+Random Forest & 58.45 & 58.57 & 44.18 & 77.86 & 55.49 & 63.48 \\
+Static weighted & 64.85 & 65.26 & 49.13 & 82.57 & 60.84 & 69.15 \\
+TabPFN & 64.51 & 64.91 & 48.87 & 80.57 & 59.89 & 68.51 \\
+XGBoost & 59.25 & 59.36 & 44.35 & 77.91 & 55.85 & 63.88 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4cm}rrrrrr@{}}
+\caption{Duplicate-aware pooled confusion counts and rates: Inner-F1.}\\
+\toprule
+Model & TN & FP & FN & TP & Rec(1) (\%) & FPR (\%)\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & TN & FP & FN & TP & Rec(1) (\%) & FPR (\%)\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & 235 & 365 & 50 & 250 & 83.33 & 60.83 \\
+Cost-sensitive LR & 331 & 269 & 49 & 251 & 83.67 & 44.83 \\
+DES-RRC (matched) & 240 & 360 & 49 & 251 & 83.67 & 60.00 \\
+DES-RRC (RF--Ridge) & 220 & 380 & 63 & 237 & 79.00 & 63.33 \\
+Equal Voting & 314 & 286 & 61 & 239 & 79.67 & 47.67 \\
+LR Stacking & 330 & 270 & 49 & 251 & 83.67 & 45.00 \\
+M18 & 338 & 262 & 57 & 243 & 81.00 & 43.67 \\
+RUSBoost & 278 & 322 & 55 & 245 & 81.67 & 53.67 \\
+Random Forest & 294 & 306 & 67 & 233 & 77.67 & 51.00 \\
+Static weighted & 335 & 265 & 51 & 249 & 83.00 & 44.17 \\
+TabPFN & 339 & 261 & 58 & 242 & 80.67 & 43.50 \\
+XGBoost & 299 & 301 & 66 & 234 & 78.00 & 50.17 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4cm}rrrrrr@{}}
+\caption{Duplicate-aware classification results: Inner-FPR25. Fold means (\%).}\\
+\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & Bal. ACC\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & Bal. ACC\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & 65.96 & 65.88 & 49.24 & 48.06 & 48.24 & 61.51 \\
+Cost-sensitive LR & 69.88 & 70.55 & 54.07 & 66.23 & 59.09 & 69.00 \\
+DES-RRC (matched) & 65.53 & 65.57 & 49.29 & 49.50 & 48.58 & 61.75 \\
+DES-RRC (RF--Ridge) & 66.87 & 66.18 & 51.35 & 45.30 & 46.94 & 61.85 \\
+Equal Voting & 69.86 & 70.23 & 54.91 & 59.90 & 56.71 & 67.54 \\
+LR Stacking & 70.31 & 71.02 & 54.55 & 68.03 & 60.08 & 69.75 \\
+M18 & 70.68 & 71.25 & 55.52 & 65.41 & 59.51 & 69.38 \\
+RUSBoost & 65.02 & 65.40 & 48.49 & 52.33 & 49.62 & 62.00 \\
+Random Forest & 68.20 & 68.21 & 53.16 & 52.38 & 52.11 & 64.44 \\
+Static weighted & 69.77 & 70.15 & 55.14 & 60.71 & 56.98 & 67.71 \\
+TabPFN & 70.89 & 71.44 & 56.02 & 64.84 & 59.56 & 69.42 \\
+XGBoost & 68.52 & 68.71 & 54.00 & 56.72 & 54.34 & 65.65 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4cm}rrrrrr@{}}
+\caption{Duplicate-aware pooled confusion counts and rates: Inner-FPR25.}\\
+\toprule
+Model & TN & FP & FN & TP & Rec(1) (\%) & FPR (\%)\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & TN & FP & FN & TP & Rec(1) (\%) & FPR (\%)\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & 450 & 150 & 156 & 144 & 48.00 & 25.00 \\
+Cost-sensitive LR & 430 & 170 & 101 & 199 & 66.33 & 28.33 \\
+DES-RRC (matched) & 443 & 157 & 153 & 147 & 49.00 & 26.17 \\
+DES-RRC (RF--Ridge) & 469 & 131 & 167 & 133 & 44.33 & 21.83 \\
+Equal Voting & 450 & 150 & 121 & 179 & 59.67 & 25.00 \\
+LR Stacking & 428 & 172 & 95 & 205 & 68.33 & 28.67 \\
+M18 & 439 & 161 & 103 & 197 & 65.67 & 26.83 \\
+RUSBoost & 428 & 172 & 143 & 157 & 52.33 & 28.67 \\
+Random Forest & 458 & 142 & 144 & 156 & 52.00 & 23.67 \\
+Static weighted & 447 & 153 & 119 & 181 & 60.33 & 25.50 \\
+TabPFN & 443 & 157 & 105 & 195 & 65.00 & 26.17 \\
+XGBoost & 447 & 153 & 130 & 170 & 56.67 & 25.50 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{3.8cm}rrrr@{}}
+\caption{Threshold-independent performance, outer-fold means $\pm$ SD.}\\
+\toprule
+Model & ROC-AUC & AP & Brier & Log loss\\
+\midrule\endfirsthead
+\multicolumn{5}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Model & ROC-AUC & AP & Brier & Log loss\\\midrule\endhead
+\midrule\multicolumn{5}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+TabPFN & 0.7787 $\pm$ 0.0411 & 0.6363 $\pm$ 0.0874 & 0.1773 $\pm$ 0.0127 & 0.5155 $\pm$ 0.0343 \\
+M18 & 0.7697 $\pm$ 0.0404 & 0.6268 $\pm$ 0.0764 & 0.1799 $\pm$ 0.0101 & 0.5263 $\pm$ 0.0237 \\
+Static weighted & 0.7669 $\pm$ 0.0415 & 0.6253 $\pm$ 0.0755 & 0.1814 $\pm$ 0.0099 & 0.5318 $\pm$ 0.0225 \\
+Cost-sensitive LR & 0.7671 $\pm$ 0.0469 & 0.6270 $\pm$ 0.0905 & 0.2419 $\pm$ 0.0304 & 0.6862 $\pm$ 0.0726 \\
+LR Stacking & 0.7686 $\pm$ 0.0445 & 0.6286 $\pm$ 0.0881 & 0.1814 $\pm$ 0.0138 & 0.5371 $\pm$ 0.0333 \\
+XGBoost & 0.7186 $\pm$ 0.0433 & 0.5781 $\pm$ 0.0792 & 0.1981 $\pm$ 0.0179 & 0.5854 $\pm$ 0.0459 \\
+Equal Voting & 0.7458 $\pm$ 0.0348 & 0.5956 $\pm$ 0.0722 & 0.1869 $\pm$ 0.0113 & 0.5495 $\pm$ 0.0263 \\
+DES-RRC (RF--Ridge) & 0.6693 $\pm$ 0.0482 & 0.4945 $\pm$ 0.0725 & 0.2180 $\pm$ 0.0221 & 1.0510 $\pm$ 0.3938 \\
+Random Forest & 0.7163 $\pm$ 0.0348 & 0.5630 $\pm$ 0.0783 & 0.1949 $\pm$ 0.0098 & 0.5731 $\pm$ 0.0219 \\
+DES-RRC (matched) & 0.6923 $\pm$ 0.0543 & 0.5246 $\pm$ 0.0851 & 0.2092 $\pm$ 0.0243 & 0.8484 $\pm$ 0.1990 \\
+RUSBoost & 0.6938 $\pm$ 0.0459 & 0.5390 $\pm$ 0.0650 & 0.2167 $\pm$ 0.0171 & 0.6213 $\pm$ 0.0414 \\
+Bagging & 0.6894 $\pm$ 0.0296 & 0.5175 $\pm$ 0.0730 & 0.2052 $\pm$ 0.0138 & 0.6503 $\pm$ 0.0994 \\
+\end{longtable}\endgroup
+
+
+\section{Complete paired statistical comparisons}
+The final statistical analysis uses 5,000 group-level bootstrap replications for unadjusted 95\% confidence intervals and 20,000 paired group-level permutations for significance tests. Predictions from the same duplicate-aware validation group, including repeated predictions, are treated jointly. The 132 distinct hypotheses comprise 88 classification tests (11 references, two policies, four metrics) and 44 threshold-independent tests (11 references, four metrics). Holm adjustment is applied jointly across these 132 tests. All values in the following tables are pooled. Differences are M18 minus the reference; negative differences favour M18 for Brier score and logarithmic loss. Inference is conditional on the generated predictions and does not account for model-development uncertainty. There were 45 Holm-significant differences favouring M18 and none favouring the reference models. A nonsignificant difference does not establish equivalence.
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{2.8cm}lrrrrrr@{}}
+\caption{Complete paired comparisons: Inner-Accuracy.}\\
+\toprule
+Reference & Metric & M18 & Ref. & $\Delta$ & 95\% CI & $p$ & $p_H$\\
+\midrule\endfirsthead
+\multicolumn{8}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Reference & Metric & M18 & Ref. & $\Delta$ & 95\% CI & $p$ & $p_H$\\\midrule\endhead
+\midrule\multicolumn{8}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & Accuracy & 0.7067 & 0.6722 & 0.0344 & [0.0089, 0.0618] & 0.0129 & 0.919 \\
+Bagging & Recall(1) & 0.3767 & 0.2367 & 0.1400 & [0.0879, 0.1932] & 5e-05 & 0.0066 \\
+Bagging & F1(1) & 0.4612 & 0.3249 & 0.1363 & [0.0828, 0.1916] & 5e-05 & 0.0066 \\
+Bagging & MCC & 0.2869 & 0.1662 & 0.1206 & [0.0524, 0.1924] & 0.0012 & 0.104 \\
+Cost-sensitive LR & Accuracy & 0.7067 & 0.7022 & 0.0044 & [-0.0170, 0.0263] & 0.765 & 1 \\
+Cost-sensitive LR & Recall(1) & 0.3767 & 0.4167 & -0.0400 & [-0.0867, 0.0069] & 0.133 & 1 \\
+Cost-sensitive LR & F1(1) & 0.4612 & 0.4826 & -0.0214 & [-0.0640, 0.0235] & 0.362 & 1 \\
+Cost-sensitive LR & MCC & 0.2869 & 0.2879 & -0.0011 & [-0.0553, 0.0541] & 0.977 & 1 \\
+DES-RRC (matched) & Accuracy & 0.7067 & 0.6789 & 0.0278 & [0.0000, 0.0544] & 0.0539 & 1 \\
+DES-RRC (matched) & Recall(1) & 0.3767 & 0.2500 & 0.1267 & [0.0728, 0.1809] & 5e-05 & 0.0066 \\
+DES-RRC (matched) & F1(1) & 0.4612 & 0.3417 & 0.1195 & [0.0619, 0.1753] & 0.0003 & 0.0279 \\
+DES-RRC (matched) & MCC & 0.2869 & 0.1870 & 0.0999 & [0.0277, 0.1704] & 0.0099 & 0.733 \\
+DES-RRC (RF--Ridge) & Accuracy & 0.7067 & 0.6933 & 0.0133 & [-0.0139, 0.0393] & 0.37 & 1 \\
+DES-RRC (RF--Ridge) & Recall(1) & 0.3767 & 0.3467 & 0.0300 & [-0.0284, 0.0855] & 0.363 & 1 \\
+DES-RRC (RF--Ridge) & F1(1) & 0.4612 & 0.4298 & 0.0315 & [-0.0265, 0.0866] & 0.278 & 1 \\
+DES-RRC (RF--Ridge) & MCC & 0.2869 & 0.2494 & 0.0375 & [-0.0354, 0.1056] & 0.3 & 1 \\
+Equal Voting & Accuracy & 0.7067 & 0.6967 & 0.0100 & [-0.0086, 0.0290] & 0.368 & 1 \\
+Equal Voting & Recall(1) & 0.3767 & 0.3267 & 0.0500 & [0.0070, 0.0929] & 0.0374 & 1 \\
+Equal Voting & F1(1) & 0.4612 & 0.4179 & 0.0433 & [0.0013, 0.0879] & 0.0533 & 1 \\
+Equal Voting & MCC & 0.2869 & 0.2515 & 0.0354 & [-0.0154, 0.0876] & 0.2 & 1 \\
+LR Stacking & Accuracy & 0.7067 & 0.7011 & 0.0056 & [-0.0145, 0.0260] & 0.679 & 1 \\
+LR Stacking & Recall(1) & 0.3767 & 0.4067 & -0.0300 & [-0.0736, 0.0139] & 0.246 & 1 \\
+LR Stacking & F1(1) & 0.4612 & 0.4756 & -0.0144 & [-0.0563, 0.0273] & 0.519 & 1 \\
+LR Stacking & MCC & 0.2869 & 0.2828 & 0.0040 & [-0.0474, 0.0558] & 0.887 & 1 \\
+RUSBoost & Accuracy & 0.7067 & 0.6778 & 0.0289 & [-0.0011, 0.0586] & 0.0687 & 1 \\
+RUSBoost & Recall(1) & 0.3767 & 0.3533 & 0.0233 & [-0.0329, 0.0786] & 0.486 & 1 \\
+RUSBoost & F1(1) & 0.4612 & 0.4223 & 0.0389 & [-0.0180, 0.0951] & 0.182 & 1 \\
+RUSBoost & MCC & 0.2869 & 0.2184 & 0.0684 & [-0.0063, 0.1419] & 0.0777 & 1 \\
+Random Forest & Accuracy & 0.7067 & 0.6889 & 0.0178 & [-0.0044, 0.0410] & 0.15 & 1 \\
+Random Forest & Recall(1) & 0.3767 & 0.3000 & 0.0767 & [0.0272, 0.1258] & 0.00315 & 0.258 \\
+Random Forest & F1(1) & 0.4612 & 0.3913 & 0.0699 & [0.0200, 0.1214] & 0.00545 & 0.425 \\
+Random Forest & MCC & 0.2869 & 0.2260 & 0.0608 & [0.0000, 0.1239] & 0.0496 & 1 \\
+Static weighted & Accuracy & 0.7067 & 0.7033 & 0.0033 & [-0.0145, 0.0210] & 0.808 & 1 \\
+Static weighted & Recall(1) & 0.3767 & 0.3600 & 0.0167 & [-0.0171, 0.0522] & 0.44 & 1 \\
+Static weighted & F1(1) & 0.4612 & 0.4472 & 0.0140 & [-0.0208, 0.0506] & 0.435 & 1 \\
+Static weighted & MCC & 0.2869 & 0.2752 & 0.0116 & [-0.0348, 0.0578] & 0.644 & 1 \\
+TabPFN & Accuracy & 0.7067 & 0.7300 & -0.0233 & [-0.0424, -0.0034] & 0.0249 & 1 \\
+TabPFN & Recall(1) & 0.3767 & 0.4333 & -0.0567 & [-0.1008, -0.0141] & 0.0147 & 1 \\
+TabPFN & F1(1) & 0.4612 & 0.5169 & -0.0557 & [-0.0962, -0.0152] & 0.00835 & 0.626 \\
+TabPFN & MCC & 0.2869 & 0.3515 & -0.0647 & [-0.1138, -0.0140] & 0.014 & 0.966 \\
+XGBoost & Accuracy & 0.7067 & 0.6989 & 0.0078 & [-0.0173, 0.0322] & 0.593 & 1 \\
+XGBoost & Recall(1) & 0.3767 & 0.2467 & 0.1300 & [0.0775, 0.1834] & 5e-05 & 0.0066 \\
+XGBoost & F1(1) & 0.4612 & 0.3532 & 0.1080 & [0.0520, 0.1653] & 0.00025 & 0.0235 \\
+XGBoost & MCC & 0.2869 & 0.2389 & 0.0480 & [-0.0194, 0.1155] & 0.182 & 1 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{2.8cm}lrrrrrr@{}}
+\caption{Complete paired comparisons: Inner-FPR25.}\\
+\toprule
+Reference & Metric & M18 & Ref. & $\Delta$ & 95\% CI & $p$ & $p_H$\\
+\midrule\endfirsthead
+\multicolumn{8}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Reference & Metric & M18 & Ref. & $\Delta$ & 95\% CI & $p$ & $p_H$\\\midrule\endhead
+\midrule\multicolumn{8}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & Accuracy & 0.7067 & 0.6600 & 0.0467 & [0.0163, 0.0778] & 0.00335 & 0.271 \\
+Bagging & Recall(1) & 0.6567 & 0.4800 & 0.1767 & [0.1183, 0.2338] & 5e-05 & 0.0066 \\
+Bagging & F1(1) & 0.5988 & 0.4848 & 0.1139 & [0.0689, 0.1591] & 5e-05 & 0.0066 \\
+Bagging & MCC & 0.3740 & 0.2312 & 0.1428 & [0.0784, 0.2084] & 5e-05 & 0.0066 \\
+Cost-sensitive LR & Accuracy & 0.7067 & 0.6989 & 0.0078 & [-0.0121, 0.0274] & 0.511 & 1 \\
+Cost-sensitive LR & Recall(1) & 0.6567 & 0.6633 & -0.0067 & [-0.0433, 0.0294] & 0.86 & 1 \\
+Cost-sensitive LR & F1(1) & 0.5988 & 0.5949 & 0.0039 & [-0.0224, 0.0296] & 0.79 & 1 \\
+Cost-sensitive LR & MCC & 0.3740 & 0.3642 & 0.0098 & [-0.0307, 0.0502] & 0.653 & 1 \\
+DES-RRC (matched) & Accuracy & 0.7067 & 0.6556 & 0.0511 & [0.0179, 0.0842] & 0.00305 & 0.253 \\
+DES-RRC (matched) & Recall(1) & 0.6567 & 0.4900 & 0.1667 & [0.0987, 0.2361] & 0.0001 & 0.0101 \\
+DES-RRC (matched) & F1(1) & 0.5988 & 0.4868 & 0.1120 & [0.0602, 0.1665] & 0.0001 & 0.0101 \\
+DES-RRC (matched) & MCC & 0.3740 & 0.2276 & 0.1464 & [0.0729, 0.2217] & 0.00015 & 0.0147 \\
+DES-RRC (RF--Ridge) & Accuracy & 0.7067 & 0.6689 & 0.0378 & [0.0034, 0.0721] & 0.0368 & 1 \\
+DES-RRC (RF--Ridge) & Recall(1) & 0.6567 & 0.4433 & 0.2133 & [0.1446, 0.2808] & 5e-05 & 0.0066 \\
+DES-RRC (RF--Ridge) & F1(1) & 0.5988 & 0.4716 & 0.1272 & [0.0720, 0.1813] & 5e-05 & 0.0066 \\
+DES-RRC (RF--Ridge) & MCC & 0.3740 & 0.2330 & 0.1411 & [0.0656, 0.2139] & 0.00055 & 0.0484 \\
+Equal Voting & Accuracy & 0.7067 & 0.6989 & 0.0078 & [-0.0136, 0.0291] & 0.542 & 1 \\
+Equal Voting & Recall(1) & 0.6567 & 0.5967 & 0.0600 & [0.0144, 0.1045] & 0.0119 & 0.86 \\
+Equal Voting & F1(1) & 0.5988 & 0.5692 & 0.0296 & [-0.0031, 0.0616] & 0.0699 & 1 \\
+Equal Voting & MCC & 0.3740 & 0.3393 & 0.0347 & [-0.0131, 0.0815] & 0.148 & 1 \\
+LR Stacking & Accuracy & 0.7067 & 0.7033 & 0.0033 & [-0.0170, 0.0233] & 0.83 & 1 \\
+LR Stacking & Recall(1) & 0.6567 & 0.6833 & -0.0267 & [-0.0667, 0.0109] & 0.233 & 1 \\
+LR Stacking & F1(1) & 0.5988 & 0.6056 & -0.0068 & [-0.0350, 0.0199] & 0.639 & 1 \\
+LR Stacking & MCC & 0.3740 & 0.3790 & -0.0050 & [-0.0487, 0.0367] & 0.826 & 1 \\
+RUSBoost & Accuracy & 0.7067 & 0.6500 & 0.0567 & [0.0236, 0.0908] & 0.00125 & 0.106 \\
+RUSBoost & Recall(1) & 0.6567 & 0.5233 & 0.1333 & [0.0719, 0.1961] & 5e-05 & 0.0066 \\
+RUSBoost & F1(1) & 0.5988 & 0.4992 & 0.0996 & [0.0537, 0.1473] & 0.00015 & 0.0147 \\
+RUSBoost & MCC & 0.3740 & 0.2317 & 0.1424 & [0.0728, 0.2137] & 0.0002 & 0.0192 \\
+Random Forest & Accuracy & 0.7067 & 0.6822 & 0.0244 & [-0.0055, 0.0549] & 0.141 & 1 \\
+Random Forest & Recall(1) & 0.6567 & 0.5200 & 0.1367 & [0.0775, 0.1967] & 0.0001 & 0.0101 \\
+Random Forest & F1(1) & 0.5988 & 0.5217 & 0.0770 & [0.0318, 0.1250] & 0.00135 & 0.113 \\
+Random Forest & MCC & 0.3740 & 0.2838 & 0.0902 & [0.0249, 0.1581] & 0.0099 & 0.733 \\
+Static weighted & Accuracy & 0.7067 & 0.6978 & 0.0089 & [-0.0077, 0.0252] & 0.349 & 1 \\
+Static weighted & Recall(1) & 0.6567 & 0.6033 & 0.0533 & [0.0199, 0.0875] & 0.00445 & 0.356 \\
+Static weighted & F1(1) & 0.5988 & 0.5710 & 0.0278 & [0.0038, 0.0527] & 0.0303 & 1 \\
+Static weighted & MCC & 0.3740 & 0.3399 & 0.0341 & [-0.0019, 0.0703] & 0.0711 & 1 \\
+TabPFN & Accuracy & 0.7067 & 0.7089 & -0.0022 & [-0.0216, 0.0174] & 0.912 & 1 \\
+TabPFN & Recall(1) & 0.6567 & 0.6500 & 0.0067 & [-0.0286, 0.0425] & 0.854 & 1 \\
+TabPFN & F1(1) & 0.5988 & 0.5982 & 0.0006 & [-0.0257, 0.0265] & 0.972 & 1 \\
+TabPFN & MCC & 0.3740 & 0.3751 & -0.0011 & [-0.0422, 0.0397] & 0.976 & 1 \\
+XGBoost & Accuracy & 0.7067 & 0.6856 & 0.0211 & [-0.0091, 0.0522] & 0.202 & 1 \\
+XGBoost & Recall(1) & 0.6567 & 0.5667 & 0.0900 & [0.0281, 0.1541] & 0.00645 & 0.497 \\
+XGBoost & F1(1) & 0.5988 & 0.5457 & 0.0530 & [0.0077, 0.1006] & 0.0273 & 1 \\
+XGBoost & MCC & 0.3740 & 0.3063 & 0.0677 & [-0.0000, 0.1366] & 0.0536 & 1 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{2.8cm}lrrrrrr@{}}
+\caption{Complete paired comparisons: Probability.}\\
+\toprule
+Reference & Metric & M18 & Ref. & $\Delta$ & 95\% CI & $p$ & $p_H$\\
+\midrule\endfirsthead
+\multicolumn{8}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Reference & Metric & M18 & Ref. & $\Delta$ & 95\% CI & $p$ & $p_H$\\\midrule\endhead
+\midrule\multicolumn{8}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Bagging & ROC-AUC & 0.7653 & 0.6853 & 0.0800 & [0.0540, 0.1065] & 5e-05 & 0.0066 \\
+Bagging & AP & 0.6035 & 0.4977 & 0.1058 & [0.0681, 0.1432] & 5e-05 & 0.0066 \\
+Bagging & Brier & 0.1800 & 0.2052 & -0.0252 & [-0.0332, -0.0176] & 5e-05 & 0.0066 \\
+Bagging & Log loss & 0.5263 & 0.6498 & -0.1235 & [-0.2199, -0.0572] & 5e-05 & 0.0066 \\
+Cost-sensitive LR & ROC-AUC & 0.7653 & 0.7590 & 0.0062 & [-0.0059, 0.0178] & 0.825 & 1 \\
+Cost-sensitive LR & AP & 0.6035 & 0.5940 & 0.0094 & [-0.0099, 0.0286] & 0.823 & 1 \\
+Cost-sensitive LR & Brier & 0.1800 & 0.2416 & -0.0616 & [-0.0810, -0.0420] & 5e-05 & 0.0066 \\
+Cost-sensitive LR & Log loss & 0.5263 & 0.6856 & -0.1592 & [-0.2049, -0.1137] & 5e-05 & 0.0066 \\
+DES-RRC (matched) & ROC-AUC & 0.7653 & 0.6865 & 0.0788 & [0.0469, 0.1107] & 5e-05 & 0.0066 \\
+DES-RRC (matched) & AP & 0.6035 & 0.4870 & 0.1164 & [0.0684, 0.1609] & 5e-05 & 0.0066 \\
+DES-RRC (matched) & Brier & 0.1800 & 0.2092 & -0.0293 & [-0.0400, -0.0187] & 5e-05 & 0.0066 \\
+DES-RRC (matched) & Log loss & 0.5263 & 0.8500 & -0.3237 & [-0.4736, -0.1912] & 5e-05 & 0.0066 \\
+DES-RRC (RF--Ridge) & ROC-AUC & 0.7653 & 0.6591 & 0.1061 & [0.0707, 0.1401] & 5e-05 & 0.0066 \\
+DES-RRC (RF--Ridge) & AP & 0.6035 & 0.4713 & 0.1322 & [0.0849, 0.1775] & 5e-05 & 0.0066 \\
+DES-RRC (RF--Ridge) & Brier & 0.1800 & 0.2181 & -0.0381 & [-0.0487, -0.0270] & 5e-05 & 0.0066 \\
+DES-RRC (RF--Ridge) & Log loss & 0.5263 & 1.0532 & -0.5269 & [-0.7132, -0.3474] & 5e-05 & 0.0066 \\
+Equal Voting & ROC-AUC & 0.7653 & 0.7413 & 0.0240 & [0.0095, 0.0382] & 0.0012 & 0.104 \\
+Equal Voting & AP & 0.6035 & 0.5792 & 0.0243 & [0.0042, 0.0436] & 0.013 & 0.919 \\
+Equal Voting & Brier & 0.1800 & 0.1870 & -0.0070 & [-0.0108, -0.0029] & 0.0004 & 0.0364 \\
+Equal Voting & Log loss & 0.5263 & 0.5496 & -0.0233 & [-0.0334, -0.0128] & 5e-05 & 0.0066 \\
+LR Stacking & ROC-AUC & 0.7653 & 0.7622 & 0.0031 & [-0.0062, 0.0126] & 0.54 & 1 \\
+LR Stacking & AP & 0.6035 & 0.6028 & 0.0007 & [-0.0157, 0.0170] & 0.952 & 1 \\
+LR Stacking & Brier & 0.1800 & 0.1816 & -0.0016 & [-0.0045, 0.0013] & 0.281 & 1 \\
+LR Stacking & Log loss & 0.5263 & 0.5374 & -0.0111 & [-0.0188, -0.0033] & 0.00505 & 0.399 \\
+RUSBoost & ROC-AUC & 0.7653 & 0.6958 & 0.0695 & [0.0401, 0.0997] & 0.00035 & 0.0322 \\
+RUSBoost & AP & 0.6035 & 0.5241 & 0.0794 & [0.0279, 0.1311] & 0.0185 & 1 \\
+RUSBoost & Brier & 0.1800 & 0.2168 & -0.0369 & [-0.0504, -0.0236] & 5e-05 & 0.0066 \\
+RUSBoost & Log loss & 0.5263 & 0.6215 & -0.0951 & [-0.1268, -0.0646] & 5e-05 & 0.0066 \\
+Random Forest & ROC-AUC & 0.7653 & 0.7132 & 0.0521 & [0.0273, 0.0772] & 5e-05 & 0.0066 \\
+Random Forest & AP & 0.6035 & 0.5450 & 0.0585 & [0.0277, 0.0879] & 0.0005 & 0.0445 \\
+Random Forest & Brier & 0.1800 & 0.1950 & -0.0150 & [-0.0211, -0.0088] & 5e-05 & 0.0066 \\
+Random Forest & Log loss & 0.5263 & 0.5731 & -0.0468 & [-0.0629, -0.0304] & 5e-05 & 0.0066 \\
+Static weighted & ROC-AUC & 0.7653 & 0.7608 & 0.0045 & [-0.0022, 0.0115] & 0.19 & 1 \\
+Static weighted & AP & 0.6035 & 0.5983 & 0.0052 & [-0.0031, 0.0141] & 0.226 & 1 \\
+Static weighted & Brier & 0.1800 & 0.1815 & -0.0015 & [-0.0033, 0.0001] & 0.0773 & 1 \\
+Static weighted & Log loss & 0.5263 & 0.5320 & -0.0056 & [-0.0100, -0.0015] & 0.008 & 0.608 \\
+TabPFN & ROC-AUC & 0.7653 & 0.7725 & -0.0072 & [-0.0193, 0.0042] & 0.233 & 1 \\
+TabPFN & AP & 0.6035 & 0.6028 & 0.0006 & [-0.0233, 0.0235] & 0.961 & 1 \\
+TabPFN & Brier & 0.1800 & 0.1774 & 0.0026 & [-0.0009, 0.0062] & 0.144 & 1 \\
+TabPFN & Log loss & 0.5263 & 0.5155 & 0.0108 & [0.0008, 0.0208] & 0.0299 & 1 \\
+XGBoost & ROC-AUC & 0.7653 & 0.7114 & 0.0538 & [0.0274, 0.0797] & 0.0004 & 0.0364 \\
+XGBoost & AP & 0.6035 & 0.5545 & 0.0490 & [0.0136, 0.0830] & 0.0353 & 1 \\
+XGBoost & Brier & 0.1800 & 0.1982 & -0.0182 & [-0.0276, -0.0088] & 0.0002 & 0.0192 \\
+XGBoost & Log loss & 0.5263 & 0.5857 & -0.0593 & [-0.0857, -0.0332] & 5e-05 & 0.0066 \\
+\end{longtable}\endgroup
+
+
+\section{Base-learner and weighting-mechanism ablation}
+The component-wise ablation analysis was conducted under a unified duplicate-aware grouped validation protocol using the extended threshold grid (0.010--0.990, increments of 0.005, additionally including 0.333). The controlled Static Gating configuration retains the minimum TabPFN weight constraint while removing observation-specific gating terms and is distinct from the separately evaluated Static Weighted reference. All ablation configurations were evaluated using the same outer-fold partitions and metric aggregation procedures. Paired statistical inference was based on 5,000 group-level bootstrap replications and 20,000 paired group-level permutations, with Holm correction applied jointly across all 60 ablation comparisons.
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{3.7cm}rrrrrrr@{}}
+\caption{Unified ablation, pooled results: Inner-Accuracy.}\\
+\toprule
+Configuration & ACC (\%) & Rec(1) (\%) & FPR (\%) & F1(1) & MCC & TP & FP\\
+\midrule\endfirsthead
+\multicolumn{8}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Configuration & ACC (\%) & Rec(1) (\%) & FPR (\%) & F1(1) & MCC & TP & FP\\\midrule\endhead
+\midrule\multicolumn{8}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+M18 & 70.67 & 37.67 & 12.83 & 0.4612 & 0.2869 & 113 & 77 \\
+Without TabPFN & 69.33 & 29.00 & 10.50 & 0.3867 & 0.2340 & 87 & 63 \\
+Without XGBoost & 71.11 & 44.33 & 15.50 & 0.5057 & 0.3134 & 133 & 93 \\
+Without RF & 71.22 & 37.00 & 11.67 & 0.4615 & 0.2979 & 111 & 70 \\
+Without BT & 71.11 & 42.00 & 14.33 & 0.4922 & 0.3073 & 126 & 86 \\
+Without weight constraint & 70.11 & 37.33 & 13.50 & 0.4544 & 0.2737 & 112 & 81 \\
+Static Gating & 71.11 & 40.67 & 13.67 & 0.4841 & 0.3040 & 122 & 82 \\
+Equal Voting & 69.67 & 32.67 & 11.83 & 0.4179 & 0.2515 & 98 & 71 \\
+Without financial ratios & 70.89 & 37.33 & 12.33 & 0.4609 & 0.2911 & 112 & 74 \\
+Without derived features & 70.89 & 37.67 & 12.50 & 0.4631 & 0.2918 & 113 & 75 \\
+Raw Probability Gating & 70.33 & 36.00 & 12.50 & 0.4472 & 0.2752 & 108 & 75 \\
+\end{longtable}
+
+\noindent
+\textit{Note:} All metrics are calculated from 900 repeated outer-test predictions obtained from 450 unique observations under duplicate-aware grouped validation using the extended threshold grid (0.010--0.990, increments of 0.005, additionally including 0.333). ACC is calculated from pooled predictions rather than averaged across outer folds.
+
+\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{3.7cm}rrrrrrr@{}}
+\caption{Unified ablation, pooled results: Inner-FPR25.}\\
+\toprule
+Configuration & ACC (\%) & Rec(1) (\%) & FPR (\%) & F1(1) & MCC & TP & FP\\
+\midrule\endfirsthead
+\multicolumn{8}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Configuration & ACC (\%) & Rec(1) (\%) & FPR (\%) & F1(1) & MCC & TP & FP\\\midrule\endhead
+\midrule\multicolumn{8}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+M18 & 70.67 & 65.67 & 26.83 & 0.5988 & 0.3740 & 197 & 161 \\
+Without TabPFN & 69.67 & 55.67 & 23.33 & 0.5502 & 0.3215 & 167 & 140 \\
+Without XGBoost & 70.44 & 65.33 & 27.00 & 0.5957 & 0.3692 & 196 & 162 \\
+Without RF & 70.67 & 65.67 & 26.83 & 0.5988 & 0.3740 & 197 & 161 \\
+Without BT & 71.11 & 64.00 & 25.33 & 0.5963 & 0.3751 & 192 & 152 \\
+Without weight constraint & 70.56 & 61.33 & 24.83 & 0.5814 & 0.3564 & 184 & 149 \\
+Static Gating & 70.00 & 63.33 & 26.67 & 0.5846 & 0.3546 & 190 & 160 \\
+Equal Voting & 69.89 & 59.67 & 25.00 & 0.5692 & 0.3393 & 179 & 150 \\
+Without financial ratios & 70.00 & 63.67 & 26.83 & 0.5859 & 0.3558 & 191 & 161 \\
+Without derived features & 70.56 & 65.00 & 26.67 & 0.5954 & 0.3697 & 195 & 160 \\
+Raw Probability Gating & 70.22 & 64.00 & 26.67 & 0.5890 & 0.3606 & 192 & 160 \\
+\end{longtable}
+
+\noindent
+\textit{Note:} All metrics are calculated from 900 repeated outer-test predictions obtained from 450 unique observations under duplicate-aware grouped validation using the extended threshold grid (0.010--0.990, increments of 0.005, additionally including 0.333). ACC is calculated from pooled predictions rather than averaged across outer folds.
+
+\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{5cm}rrrr@{}}
+\caption{Unified ablation, fold-mean probability metrics.}\\
+\toprule
+Configuration & ROC-AUC & AP & Brier & Log loss\\
+\midrule\endfirsthead
+\multicolumn{5}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Configuration & ROC-AUC & AP & Brier & Log loss\\\midrule\endhead
+\midrule\multicolumn{5}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+M18 & 0.7697 & 0.6268 & 0.1799 & 0.5263 \\
+Without TabPFN & 0.7186 & 0.5678 & 0.1943 & 0.5721 \\
+Without XGBoost & 0.7706 & 0.6288 & 0.1797 & 0.5256 \\
+Without RF & 0.7702 & 0.6280 & 0.1798 & 0.5244 \\
+Without BT & 0.7744 & 0.6349 & 0.1790 & 0.5237 \\
+Without weight constraint & 0.7633 & 0.6200 & 0.1822 & 0.5338 \\
+Static Gating & 0.7709 & 0.6300 & 0.1797 & 0.5259 \\
+Equal Voting & 0.7458 & 0.5956 & 0.1869 & 0.5495 \\
+Without financial ratios & 0.7700 & 0.6287 & 0.1800 & 0.5265 \\
+Without derived features & 0.7709 & 0.6297 & 0.1796 & 0.5255 \\
+Raw Probability Gating & 0.7711 & 0.6309 & 0.1797 & 0.5259 \\
+\end{longtable}
+
+\noindent
+\textit{Note:} All probability metrics are averaged across ten outer folds under the unified duplicate-aware grouped validation protocol. These metrics are independent of the classification threshold policy. AP denotes average precision.
+
+\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{3.1cm}lrrrrrr@{}}
+\caption{Unified paired ablation comparisons: threshold-dependent metrics.}\\
+\toprule
+Comparator & Metric & M18 & Comp. & $\Delta$ & 95\% CI & $p$ & $p_{\mathrm{Holm}}$\\
+\midrule\endfirsthead
+\multicolumn{8}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Comparator & Metric & M18 & Comp. & $\Delta$ & 95\% CI & $p$ & $p_{\mathrm{Holm}}$\\\midrule\endhead
+\midrule\multicolumn{8}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Without TabPFN & ACC & 0.7068 & 0.6933 & 0.0135 & [-0.0071, 0.0352] & 0.21414 & 1.00000 \\
+Without TabPFN & Recall & 0.6567 & 0.5567 & 0.1000 & [0.0469, 0.1536] & 0.00040 & \textbf{0.02200} \\
+Without TabPFN & FPR & 0.2683 & 0.2333 & -0.0350 & [-0.0634, -0.0067] & 0.02125 & 1.00000 \\
+\midrule
+Without XGBoost & ACC & 0.7068 & 0.7111 & -0.0043 & [-0.0189, 0.0107] & 0.61592 & 1.00000 \\
+Without XGBoost & Recall & 0.6567 & 0.6533 & 0.0033 & [-0.0211, 0.0296] & 1.00000 & 1.00000 \\
+Without XGBoost & FPR & 0.2683 & 0.2700 & 0.0017 & [-0.0147, 0.0180] & 1.00000 & 1.00000 \\
+\midrule
+Without RF & ACC & 0.7068 & 0.7121 & -0.0054 & [-0.0182, 0.0072] & 0.42308 & 1.00000 \\
+Without RF & Recall & 0.6567 & 0.6567 & 0.0000 & [-0.0177, 0.0191] & 1.00000 & 1.00000 \\
+Without RF & FPR & 0.2683 & 0.2683 & 0.0000 & [-0.0101, 0.0103] & 1.00000 & 1.00000 \\
+\midrule
+Without BT & ACC & 0.7068 & 0.7112 & -0.0044 & [-0.0163, 0.0066] & 0.48728 & 1.00000 \\
+Without BT & Recall & 0.6567 & 0.6400 & 0.0167 & [-0.0061, 0.0411] & 0.27434 & 1.00000 \\
+Without BT & FPR & 0.2683 & 0.2533 & -0.0150 & [-0.0294, -0.0017] & 0.06500 & 1.00000 \\
+\midrule
+Without weight constraint & ACC & 0.7068 & 0.7012 & 0.0056 & [-0.0106, 0.0216] & 0.48933 & 1.00000 \\
+Without weight constraint & Recall & 0.6567 & 0.6133 & 0.0433 & [0.0066, 0.0813] & 0.03380 & 1.00000 \\
+Without weight constraint & FPR & 0.2683 & 0.2483 & -0.0200 & [-0.0362, -0.0050] & 0.02120 & 1.00000 \\
+\midrule
+Static Gating & ACC & 0.7068 & 0.7109 & -0.0042 & [-0.0204, 0.0123] & 0.66947 & 1.00000 \\
+Static Gating & Recall & 0.6567 & 0.6333 & 0.0233 & [0.0000, 0.0473] & 0.08980 & 1.00000 \\
+Static Gating & FPR & 0.2683 & 0.2667 & -0.0017 & [-0.0116, 0.0083] & 1.00000 & 1.00000 \\
+\midrule
+Equal Voting & ACC & 0.7068 & 0.6967 & 0.0101 & [-0.0085, 0.0289] & 0.28764 & 1.00000 \\
+Equal Voting & Recall & 0.6567 & 0.5967 & 0.0600 & [0.0152, 0.1038] & 0.01115 & 0.56862 \\
+Equal Voting & FPR & 0.2683 & 0.2500 & -0.0183 & [-0.0421, 0.0047] & 0.15949 & 1.00000 \\
+\end{longtable}
+
+\noindent
+\textit{Note:} ACC is averaged across ten outer folds under Inner-Accuracy, whereas manipulation-class recall and FPR are pooled under Inner-FPR25. All metrics are expressed as proportions. Positive $\Delta$ values favour M18; differences are calculated as M18 minus comparator for ACC and recall, and comparator minus M18 for FPR. Nominal 95\% confidence intervals are obtained from 5,000 group-level bootstrap replications. Two-sided $p$-values are obtained from 20,000 paired group-level permutations. Holm correction is applied jointly across all 60 ablation comparisons. Bold values indicate statistical significance after Holm correction ($p_{\mathrm{Holm}}<0.05$).
+
+\endgroup
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{3.1cm}lrrrrrr@{}}
+\caption{Unified paired ablation comparisons: threshold-independent metrics.}\\
+\toprule
+Comparator & Metric & M18 & Comp. & $\Delta$ & 95\% CI & $p$ & $p_{\mathrm{Holm}}$\\
+\midrule\endfirsthead
+\multicolumn{8}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Comparator & Metric & M18 & Comp. & $\Delta$ & 95\% CI & $p$ & $p_{\mathrm{Holm}}$\\\midrule\endhead
+\midrule\multicolumn{8}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Without TabPFN & ROC-AUC & 0.7697 & 0.7186 & 0.0510 & [0.0284, 0.0741] & 0.00005 & \textbf{0.00300} \\
+Without TabPFN & Brier & 0.1799 & 0.1943 & 0.0143 & [0.0083, 0.0206] & 0.00005 & \textbf{0.00300} \\
+Without TabPFN & Log loss & 0.5263 & 0.5721 & 0.0459 & [0.0303, 0.0625] & 0.00005 & \textbf{0.00300} \\
+\midrule
+Without XGBoost & ROC-AUC & 0.7697 & 0.7706 & -0.0009 & [-0.0079, 0.0063] & 0.78756 & 1.00000 \\
+Without XGBoost & Brier & 0.1799 & 0.1797 & -0.0002 & [-0.0020, 0.0016] & 0.82071 & 1.00000 \\
+Without XGBoost & Log loss & 0.5263 & 0.5256 & -0.0007 & [-0.0048, 0.0033] & 0.73951 & 1.00000 \\
+\midrule
+Without RF & ROC-AUC & 0.7697 & 0.7702 & -0.0006 & [-0.0038, 0.0027] & 0.64247 & 1.00000 \\
+Without RF & Brier & 0.1799 & 0.1798 & -0.0002 & [-0.0007, 0.0004] & 0.52657 & 1.00000 \\
+Without RF & Log loss & 0.5263 & 0.5244 & -0.0019 & [-0.0031, -0.0005] & 0.00700 & 0.36398 \\
+\midrule
+Without BT & ROC-AUC & 0.7697 & 0.7744 & -0.0047 & [-0.0099, 0.0001] & 0.03075 & 1.00000 \\
+Without BT & Brier & 0.1799 & 0.1790 & -0.0009 & [-0.0018, 0.0000] & 0.05465 & 1.00000 \\
+Without BT & Log loss & 0.5263 & 0.5237 & -0.0025 & [-0.0045, -0.0004] & 0.01570 & 0.78496 \\
+\midrule
+Without weight constraint & ROC-AUC & 0.7697 & 0.7633 & 0.0064 & [-0.0008, 0.0134] & 0.07290 & 1.00000 \\
+Without weight constraint & Brier & 0.1799 & 0.1822 & 0.0023 & [0.0003, 0.0041] & 0.01750 & 0.85746 \\
+Without weight constraint & Log loss & 0.5263 & 0.5338 & 0.0075 & [0.0029, 0.0121] & 0.00100 & 0.05300 \\
+\midrule
+Static Gating & ROC-AUC & 0.7697 & 0.7709 & -0.0012 & [-0.0049, 0.0021] & 0.43178 & 1.00000 \\
+Static Gating & Brier & 0.1799 & 0.1797 & -0.0002 & [-0.0008, 0.0004] & 0.59692 & 1.00000 \\
+Static Gating & Log loss & 0.5263 & 0.5259 & -0.0003 & [-0.0022, 0.0014] & 0.73656 & 1.00000 \\
+\midrule
+Equal Voting & ROC-AUC & 0.7697 & 0.7458 & 0.0239 & [0.0094, 0.0388] & 0.00050 & \textbf{0.02700} \\
+Equal Voting & Brier & 0.1799 & 0.1869 & 0.0070 & [0.0033, 0.0109] & 0.00035 & \textbf{0.01960} \\
+Equal Voting & Log loss & 0.5263 & 0.5495 & 0.0232 & [0.0133, 0.0335] & 0.00005 & \textbf{0.00300} \\
+\end{longtable}
+
+\noindent
+\textit{Note:} All probability metrics are averaged across ten outer folds and are independent of the classification threshold policy. Positive $\Delta$ values favour M18; differences are calculated as M18 minus comparator for ROC-AUC, and comparator minus M18 for Brier and log loss. Nominal 95\% confidence intervals are obtained from 5,000 group-level bootstrap replications. Two-sided $p$-values are obtained from 20,000 paired group-level permutations. Holm correction is applied jointly across all 60 ablation comparisons. Bold values indicate statistical significance after Holm correction ($p_{\mathrm{Holm}}<0.05$).
+
+\endgroup
+
+
+\section{Controlled meta-level feature ablation}
+The selected fold-specific gating hyperparameters and base-learner probabilities were retained while the gating layer was refitted. The four configurations isolate the contributions of derived probability features and additional financial ratios. All configurations were evaluated under the same duplicate-aware grouped validation protocol, extended threshold grid, and metric aggregation procedures used in the preceding ablation analysis. The full hybrid model served as the common reference for the 18 paired meta-level feature comparisons, which were included in the unified Holm correction family of 60 ablation tests.
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrr@{}}
+\caption{Selected additional financial ratios in the duplicate-aware full M18 model.}\\
+\toprule
+$K$ & Outer folds & Share (\%)\\
+\midrule\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+$K$ & Outer folds & Share (\%)\\\midrule\endhead
+\midrule\multicolumn{3}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+0 & 3 & 30 \\
+7 & 1 & 10 \\
+14 & 6 & 60 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4.2cm}rrrrrr@{}}
+\caption{Meta-level ablation: Inner-Accuracy. Fold-mean classification metrics (\%) and pooled counts.}\\
+\toprule
+Configuration & ACC & W-F1 & Rec(1) & F1(1) & TP & FP\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Configuration & ACC & W-F1 & Rec(1) & F1(1) & TP & FP\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Full M18 & 70.68 & 68.15 & 37.91 & 44.76 & 113 & 77 \\
+Raw probability gating & 70.32 & 67.73 & 36.69 & 44.06 & 108 & 75 \\
+Without derived features & 70.86 & 68.39 & 38.62 & 45.42 & 113 & 75 \\
+Without financial ratios & 70.87 & 68.36 & 38.17 & 45.19 & 112 & 74 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4.2cm}rrrrrr@{}}
+\caption{Meta-level ablation: Inner-FPR25. Fold-mean classification metrics (\%) and pooled counts.}\\
+\toprule
+Configuration & ACC & W-F1 & Rec(1) & F1(1) & TP & FP\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Configuration & ACC & W-F1 & Rec(1) & F1(1) & TP & FP\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Full M18 & 70.68 & 71.25 & 65.41 & 59.51 & 197 & 161 \\
+Raw probability gating & 70.23 & 70.76 & 64.10 & 58.65 & 192 & 160 \\
+Without derived features & 70.56 & 71.09 & 64.69 & 59.05 & 195 & 160 \\
+Without financial ratios & 70.00 & 70.55 & 63.74 & 58.36 & 191 & 161 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4cm}rrrr@{}}
+\caption{Meta-level ablation probability metrics, fold means $\pm$ SD.}\\
+\toprule
+Configuration & ROC-AUC & AP & Brier & Log loss\\
+\midrule\endfirsthead
+\multicolumn{5}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Configuration & ROC-AUC & AP & Brier & Log loss\\\midrule\endhead
+\midrule\multicolumn{5}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Full M18 & 0.7697 $\pm$ 0.0404 & 0.6268 $\pm$ 0.0764 & 0.1799 $\pm$ 0.0101 & 0.5263 $\pm$ 0.0237 \\
+Raw probability gating & 0.7711 $\pm$ 0.0398 & 0.6309 $\pm$ 0.0734 & 0.1797 $\pm$ 0.0099 & 0.5259 $\pm$ 0.0233 \\
+Without derived features & 0.7709 $\pm$ 0.0402 & 0.6297 $\pm$ 0.0727 & 0.1796 $\pm$ 0.0100 & 0.5255 $\pm$ 0.0235 \\
+Without financial ratios & 0.7700 $\pm$ 0.0396 & 0.6287 $\pm$ 0.0754 & 0.1800 $\pm$ 0.0100 & 0.5265 $\pm$ 0.0236 \\
+\end{longtable}\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}p{4.1cm}rrr@{}}
+\caption{Gating complexity only; excludes base-learner costs.}\\
+\toprule
+Configuration & Mean inputs & Mean params. & Reduction (\%)\\
+\midrule\endfirsthead
+\multicolumn{4}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Configuration & Mean inputs & Mean params. & Reduction (\%)\\\midrule\endhead
+\midrule\multicolumn{4}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+Full M18 & 20.1 & 84.4 & 0.0 \\
+Raw probability gating & 4.0 & 20.0 & 76.3 \\
+Without derived features & 13.1 & 56.4 & 33.2 \\
+Without financial ratios & 11.0 & 48.0 & 43.1 \\
+\end{longtable}
+
+\noindent
+\textit{Note:} Input dimensions and trainable gating parameters are averaged across ten outer folds. Parameter reduction is calculated relative to the full hybrid configuration.
+
+\endgroup
+
+The parameter count includes gating coefficients and intercepts. The probability-only configuration reduces the mean parameter count from 84.4 to 20 (76.30\%). 
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrrrrrr@{}}
+\caption{Meta-level ablation: Full Hybrid versus Without Derived Features.}\\
+\toprule
+Metric & Full Hybrid & Comp. & $\Delta$ & 95\% CI & $p$ & $p_{\mathrm{Holm}}$\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Metric & Full Hybrid & Comp. & $\Delta$ & 95\% CI & $p$ & $p_{\mathrm{Holm}}$\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+ACC & 0.7068 & 0.7086 & -0.0018 & [-0.0139, 0.0103] & 0.84771 & 1.00000 \\
+Recall(1) & 0.6567 & 0.6500 & 0.0067 & [-0.0063, 0.0210] & 0.63142 & 1.00000 \\
+FPR & 0.2683 & 0.2667 & -0.0017 & [-0.0103, 0.0068] & 1.00000 & 1.00000 \\
+ROC-AUC & 0.7697 & 0.7709 & -0.0012 & [-0.0040, 0.0014] & 0.27149 & 1.00000 \\
+Brier & 0.1799 & 0.1796 & -0.0004 & [-0.0010, 0.0002] & 0.21769 & 1.00000 \\
+Log loss & 0.5263 & 0.5255 & -0.0008 & [-0.0027, 0.0008] & 0.40073 & 1.00000 \\
+\end{longtable}
+
+\noindent
+\textit{Note:} ACC is evaluated under Inner-Accuracy, while Recall(1) and FPR are evaluated under Inner-FPR25. ACC and probability metrics are averaged across ten outer folds; Recall(1) and FPR are pooled. Positive $\Delta$ values favour the full hybrid model. Nominal 95\% confidence intervals are based on 5,000 group-level bootstrap replications, and two-sided $p$-values are based on 20,000 paired group-level permutations. Holm correction is applied jointly across all 60 ablation comparisons.
+
+\endgroup
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrrrrrr@{}}
+\caption{Meta-level ablation: Full Hybrid versus Raw Probability Gating.}\\
+\toprule
+Metric & Full Hybrid & Comp. & $\Delta$ & 95\% CI & $p$ & $p_{\mathrm{Holm}}$\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Metric & Full Hybrid & Comp. & $\Delta$ & 95\% CI & $p$ & $p_{\mathrm{Holm}}$\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+ACC & 0.7068 & 0.7032 & 0.0036 & [-0.0071, 0.0147] & 0.45033 & 1.00000 \\
+Recall(1) & 0.6567 & 0.6400 & 0.0167 & [-0.0034, 0.0394] & 0.23304 & 1.00000 \\
+FPR & 0.2683 & 0.2667 & -0.0017 & [-0.0115, 0.0083] & 1.00000 & 1.00000 \\
+ROC-AUC & 0.7697 & 0.7711 & -0.0014 & [-0.0045, 0.0013] & 0.19864 & 1.00000 \\
+Brier & 0.1799 & 0.1797 & -0.0002 & [-0.0009, 0.0003] & 0.42218 & 1.00000 \\
+Log loss & 0.5263 & 0.5259 & -0.0003 & [-0.0019, 0.0011] & 0.66812 & 1.00000 \\
+\end{longtable}
+
+\noindent
+\textit{Note:} ACC is evaluated under Inner-Accuracy, while Recall(1) and FPR are evaluated under Inner-FPR25. ACC and probability metrics are averaged across ten outer folds; Recall(1) and FPR are pooled. Positive $\Delta$ values favour the full hybrid model. Nominal 95\% confidence intervals are based on 5,000 group-level bootstrap replications, and two-sided $p$-values are based on 20,000 paired group-level permutations. Holm correction is applied jointly across all 60 ablation comparisons.
+
+\endgroup
+
+
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrrrrrr@{}}
+\caption{Meta-level ablation: Full Hybrid versus Without Financial Ratios.}\\
+\toprule
+Metric & Full Hybrid & Comp. & $\Delta$ & 95\% CI & $p$ & $p_{\mathrm{Holm}}$\\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Metric & Full Hybrid & Comp. & $\Delta$ & 95\% CI & $p$ & $p_{\mathrm{Holm}}$\\\midrule\endhead
+\midrule\multicolumn{7}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+ACC & 0.7068 & 0.7087 & -0.0019 & [-0.0139, 0.0106] & 0.83566 & 1.00000 \\
+Recall(1) & 0.6567 & 0.6367 & 0.0200 & [0.0037, 0.0397] & 0.06400 & 1.00000 \\
+FPR & 0.2683 & 0.2683 & 0.0000 & [-0.0066, 0.0067] & 1.00000 & 1.00000 \\
+ROC-AUC & 0.7697 & 0.7700 & -0.0003 & [-0.0021, 0.0014] & 0.60992 & 1.00000 \\
+Brier & 0.1799 & 0.1800 & 0.0000 & [-0.0003, 0.0004] & 0.82941 & 1.00000 \\
+Log loss & 0.5263 & 0.5265 & 0.0003 & [-0.0006, 0.0012] & 0.56167 & 1.00000 \\
+\end{longtable}
+
+\noindent
+\textit{Note:} ACC is evaluated under Inner-Accuracy, while Recall(1) and FPR are evaluated under Inner-FPR25. ACC and probability metrics are averaged across ten outer folds; Recall(1) and FPR are pooled. Positive $\Delta$ values favour the full hybrid model. Nominal 95\% confidence intervals are based on 5,000 group-level bootstrap replications, and two-sided $p$-values are based on 20,000 paired group-level permutations. Holm correction is applied jointly across all 60 ablation comparisons.
+
+\endgroup
+
+\begingroup\scriptsize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}lrrr@{}}
+\caption{Summary of statistical significance across the unified ablation comparisons.}\\
+\toprule
+Metric & Total tests & Unadjusted $p<0.05$ & Holm-adjusted $p<0.05$\\
+\midrule\endfirsthead
+\multicolumn{4}{l}{\tablename\ \thetable\ (continued)}\\\toprule
+Metric & Total tests & Unadjusted $p<0.05$ & Holm-adjusted $p<0.05$\\\midrule\endhead
+\midrule\multicolumn{4}{r}{Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+ACC & 10 & 0 & 0 \\
+Recall(1) & 10 & 3 & 1 \\
+FPR & 10 & 2 & 0 \\
+ROC-AUC & 10 & 3 & 2 \\
+Brier & 10 & 3 & 2 \\
+Log loss & 10 & 5 & 2 \\
+\midrule
+\textbf{Total} & \textbf{60} & \textbf{16} & \textbf{7} \\
+\end{longtable}
+
+\noindent
+\textit{Note:} Holm correction is applied jointly across all 60 comparisons. All seven statistically significant comparisons after correction favour the full hybrid model.
+
+\endgroup
+
+The 60 paired ablation tests constitute a single Holm correction family, comprising 42 base-learner and weighting-mechanism comparisons and 18 meta-level feature comparisons. Statistical inference is based on 5,000 group-level bootstrap replications and 20,000 paired group-level permutations. Seven comparisons remained statistically significant after Holm correction, all favouring the full hybrid model. None of the 18 meta-level feature comparisons remained statistically significant after correction. However, the absence of statistical significance does not establish equivalence or demonstrate that the removed components have no effect.
+
+
+\clearpage
+\section{Manipulation intensity sensitivity analysis}
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{@{}lrrrrr@{}}
+\caption{Sample composition of the manipulation-intensity sensitivity scenarios.}
+\label{tab:sensitivity_scenarios}\\
+
+\toprule
+Scenario & N & Class 0 & Class 1 & Prevalence (\%) & OOF N \\
+\midrule
+\endfirsthead
+
+\multicolumn{6}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+Scenario & N & Class 0 & Class 1 & Prevalence (\%) & OOF N \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{6}{r}{Continued on next page}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Full dataset       & 450 & 300 & 150 & 33.33 & 900 \\
+Known MI           & 450 & 300 & 150 & 33.33 & 900 \\
+Extreme excluded   & 431 & 300 & 131 & 30.39 & 862 \\
+Non-extreme known  & 431 & 300 & 131 & 30.39 & 862 \\
+MI $<$ 75\%        & 427 & 300 & 127 & 29.74 & 854 \\
+MI $<$ 50\%        & 424 & 300 & 124 & 29.25 & 848 \\
+MI $<$ 30\%        & 419 & 300 & 119 & 28.40 & 838 \\
+MI $<$ 20\%        & 408 & 300 & 108 & 26.47 & 816 \\
+MI $<$ 10\%        & 394 & 300 & 94  & 23.86 & 788 \\
+MI $<$ 5\%         & 377 & 300 & 77  & 20.42 & 754 \\
+
+\end{longtable}
+
+\noindent
+\textit{Note:} MI: Manipulation intensity; N: Number of unique observations; OOF N: Number of repeated outer-test predictions. All 300 unmodified observations were retained across scenarios. Manipulation intensity values were available for all 150 manipulated observations. The extreme-excluded scenario excludes 19 observations exceeding the 87.00\% threshold. Known MI and Full dataset are identical, as are Non-extreme known and Extreme excluded. Each observation contributes two outer-test predictions.
+
+\endgroup
+
+\vspace{3mm}
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{@{}lrrrrrrrr@{}}
+\caption{Held-out manipulation-class recall across non-overlapping manipulation-intensity bands.}
+\label{tab:intensity_bands}\\
+
+\toprule
+
+& & & \multicolumn{3}{c}{Inner-Accuracy}
+& \multicolumn{3}{c}{Inner-FPR25}\\
+
+\cmidrule(lr){4-6}
+\cmidrule(lr){7-9}
+
+MI band (\%) & N & OOF N
+& TP & FN & Rec(1) (\%)
+& TP & FN & Rec(1) (\%)\\
+
+\midrule
+\endfirsthead
+
+\multicolumn{9}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+
+& & & \multicolumn{3}{c}{Inner-Accuracy}
+& \multicolumn{3}{c}{Inner-FPR25}\\
+
+\cmidrule(lr){4-6}
+\cmidrule(lr){7-9}
+
+MI band (\%) & N & OOF N
+& TP & FN & Rec(1) (\%)
+& TP & FN & Rec(1) (\%)\\
+
+\midrule
+\endhead
+
+\midrule
+\multicolumn{9}{r}{Continued on next page}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+$<$5          & 77 & 154 & 52 & 102 & 33.77 & 93 & 61 & 60.39 \\
+5--$<$10      & 17 & 34  & 10 & 24  & 29.41 & 22 & 12 & 64.71 \\
+10--$<$20     & 14 & 28  & 13 & 15  & 46.43 & 24 & 4  & 85.71 \\
+20--$<$30     & 11 & 22  & 8  & 14  & 36.36 & 11 & 11 & 50.00 \\
+30--$<$50     & 5  & 10  & 6  & 4   & 60.00 & 8  & 2  & 80.00 \\
+50--$<$75     & 3  & 6   & 2  & 4   & 33.33 & 3  & 3  & 50.00 \\
+75--87.00     & 4  & 8   & 4  & 4   & 50.00 & 4  & 4  & 50.00 \\
+Extreme       & 19 & 38  & 19 & 19  & 50.00 & 32 & 6  & 84.21 \\
+
+\end{longtable}
+
+\noindent
+\textit{Note:} MI: Manipulation intensity; N: Number of unique manipulated observations; OOF N: Number of repeated outer-test predictions; TP: True positives; FN: False negatives; Rec(1): Manipulation-class recall. Extreme observations have manipulation intensities exceeding the 87.00\% threshold. Results were obtained using fixed outer-test predictions and decision thresholds from the primary duplicate-aware grouped validation. The intensity bands contain only manipulated observations; therefore, band-specific FPR and precision are not reported.
+
+\endgroup
+
+\vspace{3mm}
+
+% Supplementary Table S39
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{@{}p{2.35cm}rrrrrrr@{}}
+\caption{Comparative held-out sensitivity analysis across manipulation-intensity scenarios.}
+\label{tab:sensitivity_heldout_all}\\
+
+\toprule
+Scenario & TabPFN & XGBoost & RF & BT & Equal & Static & M18 \\
+\midrule
+\endfirsthead
+
+\multicolumn{8}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+Scenario & TabPFN & XGBoost & RF & BT & Equal & Static & M18 \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{8}{r}{Continued on next page}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Full dataset
+& 0.7725 & 0.7114 & 0.7132 & 0.6853 & 0.7413 & 0.7608 & 0.7653 \\
+& 43.33/12.17 & 35.00/12.17 & 30.33/11.67 & 28.67/15.00 & 32.67/11.83 & 36.00/12.50 & 38.00/13.17 \\
+& 65.00/26.17 & 56.67/25.50 & 52.00/23.67 & 48.00/25.00 & 59.67/25.00 & 60.33/25.50 & 65.67/26.83 \\
+\midrule
+
+Known MI
+& 0.7725 & 0.7114 & 0.7132 & 0.6853 & 0.7413 & 0.7608 & 0.7653 \\
+& 43.33/12.17 & 35.00/12.17 & 30.33/11.67 & 28.67/15.00 & 32.67/11.83 & 36.00/12.50 & 38.00/13.17 \\
+& 65.00/26.17 & 56.67/25.50 & 52.00/23.67 & 48.00/25.00 & 59.67/25.00 & 60.33/25.50 & 65.67/26.83 \\
+\midrule
+
+Extreme excluded
+& 0.7600 & 0.6943 & 0.6922 & 0.6654 & 0.7233 & 0.7451 & 0.7510 \\
+& 41.22/12.17 & 31.68/12.17 & 27.48/11.67 & 26.34/15.00 & 28.63/11.83 & 33.21/12.50 & 36.26/13.17 \\
+& 62.60/26.17 & 53.44/25.50 & 49.62/23.67 & 45.42/25.00 & 57.25/25.00 & 57.25/25.50 & 62.98/26.83 \\
+\midrule
+
+Non-extreme known
+& 0.7600 & 0.6943 & 0.6922 & 0.6654 & 0.7233 & 0.7451 & 0.7510 \\
+& 41.22/12.17 & 31.68/12.17 & 27.48/11.67 & 26.34/15.00 & 28.63/11.83 & 33.21/12.50 & 36.26/13.17 \\
+& 62.60/26.17 & 53.44/25.50 & 49.62/23.67 & 45.42/25.00 & 57.25/25.00 & 57.25/25.50 & 62.98/26.83 \\
+\midrule
+
+MI $<$ 75\%
+& 0.7607 & 0.6955 & 0.6939 & 0.6647 & 0.7239 & 0.7459 & 0.7517 \\
+& 40.94/12.17 & 31.50/12.17 & 27.17/11.67 & 26.38/15.00 & 28.35/11.83 & 32.68/12.50 & 35.83/13.17 \\
+& 62.60/26.17 & 53.54/25.50 & 49.61/23.67 & 45.28/25.00 & 57.48/25.00 & 57.48/25.50 & 63.39/26.83 \\
+\midrule
+
+MI $<$ 50\%
+& 0.7640 & 0.6945 & 0.6944 & 0.6656 & 0.7248 & 0.7476 & 0.7542 \\
+& 41.13/12.17 & 31.45/12.17 & 27.02/11.67 & 26.21/15.00 & 28.23/11.83 & 32.66/12.50 & 35.89/13.17 \\
+& 62.90/26.17 & 53.23/25.50 & 49.19/23.67 & 45.16/25.00 & 57.26/25.00 & 57.66/25.50 & 63.71/26.83 \\
+\midrule
+
+MI $<$ 30\%
+& 0.7620 & 0.6856 & 0.6854 & 0.6565 & 0.7171 & 0.7422 & 0.7494 \\
+& 40.76/12.17 & 29.41/12.17 & 25.21/11.67 & 24.79/15.00 & 26.05/11.83 & 31.51/12.50 & 34.87/13.17 \\
+& 63.03/26.17 & 51.26/25.50 & 47.06/23.67 & 43.70/25.00 & 55.88/25.00 & 56.72/25.50 & 63.03/26.83 \\
+\midrule
+
+MI $<$ 20\%
+& 0.7681 & 0.6933 & 0.6872 & 0.6577 & 0.7225 & 0.7494 & 0.7568 \\
+& 40.74/12.17 & 29.17/12.17 & 24.54/11.67 & 24.54/15.00 & 25.00/11.83 & 30.09/12.50 & 34.72/13.17 \\
+& 63.89/26.17 & 52.31/25.50 & 46.76/23.67 & 43.98/25.00 & 56.48/25.00 & 57.41/25.50 & 64.35/26.83 \\
+\midrule
+
+MI $<$ 10\%
+& 0.7575 & 0.6837 & 0.6764 & 0.6499 & 0.7121 & 0.7398 & 0.7474 \\
+& 38.30/12.17 & 27.66/12.17 & 24.47/11.67 & 23.94/15.00 & 23.94/11.83 & 28.19/12.50 & 32.98/13.17 \\
+& 60.64/26.17 & 52.13/25.50 & 46.28/23.67 & 43.62/25.00 & 54.79/25.00 & 54.79/25.50 & 61.17/26.83 \\
+\midrule
+
+MI $<$ 5\%
+& 0.7643 & 0.6665 & 0.6703 & 0.6353 & 0.7036 & 0.7359 & 0.7473 \\
+& 40.26/12.17 & 23.38/12.17 & 22.73/11.67 & 22.73/15.00 & 22.08/11.83 & 27.27/12.50 & 33.77/13.17 \\
+& 61.69/26.17 & 48.70/25.50 & 45.45/23.67 & 40.91/25.00 & 51.95/25.00 & 51.95/25.50 & 60.39/26.83 \\
+\end{longtable}
+
+\noindent
+\textit{Note:} Each scenario is represented by three consecutive rows: (1) ROC-AUC, (2) manipulation-class recall/FPR (\%) under Inner-Accuracy, and (3) manipulation-class recall/FPR (\%) under Inner-FPR25. MI: Manipulation intensity; RF: Random Forest; BT: Bagged Trees; Equal: Equal Voting; Static: Static Weighted; M18: Proposed dynamic gated stacking framework. Results are calculated from pooled outer-test predictions under primary duplicate-aware grouped validation. Model parameters, predicted probabilities, and fold-specific thresholds remain unchanged across held-out scenarios. Manipulation intensity values were available for all 150 manipulated observations; therefore, Known MI and Full dataset are identical, as are Non-extreme known and Extreme excluded. The full dataset represents the common reference for both sensitivity analyses.
+
+\endgroup
+
+\vspace{3mm}
+
+% Supplementary Table S40
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{@{}p{2.35cm}rrrrrrr@{}}
+\caption{Comparative retraining sensitivity analysis across manipulation-intensity scenarios.}
+\label{tab:sensitivity_retraining_all}\\
+
+\toprule
+Scenario & TabPFN & XGBoost & RF & BT & Equal & Static & M18 \\
+\midrule
+\endfirsthead
+
+\multicolumn{8}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+Scenario & TabPFN & XGBoost & RF & BT & Equal & Static & M18 \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{8}{r}{Continued on next page}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Full dataset
+& 0.7725 & 0.7114 & 0.7132 & 0.6853 & 0.7413 & 0.7608 & 0.7653 \\
+& 43.33/12.17 & 35.00/12.17 & 30.33/11.67 & 28.67/15.00 & 32.67/11.83 & 36.00/12.50 & 38.00/13.17 \\
+& 65.00/26.17 & 56.67/25.50 & 52.00/23.67 & 48.00/25.00 & 59.67/25.00 & 60.33/25.50 & 65.67/26.83 \\
+\midrule
+
+Known MI
+& 0.7725 & 0.7114 & 0.7132 & 0.6853 & 0.7413 & 0.7608 & 0.7653 \\
+& 43.33/12.17 & 35.00/12.17 & 30.33/11.67 & 28.67/15.00 & 32.67/11.83 & 36.00/12.50 & 38.00/13.17 \\
+& 65.00/26.17 & 56.67/25.50 & 52.00/23.67 & 48.00/25.00 & 59.67/25.00 & 60.33/25.50 & 65.67/26.83 \\
+\midrule
+
+Extreme excluded
+& 0.7648 & 0.6980 & 0.7071 & 0.6831 & 0.7346 & 0.7601 & 0.7553 \\
+& 42.75/12.33 & 26.34/9.00 & 22.52/7.33 & 19.08/9.00 & 30.15/9.00 & 33.59/10.33 & 32.82/10.83 \\
+& 65.65/25.17 & 50.00/23.67 & 48.85/21.50 & 40.46/19.00 & 54.58/21.33 & 61.07/23.17 & 62.60/23.83 \\
+\midrule
+
+Non-extreme known
+& 0.7648 & 0.6980 & 0.7071 & 0.6831 & 0.7346 & 0.7601 & 0.7553 \\
+& 42.75/12.33 & 26.34/9.00 & 22.52/7.33 & 19.08/9.00 & 30.15/9.00 & 33.59/10.33 & 32.82/10.83 \\
+& 65.65/25.17 & 50.00/23.67 & 48.85/21.50 & 40.46/19.00 & 54.58/21.33 & 61.07/23.17 & 62.60/23.83 \\
+\midrule
+
+MI $<$ 75\%
+& 0.7709 & 0.7049 & 0.7044 & 0.6779 & 0.7364 & 0.7584 & 0.7665 \\
+& 41.73/12.83 & 24.02/10.00 & 25.98/9.33 & 24.02/8.67 & 25.20/7.33 & 28.74/8.50 & 30.31/10.00 \\
+& 71.65/31.00 & 51.97/23.83 & 53.15/23.00 & 43.31/19.83 & 58.66/23.67 & 64.17/26.33 & 66.14/27.50 \\
+\midrule
+
+MI $<$ 50\%
+& 0.7783 & 0.7046 & 0.7087 & 0.6853 & 0.7423 & 0.7693 & 0.7735 \\
+& 48.39/14.67 & 30.65/11.67 & 26.21/10.50 & 25.81/9.00 & 29.44/9.83 & 42.74/14.17 & 41.13/13.83 \\
+& 72.18/28.83 & 52.82/21.67 & 52.82/22.50 & 47.98/19.83 & 61.69/21.83 & 67.34/25.33 & 68.95/26.67 \\
+\midrule
+
+MI $<$ 30\%
+& 0.7854 & 0.7013 & 0.7081 & 0.6786 & 0.7439 & 0.7759 & 0.7776 \\
+& 36.13/11.33 & 29.41/8.67 & 18.91/8.33 & 21.01/9.17 & 25.63/9.17 & 34.45/11.83 & 34.87/11.50 \\
+& 69.75/26.67 & 50.84/22.17 & 52.94/22.00 & 45.38/19.50 & 58.40/22.33 & 65.55/24.17 & 67.23/26.33 \\
+\midrule
+
+MI $<$ 20\%
+& 0.7904 & 0.7176 & 0.7348 & 0.6927 & 0.7592 & 0.7851 & 0.7846 \\
+& 34.26/11.00 & 22.22/7.33 & 11.57/4.67 & 18.06/6.17 & 21.76/7.83 & 22.22/8.83 & 25.93/9.17 \\
+& 71.76/28.50 & 54.63/24.83 & 56.94/24.00 & 49.07/21.17 & 61.57/23.17 & 68.52/27.17 & 68.52/27.17 \\
+\midrule
+
+MI $<$ 10\%
+& 0.7827 & 0.7262 & 0.7364 & 0.6904 & 0.7574 & 0.7749 & 0.7792 \\
+& 24.47/8.83 & 21.28/8.67 & 12.77/3.83 & 13.83/6.33 & 16.49/7.17 & 18.62/7.67 & 17.55/7.33 \\
+& 71.28/31.00 & 55.85/23.17 & 58.51/24.50 & 47.87/22.17 & 64.36/24.83 & 70.21/28.33 & 72.34/28.67 \\
+\midrule
+
+MI $<$ 5\%
+& 0.7748 & 0.7091 & 0.7104 & 0.6834 & 0.7446 & 0.7676 & 0.7713 \\
+& 22.08/8.33 & 10.39/5.67 & 6.49/2.33 & 5.19/3.17 & 7.79/5.00 & 8.44/5.50 & 12.34/6.33 \\
+& 66.88/28.00 & 46.10/21.17 & 48.70/22.00 & 44.81/21.83 & 59.74/23.00 & 64.94/27.33 & 67.53/26.83 \\
+
+\end{longtable}
+
+\noindent
+\textit{Note:} Each scenario is represented by three consecutive rows: (1) ROC-AUC, (2) manipulation-class recall/FPR (\%) under Inner-Accuracy, and (3) manipulation-class recall/FPR (\%) under Inner-FPR25. MI: Manipulation intensity; RF: Random Forest; BT: Bagged Trees; Equal: Equal Voting; Static: Static Weighted; M18: Proposed dynamic gated stacking framework. Results are calculated from pooled outer-test predictions under duplicate-aware grouped validation. For each restricted scenario, the corresponding manipulated observations were excluded from both training and test partitions, and the models were retrained while preserving the original outer-fold memberships of the retained observations. Threshold optimization for the restricted scenarios used the original grid ranging from 0.250 to 0.600 in increments of 0.005, with an additional threshold of 0.333. The full-dataset results were taken directly from the primary evaluation and represent the common reference rather than an additional model refit. Known MI and Full dataset are identical, as are Non-extreme known and Extreme excluded.
+\endgroup
+
+\vspace{3mm}
+
+% Supplementary Table S41
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{@{}p{2.8cm}rrrrrrrrr@{}}
+\caption{Complete classification metrics of the proposed framework across manipulation-intensity scenarios under Inner-Accuracy.}
+\label{tab:sensitivity_inner_accuracy}\\
+
+\toprule
+Scenario & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & FPR & Bal. ACC & MCC & TP/FP \\
+\midrule
+\endfirsthead
+
+\multicolumn{10}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+Scenario & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & FPR & Bal. ACC & MCC & TP/FP \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{10}{r}{Continued on next page}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\multicolumn{10}{@{}l}{\textbf{Panel A: Held-out sensitivity}}\\*
+\midrule
+
+Full dataset
+& 70.56 & 68.57 & 59.07 & 38.00 & 46.25 & 13.17 & 62.42 & 0.2852 & 114/79 \\
+
+Known MI
+& 70.56 & 68.57 & 59.07 & 38.00 & 46.25 & 13.17 & 62.42 & 0.2852 & 114/79 \\
+
+Extreme excluded
+& 71.46 & 69.56 & 54.60 & 36.26 & 43.58 & 13.17 & 61.55 & 0.2646 & 95/79 \\
+
+Non-extreme known
+& 71.46 & 69.56 & 54.60 & 36.26 & 43.58 & 13.17 & 61.55 & 0.2646 & 95/79 \\
+
+MI $<$ 75\%
+& 71.66 & 69.78 & 53.53 & 35.83 & 42.92 & 13.17 & 61.33 & 0.2594 & 91/79 \\
+
+MI $<$ 50\%
+& 71.93 & 70.11 & 52.98 & 35.89 & 42.79 & 13.17 & 61.36 & 0.2593 & 89/79 \\
+
+MI $<$ 30\%
+& 72.08 & 70.26 & 51.23 & 34.87 & 41.50 & 13.17 & 60.85 & 0.2479 & 83/79 \\
+
+MI $<$ 20\%
+& 73.04 & 71.44 & 48.70 & 34.72 & 40.54 & 13.17 & 60.78 & 0.2430 & 75/79 \\
+
+MI $<$ 10\%
+& 73.98 & 72.62 & 43.97 & 32.98 & 37.69 & 13.17 & 59.91 & 0.2203 & 62/79 \\
+
+MI $<$ 5\%
+& 75.99 & 75.25 & 39.69 & 33.77 & 36.49 & 13.17 & 60.30 & 0.2192 & 52/79 \\
+
+\midrule
+\multicolumn{10}{@{}l}{\textbf{Panel B: Retraining sensitivity}}\\*
+\midrule
+
+Known MI
+& 70.56 & 68.57 & 59.07 & 38.00 & 46.25 & 13.17 & 62.42 & 0.2852 & 114/79 \\
+
+Extreme excluded
+& 72.04 & 69.47 & 56.95 & 32.82 & 41.65 & 10.83 & 61.00 & 0.2661 & 86/65 \\
+
+Non-extreme known
+& 72.04 & 69.47 & 56.95 & 32.82 & 41.65 & 10.83 & 61.00 & 0.2661 & 86/65 \\
+
+MI $<$ 75\%
+& 72.25 & 69.33 & 56.20 & 30.31 & 39.39 & 10.00 & 60.16 & 0.2530 & 77/60 \\
+
+MI $<$ 50\%
+& 73.00 & 71.70 & 55.14 & 41.13 & 47.11 & 13.83 & 63.65 & 0.3006 & 102/83 \\
+
+MI $<$ 30\%
+& 73.27 & 71.22 & 54.61 & 34.87 & 42.56 & 11.50 & 61.69 & 0.2735 & 83/69 \\
+
+MI $<$ 20\%
+& 73.65 & 70.48 & 50.45 & 25.93 & 34.25 & 9.17 & 58.38 & 0.2157 & 56/55 \\
+
+MI $<$ 10\%
+& 74.75 & 70.53 & 42.86 & 17.55 & 24.91 & 7.33 & 55.11 & 0.1467 & 33/44 \\
+
+MI $<$ 5\%
+& 77.06 & 72.64 & 33.33 & 12.34 & 18.01 & 6.33 & 53.00 & 0.0916 & 19/38 \\
+\end{longtable}
+
+\noindent
+
+\textit{Note:} MI: Manipulation intensity; ACC: Accuracy; W-F1: Weighted F1-score; Prec(1): Manipulation-class precision; Rec(1): Manipulation-class recall; F1(1): Manipulation-class F1-score; FPR: False-positive rate; Bal. ACC: Balanced accuracy; MCC: Matthews correlation coefficient; TP: True positives; FP: False positives. Classification metrics are expressed as percentages, except MCC and confusion counts. All results are calculated from pooled outer-test predictions under duplicate-aware grouped validation. Held-out evaluation retains the thresholds obtained from the primary evaluation, whereas retraining of the restricted scenarios uses the original threshold grid. TP and FP represent repeated predictions rather than independent observations. The full-dataset result in Panel A is the common reference for both panels. Known MI is identical to Full dataset, and Non-extreme known is identical to Extreme excluded.
+
+\endgroup
+
+\vspace{3mm}
+
+% Supplementary Table S42
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{@{}p{2.8cm}rrrrrrrrr@{}}
+\caption{Complete classification metrics of the proposed framework across manipulation-intensity scenarios under Inner-FPR25.}
+\label{tab:sensitivity_inner_fpr25}\\
+
+\toprule
+Scenario & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & FPR & Bal. ACC & MCC & TP/FP \\
+\midrule
+\endfirsthead
+
+\multicolumn{10}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+Scenario & ACC & W-F1 & Prec(1) & Rec(1) & F1(1) & FPR & Bal. ACC & MCC & TP/FP \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{10}{r}{Continued on next page}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\multicolumn{10}{@{}l}{\textbf{Panel A: Held-out sensitivity}}\\*
+\midrule
+
+Full dataset
+& 70.67 & 71.21 & 55.03 & 65.67 & 59.88 & 26.83 & 69.42 & 0.3740 & 197/161 \\
+
+Known MI
+& 70.67 & 71.21 & 55.03 & 65.67 & 59.88 & 26.83 & 69.42 & 0.3740 & 197/161 \\
+
+Extreme excluded
+& 70.07 & 70.86 & 50.61 & 62.98 & 56.12 & 26.83 & 68.07 & 0.3428 & 165/161 \\
+
+Non-extreme known
+& 70.07 & 70.86 & 50.61 & 62.98 & 56.12 & 26.83 & 68.07 & 0.3428 & 165/161 \\
+
+MI $<$ 75\%
+& 70.26 & 71.12 & 50.00 & 63.39 & 55.90 & 26.83 & 68.28 & 0.3448 & 161/161 \\
+
+MI $<$ 50\%
+& 70.40 & 71.32 & 49.53 & 63.71 & 55.73 & 26.83 & 68.44 & 0.3463 & 158/161 \\
+
+MI $<$ 30\%
+& 70.29 & 71.30 & 48.23 & 63.03 & 54.64 & 26.83 & 68.10 & 0.3378 & 150/161 \\
+
+MI $<$ 20\%
+& 70.83 & 72.11 & 46.33 & 64.35 & 53.88 & 26.83 & 68.76 & 0.3433 & 139/161 \\
+
+MI $<$ 10\%
+& 70.30 & 71.95 & 41.67 & 61.17 & 49.57 & 26.83 & 67.17 & 0.3068 & 115/161 \\
+
+MI $<$ 5\%
+& 70.56 & 72.83 & 36.61 & 60.39 & 45.59 & 26.83 & 66.78 & 0.2862 & 93/161 \\
+
+\midrule
+\multicolumn{10}{@{}l}{\textbf{Panel B: Retraining sensitivity}}\\*
+\midrule
+
+Known MI
+& 70.67 & 71.21 & 55.03 & 65.67 & 59.88 & 26.83 & 69.42 & 0.3740 & 197/161 \\
+
+Extreme excluded
+& 72.04 & 72.60 & 53.42 & 62.60 & 57.64 & 23.83 & 69.38 & 0.3723 & 164/143 \\
+
+Non-extreme known
+& 72.04 & 72.60 & 53.42 & 62.60 & 57.64 & 23.83 & 69.38 & 0.3723 & 164/143 \\
+
+MI $<$ 75\%
+& 70.61 & 71.55 & 50.45 & 66.14 & 57.24 & 27.50 & 69.32 & 0.3622 & 168/165 \\
+
+MI $<$ 50\%
+& 72.05 & 73.02 & 51.66 & 68.95 & 59.07 & 26.67 & 71.14 & 0.3943 & 171/160 \\
+
+MI $<$ 30\%
+& 71.84 & 72.86 & 50.31 & 67.23 & 57.55 & 26.33 & 70.45 & 0.3800 & 160/158 \\
+
+MI $<$ 20\%
+& 71.69 & 73.03 & 47.59 & 68.52 & 56.17 & 27.17 & 70.68 & 0.3756 & 148/163 \\
+
+MI $<$ 10\%
+& 71.57 & 73.43 & 44.16 & 72.34 & 54.84 & 28.67 & 71.84 & 0.3815 & 136/172 \\
+
+MI $<$ 5\%
+& 72.02 & 74.30 & 39.25 & 67.53 & 49.64 & 26.83 & 70.35 & 0.3437 & 104/161 \\
+\end{longtable}
+
+\noindent
+\textit{Note:} MI: Manipulation intensity; ACC: Accuracy; W-F1: Weighted F1-score; Prec(1): Manipulation-class precision; Rec(1): Manipulation-class recall; F1(1): Manipulation-class F1-score; FPR: False-positive rate; Bal. ACC: Balanced accuracy; MCC: Matthews correlation coefficient; TP: True positives; FP: False positives. Classification metrics are expressed as percentages, except MCC and confusion counts. All results are calculated from pooled outer-test predictions under duplicate-aware grouped validation. Inner-FPR25 targets a false-positive rate of 25\% within inner validation and does not guarantee an identical outer-test FPR. Held-out evaluation retains the original fold-specific decision thresholds, whereas retraining of restricted scenarios uses the original threshold grid (0.250--0.600, with increments of 0.005 and an additional threshold of 0.333). The full-dataset result in Panel A is the common reference for both panels. Known MI is identical to Full dataset, and Non-extreme known is identical to Extreme excluded.
+
+\endgroup
+
+\vspace{3mm}
+
+% Supplementary Table S43
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{@{}p{2.8cm}rrrrrrrr@{}}
+\caption{Threshold-independent probability metrics of the proposed framework across manipulation-intensity scenarios.}
+\label{tab:sensitivity_probability_metrics}\\
+
+\toprule
+
+& \multicolumn{2}{c}{ROC-AUC}
+& \multicolumn{2}{c}{AP}
+& \multicolumn{2}{c}{Brier}
+& \multicolumn{2}{c}{Log loss}\\
+
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-5}
+\cmidrule(lr){6-7}
+\cmidrule(lr){8-9}
+
+Scenario & H & R & H & R & H & R & H & R \\
+
+\midrule
+\endfirsthead
+
+\multicolumn{9}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+
+& \multicolumn{2}{c}{ROC-AUC}
+& \multicolumn{2}{c}{AP}
+& \multicolumn{2}{c}{Brier}
+& \multicolumn{2}{c}{Log loss}\\
+
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-5}
+\cmidrule(lr){6-7}
+\cmidrule(lr){8-9}
+
+Scenario & H & R & H & R & H & R & H & R \\
+
+\midrule
+\endhead
+
+\midrule
+\multicolumn{9}{r}{Continued on next page}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Full dataset
+& 0.7653 & 0.7653 & 0.6035 & 0.6035 & 0.1800 & 0.1800 & 0.5263 & 0.5263 \\
+
+Known MI
+& 0.7653 & 0.7653 & 0.6035 & 0.6035 & 0.1800 & 0.1800 & 0.5263 & 0.5263 \\
+
+Extreme excluded
+& 0.7510 & 0.7553 & 0.5498 & 0.5309 & 0.1776 & 0.1777 & 0.5206 & 0.5222 \\
+
+Non-extreme known
+& 0.7510 & 0.7553 & 0.5498 & 0.5309 & 0.1776 & 0.1777 & 0.5206 & 0.5222 \\
+
+MI $<$ 75\%
+& 0.7517 & 0.7665 & 0.5391 & 0.5440 & 0.1760 & 0.1724 & 0.5162 & 0.5097 \\
+
+MI $<$ 50\%
+& 0.7542 & 0.7735 & 0.5342 & 0.5397 & 0.1742 & 0.1696 & 0.5117 & 0.5032 \\
+
+MI $<$ 30\%
+& 0.7494 & 0.7776 & 0.5152 & 0.5194 & 0.1736 & 0.1670 & 0.5102 & 0.4970 \\
+
+MI $<$ 20\%
+& 0.7568 & 0.7846 & 0.4938 & 0.4843 & 0.1675 & 0.1589 & 0.4949 & 0.4643 \\
+
+MI $<$ 10\%
+& 0.7474 & 0.7792 & 0.4487 & 0.4399 & 0.1633 & 0.1527 & 0.4851 & 0.4540 \\
+
+MI $<$ 5\%
+& 0.7473 & 0.7713 & 0.3951 & 0.3697 & 0.1551 & 0.1418 & 0.4663 & 0.4272 \\
+\end{longtable}
+
+\noindent
+\textit{Note:} H: Held-out; R: Retraining; MI: Manipulation intensity; AP: Average precision. All metrics are calculated from pooled outer-test predicted probabilities under duplicate-aware grouped validation. The full-dataset results were taken directly from the primary evaluation and represent the common reference for both analyses. Known MI is identical to Full dataset, and Non-extreme known is identical to Extreme excluded. Changes in class prevalence across restricted scenarios should be considered when interpreting AP, Brier scores, and log loss.
+
+\endgroup
+
+\vspace{3mm}
+
+% Supplementary Table S44
+
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{@{}p{3.5cm}rrrrrrrr@{}}
+\caption{Sensitivity of the proposed framework to alternative decision threshold policies across manipulation-intensity scenarios.}
+\label{tab:sensitivity_alternative_thresholds}\\
+
+\toprule
+
+& \multicolumn{4}{c}{Fixed 0.500}
+& \multicolumn{4}{c}{Inner-F1}\\
+
+\cmidrule(lr){2-5}
+\cmidrule(lr){6-9}
+
+& \multicolumn{2}{c}{Held-out}
+& \multicolumn{2}{c}{Retraining}
+& \multicolumn{2}{c}{Held-out}
+& \multicolumn{2}{c}{Retraining}\\
+
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-5}
+\cmidrule(lr){6-7}
+\cmidrule(lr){8-9}
+
+Scenario
+& Rec(1) & FPR
+& Rec(1) & FPR
+& Rec(1) & FPR
+& Rec(1) & FPR\\
+
+\midrule
+\endfirsthead
+
+\multicolumn{9}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+
+& \multicolumn{4}{c}{Fixed 0.500}
+& \multicolumn{4}{c}{Inner-F1}\\
+
+\cmidrule(lr){2-5}
+\cmidrule(lr){6-9}
+
+& \multicolumn{2}{c}{Held-out}
+& \multicolumn{2}{c}{Retraining}
+& \multicolumn{2}{c}{Held-out}
+& \multicolumn{2}{c}{Retraining}\\
+
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-5}
+\cmidrule(lr){6-7}
+\cmidrule(lr){8-9}
+
+Scenario
+& Rec(1) & FPR
+& Rec(1) & FPR
+& Rec(1) & FPR
+& Rec(1) & FPR\\
+
+\midrule
+\endhead
+
+\midrule
+\multicolumn{9}{r}{Continued on next page}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Full dataset
+& 35.33 & 11.33 & 35.33 & 11.33 & 81.00 & 43.17 & 81.00 & 43.17 \\
+
+Known MI
+& 35.33 & 11.33 & 35.33 & 11.33 & 81.00 & 43.17 & 81.00 & 43.17 \\
+
+Extreme excluded
+& 32.44 & 11.33 & 25.95 & 10.67 & 78.63 & 43.17 & 80.53 & 43.50 \\
+
+Non-extreme known
+& 32.44 & 11.33 & 25.95 & 10.67 & 78.63 & 43.17 & 80.53 & 43.50 \\
+
+MI $<$ 75\%
+& 31.89 & 11.33 & 27.17 & 8.83 & 78.74 & 43.17 & 77.95 & 37.50 \\
+
+MI $<$ 50\%
+& 31.85 & 11.33 & 30.24 & 8.50 & 79.44 & 43.17 & 74.60 & 31.17 \\
+
+MI $<$ 30\%
+& 30.25 & 11.33 & 26.89 & 7.83 & 78.57 & 43.17 & 78.99 & 34.67 \\
+
+MI $<$ 20\%
+& 29.63 & 11.33 & 22.69 & 8.00 & 80.56 & 43.17 & 79.17 & 36.33 \\
+
+MI $<$ 10\%
+& 28.72 & 11.33 & 14.89 & 5.50 & 78.72 & 43.17 & 78.72 & 33.17 \\
+
+MI $<$ 5\%
+& 29.22 & 11.33 & 7.14 & 3.67 & 80.52 & 43.17 & 67.53 & 28.33 \\
+
+\end{longtable}
+
+\noindent
+\textit{Note:} MI: Manipulation intensity; Rec(1): Manipulation-class recall; FPR: False-positive rate. All values are expressed as percentages and calculated from pooled outer-test predictions under duplicate-aware grouped validation. Fixed 0.500 applies a constant decision threshold of 0.500, whereas Inner-F1 selects the threshold maximizing manipulation-class F1-score within inner validation. Held-out evaluation retains the original decision thresholds, whereas retraining of restricted scenarios uses the original threshold grid for Inner-F1 optimization. The full-dataset results represent the common reference for both analyses. Known MI is identical to Full dataset, and Non-extreme known is identical to Extreme excluded.
+
+\endgroup
+
+\section{Performance under comparable operating conditions}
+
+% =========================================================
+% SUPPLEMENTARY TABLE S45
+% =========================================================
+
+\begingroup
+\color{black}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{lcccccc}
+
+\caption{Validation-selected false-positive rate targets and observed outer-test performance under duplicate-aware grouped validation.}
+\label{tab:validation_fpr_targets}\\
+
+\toprule
+
+& \multicolumn{2}{c}{\textbf{TabPFN}}
+& \multicolumn{2}{c}{\textbf{Static Weighted}}
+& \multicolumn{2}{c}{\textbf{Proposed Hybrid}} \\
+
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-5}
+\cmidrule(lr){6-7}
+
+\textbf{Target FPR (\%)}
+& Recall$_1$ & FPR
+& Recall$_1$ & FPR
+& Recall$_1$ & FPR \\
+\midrule
+\endfirsthead
+
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)} \\
+
+\toprule
+
+& \multicolumn{2}{c}{\textbf{TabPFN}}
+& \multicolumn{2}{c}{\textbf{Static Weighted}}
+& \multicolumn{2}{c}{\textbf{Proposed Hybrid}} \\
+
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-5}
+\cmidrule(lr){6-7}
+
+\textbf{Target FPR (\%)}
+& Recall$_1$ & FPR
+& Recall$_1$ & FPR
+& Recall$_1$ & FPR \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{7}{r}{Continued on next page} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+5  & 28.67 & 8.33  & 26.33 & 6.83  & 26.33 & 6.83  \\
+
+10 & 41.00 & 13.17 & 35.67 & 12.17 & 38.67 & 11.83 \\
+
+15 & 54.33 & 17.83 & 43.00 & 14.50 & 45.33 & 14.83 \\
+
+20 & 61.67 & 22.33 & 53.00 & 18.50 & 55.33 & 20.00 \\
+
+25 & 66.33 & 27.00 & 62.67 & 25.67 & 66.67 & 27.50 \\
+
+30 & 71.33 & 32.33 & 72.00 & 31.17 & 73.00 & 33.33 \\
+
+\end{longtable}
+
+\noindent
+\textit{Note:} Recall$_1$ denotes manipulation-class recall, and FPR denotes the observed outer-test false-positive rate. All values are expressed as percentages. Decision thresholds were selected exclusively using inner validation predictions and applied unchanged to the corresponding outer-test folds. The target FPR does not necessarily correspond to the observed outer-test FPR. Results are based on 900 repeated outer-test predictions from 450 unique observations under duplicate-aware grouped validation.
+
+\endgroup
+% =========================================================
+% SUPPLEMENTARY TABLE S46
+% =========================================================
+
+\begingroup
+\color{black}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{lccc}
+
+\caption{Paired operational performance differences between
+the proposed framework and reference models under
+duplicate-aware grouped validation.}
+\label{tab:supp_operational_comparisons}\\
+
+\hline
+
+& \multicolumn{2}{c}{\textbf{Validation FPR target: 25\%}}
+& \textbf{Workload: 20\%} \\
+
+\cline{2-3}
+
+\textbf{Reference model}
+& $\Delta$ Recall$_1$ (pp)
+& $\Delta$ FPR (pp)
+& $\Delta$ Recall$_1$ (pp) \\
+
+& [95\% CI] & [95\% CI] & [95\% CI] \\
+\hline
+\endfirsthead
+
+\multicolumn{4}{c}{\tablename\ \thetable{} -- continued
+from previous page} \\
+
+\hline
+\textbf{Reference model}
+& $\Delta$ Recall$_1$ (pp)
+& $\Delta$ FPR (pp)
+& $\Delta$ Recall$_1$ (pp) \\
+\hline
+\endhead
+
+\hline
+\multicolumn{4}{r}{Continued on next page} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+TabPFN
+& +0.33 & +0.50 & -1.33 \\*
+& $[-2.82,\,3.60]$
+& $[-1.68,\,2.77]$
+& $[-5.00,\,2.11]$ \\
+
+XGBoost
+& +8.67 & +1.33 & +3.33 \\*
+& $[2.35,\,14.83]$
+& $[-1.87,\,4.51]$
+& $[-1.01,\,7.82]$ \\
+
+Random Forest
+& +14.33 & +3.83 & +2.00 \\*
+& $[8.39,\,20.36]$
+& $[0.35,\,7.21]$
+& $[-1.86,\,6.16]$ \\
+
+Bagging
+& +18.67 & +2.50 & +3.67 \\*
+& $[12.89,\,24.18]$
+& $[-0.81,\,5.80]$
+& $[-1.66,\,8.56]$ \\
+
+Equal Voting
+& +5.67 & +1.83 & +2.00 \\*
+& $[1.21,\,9.94]$
+& $[-0.65,\,4.22]$
+& $[-0.99,\,5.10]$ \\
+
+Static Weighted
+& +4.00 & +1.83 & +0.33 \\*
+& $[0.92,\,7.24]$
+& $[0.34,\,3.45]$
+& $[-1.66,\,2.22]$ \\
+
+\end{longtable}
+
+\noindent
+\textit{Note:} Differences are calculated as the proposed
+framework minus the corresponding reference model.
+Recall$_1$ denotes manipulation-class recall; FPR denotes
+the observed false-positive rate; pp denotes percentage
+points. Confidence intervals are pointwise, unadjusted
+95\% intervals obtained using 2,000 paired duplicate-aware
+group-level bootstrap replications, conditional on the
+stored outer-test predictions. No model retraining was
+performed within the bootstrap procedure. Positive recall
+differences and negative FPR differences favour the
+proposed framework.
+
+\endgroup
+
+
+% =========================================================
+% SUPPLEMENTARY TABLE S47
+% =========================================================
+
+\begingroup
+\color{black}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{lcccccccc}
+
+\caption{Expected operational outcomes per 1,000 financial
+statement observations under alternative manipulation
+prevalence assumptions.}
+\label{tab:supp_prevalence_analysis}\\
+
+\hline
+
+& \multicolumn{4}{c}{\textbf{TabPFN}}
+& \multicolumn{4}{c}{\textbf{Proposed Hybrid}} \\
+
+\cline{2-5}\cline{6-9}
+
+\textbf{Prevalence (\%)}
+& TP & FP & Alerts & PPV (\%)
+& TP & FP & Alerts & PPV (\%) \\
+\hline
+\endfirsthead
+
+\multicolumn{9}{c}{\tablename\ \thetable{} -- continued
+from previous page} \\
+
+\hline
+
+& \multicolumn{4}{c}{\textbf{TabPFN}}
+& \multicolumn{4}{c}{\textbf{Proposed Hybrid}} \\
+
+\cline{2-5}\cline{6-9}
+
+\textbf{Prevalence (\%)}
+& TP & FP & Alerts & PPV (\%)
+& TP & FP & Alerts & PPV (\%) \\
+\hline
+\endhead
+
+\hline
+\multicolumn{9}{r}{Continued on next page} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+1.00
+& 6.6 & 267.3 & 273.9 & 2.42
+& 6.7 & 272.2 & 278.9 & 2.39 \\
+
+5.00
+& 33.2 & 256.5 & 289.7 & 11.45
+& 33.3 & 261.2 & 294.6 & 11.32 \\
+
+10.00
+& 66.3 & 243.0 & 309.3 & 21.44
+& 66.7 & 247.5 & 314.2 & 21.22 \\
+
+20.00
+& 132.7 & 216.0 & 348.7 & 38.05
+& 133.3 & 220.0 & 353.3 & 37.74 \\
+
+33.33
+& 221.1 & 180.0 & 401.1 & 55.12
+& 222.2 & 183.3 & 405.6 & 54.79 \\
+
+\end{longtable}
+
+\noindent
+\textit{Note:} TP: Expected true positives; FP: Expected
+false positives; Alerts: Expected total flagged observations;
+PPV: Positive predictive value (precision). Calculations
+use observed outer-test recall and FPR under the
+validation-selected 25\% FPR target. The observed recall
+and FPR were 66.33\% and 27.00\% for TabPFN, and
+66.67\% and 27.50\% for the proposed framework,
+respectively. Expected outcomes assume fixed
+class-conditional performance rates. These results
+represent illustrative projections rather than empirical
+deployment estimates.
+
+\endgroup
+
+
+% =========================================================
+% SUPPLEMENTARY TABLE S48
+% =========================================================
+
+\begingroup
+\color{black}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{lcccccc}
+
+\caption{Manipulation-class recall differences between
+the proposed framework and TabPFN at identical
+outer-test false-positive rates across retraining
+sensitivity scenarios.}
+\label{tab:supp_matched_fpr_intensity}\\
+
+\hline
+
+\textbf{Scenario}
+& 5\% FPR
+& 10\% FPR
+& 15\% FPR
+& 20\% FPR
+& 25\% FPR
+& 30\% FPR \\
+\hline
+\endfirsthead
+
+\multicolumn{7}{c}{\tablename\ \thetable{} -- continued
+from previous page} \\
+
+\hline
+\textbf{Scenario}
+& 5\% FPR
+& 10\% FPR
+& 15\% FPR
+& 20\% FPR
+& 25\% FPR
+& 30\% FPR \\
+\hline
+\endhead
+
+\hline
+\multicolumn{7}{r}{Continued on next page} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+Full dataset
+& -0.33 & 0.33 & 0.00 & -3.33 & -3.67 & -0.33 \\
+Known MI
+& -0.33 & 0.33 & 0.00 & -3.33 & -3.67 & -0.33 \\
+Extreme excluded
+& 0.38 & -7.25 & 0.00 & -3.44 & -2.67 & 3.44 \\
+Non-extreme known
+& 0.38 & -7.25 & 0.00 & -3.44 & -2.67 & 3.44 \\
+MI $<$ 75\%
+& 3.54 & -3.15 & -3.54 & 0.00 & -0.79 & -1.18 \\
+MI $<$ 50\%
+& 0.81 & 3.63 & -2.42 & 0.40 & 1.61 & 0.40 \\
+MI $<$ 30\%
+& 0.84 & -5.46 & -4.20 & 0.42 & -0.42 & -3.78 \\
+MI $<$ 20\%
+& -1.39 & -4.17 & -0.93 & -0.93 & -0.93 & -1.85 \\
+MI $<$ 10\%
+& -1.60 & -0.53 & -4.26 & 1.06 & 1.60 & 3.72 \\
+MI $<$ 5\%
+& 1.30 & -3.25 & -2.60 & 0.00 & 0.65 & 1.30 \\
+\end{longtable}
+
+\noindent
+\textit{Note:} MI denotes relative manipulation intensity. Values represent recall differences in percentage points,
+calculated as the proposed framework minus TabPFN. Positive values favour the proposed framework. Recall
+values at identical FPR levels were obtained through descriptive interpolation of pooled outer-test ROC curves and should not be interpreted as performance obtained using validation-selected decision thresholds. The full
+dataset represents a shared reference rather than an additional model refit. Known MI is identical to Full dataset, and Non-extreme known is identical to Extreme excluded. The full-dataset results represent the common reference for the sensitivity scenarios.
+
+\endgroup
+
+
+% =========================================================
+% SUPPLEMENTARY TABLE S49
+% =========================================================
+
+\begingroup
+\color{black}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{lccc}
+
+\caption{Paired operating-point differences between the
+proposed framework and TabPFN across retraining
+sensitivity scenarios.}
+\label{tab:supp_paired_intensity_operational}\\
+
+\hline
+
+& \multicolumn{2}{c}{\textbf{Validation FPR target: 25\%}}
+& \textbf{Workload: 20\%} \\
+
+\cline{2-3}
+
+\textbf{Scenario}
+& $\Delta$ Recall$_1$ (pp)
+& $\Delta$ FPR (pp)
+& $\Delta$ Recall$_1$ (pp) \\
+
+& [95\% CI] & [95\% CI] & [95\% CI] \\
+\hline
+\endfirsthead
+
+\multicolumn{4}{c}{\tablename\ \thetable{} -- continued
+from previous page} \\
+
+\hline
+\textbf{Scenario}
+& $\Delta$ Recall$_1$ (pp)
+& $\Delta$ FPR (pp)
+& $\Delta$ Recall$_1$ (pp) \\
+\hline
+\endhead
+
+\hline
+\multicolumn{4}{r}{Continued on next page} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+Full dataset
+& 0.33 & 0.50 & -1.33 \\*
+& $[-2.82,\,3.60]$
+& $[-1.68,\,2.77]$
+& $[-5.00,\,2.11]$ \\
+
+Known MI
+& 0.33 & 0.50 & -1.33 \\*
+& $[-2.82,\,3.60]$
+& $[-1.68,\,2.77]$
+& $[-5.00,\,2.11]$ \\
+
+Extreme excluded
+& -2.29 & -1.50 & -1.53 \\*
+& $[-5.97,\,1.30]$
+& $[-3.62,\,0.81]$
+& $[-4.55,\,1.53]$ \\
+
+Non-extreme known
+& -2.29 & -1.50 & -1.53 \\*
+& $[-5.97,\,1.30]$
+& $[-3.62,\,0.81]$
+& $[-4.55,\,1.53]$ \\
+
+MI $<$ 75\%
+& -5.51 & -3.00 & 0.00 \\*
+& $[-9.52,\,-1.65]$
+& $[-5.22,\,-0.84]$
+& $[-3.44,\,3.45]$ \\
+
+MI $<$ 50\%
+& -2.02 & -1.50 & -2.42 \\*
+& $[-4.96,\,0.87]$
+& $[-3.41,\,0.17]$
+& $[-5.51,\,0.81]$ \\
+
+MI $<$ 30\%
+& -3.36 & -0.33 & -0.84 \\*
+& $[-6.88,\,0.00]$
+& $[-2.19,\,1.63]$
+& $[-4.66,\,3.01]$ \\
+
+MI $<$ 20\%
+& -3.70 & -1.17 & 0.00 \\*
+& $[-8.16,\,0.45]$
+& $[-3.06,\,0.51]$
+& $[-3.41,\,3.92]$ \\
+
+MI $<$ 10\%
+& +0.53 & -2.17 & 0.00 \\*
+& $[-3.70,\,4.89]$
+& $[-3.77,\,-0.68]$
+& $[-3.54,\,3.81]$ \\
+
+MI $<$ 5\%
+& -0.65 & -1.00 & -1.30 \\*
+& $[-5.56,\,4.00]$
+& $[-2.36,\,0.18]$
+& $[-7.69,\,4.61]$ \\
+
+\end{longtable}
+
+\noindent
+\textit{Note:} MI denotes relative manipulation intensity. Differences are calculated as the proposed framework minus TabPFN and expressed in percentage points (pp). Confidence intervals are pointwise, unadjusted 95\% intervals obtained using 2,000 paired duplicate-aware group-level bootstrap replications, conditional on the stored outer-test predictions. The full dataset represents a shared reference. Known MI is identical to Full dataset, and Non-extreme known is identical to Extreme excluded. Positive recall differences and negative FPR differences favour the proposed framework.
+
+\endgroup
+
+\section{Probability calibration analysis}
+% =========================================================
+% SUPPLEMENTARY TABLE S50
+% =========================================================
+
+\begingroup
+\color{black}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{lcccccccc}
+
+\caption{Comparative probability calibration metrics
+under duplicate-aware grouped validation.}
+\label{tab:supp_calibration_metrics}\\
+
+\hline
+
+\textbf{Model}
+& \textbf{ECE$_{10}$}
+& \textbf{MCE$_{10}$}
+& \textbf{ECE$_5$}
+& \textbf{ECE$_Q$}
+& \textbf{Intercept}
+& \textbf{Slope}
+& \textbf{CIL}
+& \textbf{Mean P} \\
+\hline
+\endfirsthead
+
+\multicolumn{9}{c}{\tablename\ \thetable{} -- continued
+from previous page} \\
+
+\hline
+
+\textbf{Model}
+& \textbf{ECE$_{10}$}
+& \textbf{MCE$_{10}$}
+& \textbf{ECE$_5$}
+& \textbf{ECE$_Q$}
+& \textbf{Intercept}
+& \textbf{Slope}
+& \textbf{CIL}
+& \textbf{Mean P} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{9}{r}{Continued on next page} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+TabPFN
+& 0.0261 & 0.0879 & 0.0174 & 0.0398
+& 0.0083 & 0.9883 & 0.0133 & 0.3310 \\
+
+XGBoost
+& 0.0722 & 0.2030 & 0.0466 & 0.0621
+& -0.1483 & 0.6601 & 0.0783 & 0.3202 \\
+
+Random Forest
+& 0.0280 & 0.1667 & 0.0146 & 0.0489
+& -0.0337 & 1.0028 & -0.0354 & 0.3403 \\
+
+Bagging
+& 0.0511 & 0.1718 & 0.0508 & 0.0579
+& -0.3639 & 0.4370 & -0.0730 & 0.3468 \\
+
+Equal Voting
+& 0.0329 & 0.1712 & 0.0052 & 0.0401
+& 0.0167 & 1.0411 & -0.0065 & 0.3345 \\
+
+Static Weighted
+& 0.0315 & 0.1609 & 0.0076 & 0.0321
+& 0.0639 & 1.1011 & 0.0097 & 0.3316 \\
+
+RUSBoost
+& 0.1183 & 0.2752 & 0.1183 & 0.1183
+& -0.6071 & 0.7429 & -0.6113 & 0.4517 \\
+
+DESRRC (RF--Ridge)
+& 0.0582 & 0.6250 & 0.0562 & 0.0441
+& -0.6857 & 0.0142 & -0.0812 & 0.3497 \\
+
+DESRRC (Matched Pool)
+& 0.0617 & 0.5833 & 0.0551 & 0.0742
+& -0.6150 & 0.0981 & 0.0425 & 0.3258 \\
+
+LR Stacking
+& 0.0308 & 0.0645 & 0.0251 & 0.0478
+& 0.0338 & 1.1420 & -0.0452 & 0.3418 \\
+
+Cost-Sensitive LR
+& 0.2435 & 0.2978 & 0.2435 & 0.2435
+& -1.2496 & 1.0499 & -1.2186 & 0.5768 \\
+
+\hline
+
+\textbf{Proposed Hybrid}
+& 0.0272 & 0.1596 & 0.0079 & 0.0302
+& 0.0638 & 1.1012 & 0.0117 & 0.3312 \\
+
+\end{longtable}
+
+\noindent
+\textit{Note:} ECE: Expected calibration error;
+MCE: Maximum calibration error; CIL:
+Calibration-in-the-large; Mean P: Mean predicted
+manipulation probability. ECE$_{10}$ and MCE$_{10}$
+were calculated using ten equal-width probability
+intervals. ECE$_5$ and ECE$_Q$ were calculated using
+five equal-width and ten quantile-based intervals,
+respectively. Ideal calibration corresponds to an
+intercept of zero, a slope of one, and a CIL of zero.
+All metrics were calculated using 900 repeated
+outer-test predictions per model from 450 unique
+financial statement observations. The observed
+manipulation-class prevalence was 0.3333.
+
+\endgroup
+
+
+% =========================================================
+% SUPPLEMENTARY TABLE S51
+% =========================================================
+
+\begingroup
+\color{black}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{lccc}
+
+\caption{Group-bootstrap confidence intervals for the
+probabilistic prediction and calibration metrics of the
+proposed framework.}
+\label{tab:supp_calibration_bootstrap}\\
+
+\hline
+
+\textbf{Metric}
+& \textbf{Point estimate}
+& \textbf{Lower 95\% CI}
+& \textbf{Upper 95\% CI} \\
+\hline
+\endfirsthead
+
+\multicolumn{4}{c}{\tablename\ \thetable{} -- continued
+from previous page} \\
+
+\hline
+
+\textbf{Metric}
+& \textbf{Point estimate}
+& \textbf{Lower 95\% CI}
+& \textbf{Upper 95\% CI} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{4}{r}{Continued on next page} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+Brier score
+& 0.1800 & 0.1644 & 0.1963 \\
+
+Logarithmic loss
+& 0.5263 & 0.4889 & 0.5662 \\
+
+Mean predicted probability
+& 0.3312 & 0.3127 & 0.3506 \\
+
+Observed prevalence
+& 0.3333 & 0.2891 & 0.3775 \\
+
+ECE (10 equal-width intervals)
+& 0.0272 & 0.0283 & 0.0733 \\
+
+MCE (10 equal-width intervals)
+& 0.1596 & 0.1263 & 0.2429 \\
+
+ECE (5 equal-width intervals)
+& 0.0079 & 0.0109 & 0.0542 \\
+
+ECE (10 quantile-based intervals)
+& 0.0302 & 0.0290 & 0.0734 \\
+
+Calibration intercept
+& 0.0638 & -0.1997 & 0.3337 \\
+
+Calibration slope
+& 1.1012 & 0.8706 & 1.3622 \\
+
+Calibration-in-the-large
+& 0.0117 & -0.2136 & 0.2083 \\
+
+\end{longtable}
+
+\noindent
+\textit{Note:} Confidence intervals are pointwise,
+unadjusted 95\% percentile intervals obtained using
+2,000 duplicate-aware group-level bootstrap replications.
+The analysis was conditional on stored outer-test
+probabilities, without model retraining. Bin-based
+calibration error estimates may exhibit upward finite-sample
+bias under bootstrap resampling; consequently, percentile
+intervals for ECE do not necessarily contain the original
+point estimate. These intervals should therefore be
+interpreted cautiously.
+
+\endgroup
+
+
+% =========================================================
+% SUPPLEMENTARY TABLE S52
+% =========================================================
+
+\begingroup
+\color{black}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{lccc}
+
+\caption{Paired expected calibration error differences
+between the proposed framework and reference models
+under duplicate-aware grouped validation.}
+\label{tab:supp_paired_calibration}\\
+
+\hline
+
+\textbf{Reference model}
+& $\boldsymbol{\Delta}$\textbf{ECE$_{10}$}
+& \textbf{Lower 95\% CI}
+& \textbf{Upper 95\% CI} \\
+\hline
+\endfirsthead
+
+\multicolumn{4}{c}{\tablename\ \thetable{} -- continued
+from previous page} \\
+
+\hline
+
+\textbf{Reference model}
+& $\boldsymbol{\Delta}$\textbf{ECE$_{10}$}
+& \textbf{Lower 95\% CI}
+& \textbf{Upper 95\% CI} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{4}{r}{Continued on next page} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+TabPFN
+& +0.0011 & -0.0164 & +0.0265 \\
+
+XGBoost
+& -0.0450 & -0.0606 & +0.0064 \\
+
+Random Forest
+& -0.0008 & -0.0260 & +0.0314 \\
+
+Bagging
+& -0.0239 & -0.0447 & +0.0207 \\
+
+Equal Voting
+& -0.0057 & -0.0294 & +0.0205 \\
+
+Static Weighted
+& -0.0044 & -0.0176 & +0.0203 \\
+
+RUSBoost
+& -0.0911 & -0.1133 & -0.0207 \\
+
+DESRRC (RF--Ridge)
+& -0.0310 & -0.0569 & +0.0131 \\
+
+DESRRC (Matched Pool)
+& -0.0345 & -0.0576 & +0.0069 \\
+
+LR Stacking
+& -0.0036 & -0.0223 & +0.0259 \\
+
+Cost-Sensitive LR
+& -0.2163 & -0.2357 & -0.1408 \\
+
+\end{longtable}
+
+\noindent
+\textit{Note:} Differences are calculated as the
+expected calibration error of the proposed framework
+minus that of the corresponding reference model,
+using ten equal-width probability intervals.
+Negative values favour the proposed framework.
+Confidence intervals were obtained using 2,000 paired
+duplicate-aware group-level bootstrap replications.
+The intervals are pointwise and unadjusted for multiple
+comparisons and are conditional on the stored
+outer-test predictions. Results should be interpreted
+as exploratory comparisons rather than confirmatory
+tests of calibration superiority.
+
+\endgroup
+
+
+% =========================================================
+% SUPPLEMENTARY TABLE S53
+% =========================================================
+
+\begingroup
+\color{black}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{lcccc}
+
+\caption{Interval-specific reliability analysis of the
+proposed framework using ten equal-width probability
+intervals.}
+\label{tab:supp_reliability_intervals}\\
+
+\hline
+
+\textbf{Probability interval}
+& \textbf{N}
+& \shortstack{\textbf{Mean predicted}\\
+\textbf{probability}}
+& \shortstack{\textbf{Observed manipulation}\\
+\textbf{proportion}}
+& \textbf{Class 1 count} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{\tablename\ \thetable{} -- continued
+from previous page} \\
+
+\hline
+
+\textbf{Probability interval}
+& \textbf{N}
+& \shortstack{\textbf{Mean predicted}\\
+\textbf{probability}}
+& \shortstack{\textbf{Observed manipulation}\\
+\textbf{proportion}}
+& \textbf{Class 1 count} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continued on next page} \\
+\endfoot
+
+\hline
+\endlastfoot
+
+0.0--0.1
+& 154 & 0.0512 & 0.0065 & 1 \\
+
+0.1--0.2
+& 91 & 0.1497 & 0.2088 & 19 \\
+
+0.2--0.3
+& 150 & 0.2542 & 0.2533 & 38 \\
+
+0.3--0.4
+& 201 & 0.3559 & 0.3582 & 72 \\
+
+0.4--0.5
+& 130 & 0.4438 & 0.4923 & 64 \\
+
+0.5--0.6
+& 81 & 0.5455 & 0.5062 & 41 \\
+
+0.6--0.7
+& 51 & 0.6473 & 0.6471 & 33 \\
+
+0.7--0.8
+& 35 & 0.7445 & 0.7143 & 25 \\
+
+0.8--0.9
+& 6 & 0.8404 & 1.0000 & 6 \\
+
+0.9--1.0
+& 1 & 0.9163 & 1.0000 & 1 \\
+
+\hline
+
+\textbf{Overall}
+& \textbf{900}
+& \textbf{0.3312}
+& \textbf{0.3333}
+& \textbf{300} \\
+
+\end{longtable}
+
+\noindent
+\textit{Note:} N denotes the number of repeated outer-test
+predictions within each probability interval. Class 1
+denotes simulated manipulation observations. The
+analysis comprises 900 repeated outer-test predictions
+from 450 unique financial statement observations.
+The two highest probability intervals contain only
+seven predictions in total; reliability estimates in
+these intervals should therefore be interpreted
+with caution.
+
+\endgroup
+
+\section{Complementary controlled experiment on the matched dataset}
+% =========================================================
+% SUPPLEMENTARY TABLE S54
+% =========================================================
+
+\begingroup
+\color{red}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+
+\begin{longtable}{lrrrrrrr}
+
+\caption{Detailed classification performance across six decision 
+policies on the matched original--manipulated dataset under 
+firm-disjoint grouped nested validation.}
+\label{tab:S54}\\
+
+\hline
+\textbf{Model} & \textbf{ACC} & \textbf{W-F1} &
+\textbf{Prec$_1$} & \textbf{Recall$_1$} &
+\textbf{F1$_1$} & \textbf{Spec.} & \textbf{MCC}\\
+\hline
+\endfirsthead
+
+\multicolumn{8}{c}{\tablename\ \thetable\ -- continued from previous page}\\
+\hline
+\textbf{Model} & \textbf{ACC} & \textbf{W-F1} &
+\textbf{Prec$_1$} & \textbf{Recall$_1$} &
+\textbf{F1$_1$} & \textbf{Spec.} & \textbf{MCC}\\
+\hline
+\endhead
+
+\hline
+\multicolumn{8}{r}{\textit{Continued on next page}}\\
+\endfoot
+
+\hline
+\endlastfoot
+
+\multicolumn{8}{l}{\textbf{Panel A: Fixed 0.500}}\\
+
+TabPFN
+& 65.67 & 61.43 & 94.53 & 34.41 & 48.95 & 96.94 & 0.4090\\
+
+XGBoost
+& 63.30 & 62.47 & 67.84 & 51.36 & 57.80 & 75.23 & 0.2774\\
+
+Random Forest
+& 63.49 & 62.66 & 68.22 & 50.74 & 57.72 & 76.23 & 0.2808\\
+
+Bagging
+& 64.52 & 63.75 & 68.36 & 54.38 & 59.72 & 74.66 & 0.3004\\
+
+Equal Voting
+& 65.49 & 63.84 & 75.65 & 45.95 & 56.51 & 85.03 & 0.3381\\
+
+Static Weighted
+& 66.19 & 63.99 & 80.32 & 43.98 & 55.57 & 88.39 & 0.3654\\
+
+\textbf{Proposed Hybrid}
+& 66.00 & 63.42 & 82.51 & 42.26 & 54.26 & 89.74 & 0.3701\\
+
+\hline
+\multicolumn{8}{l}{\textbf{Panel B: Fixed 0.333}}\\
+
+TabPFN
+& 51.22 & 40.45 & 50.59 & 93.41 & 65.59 & 9.03 & 0.0786\\
+
+XGBoost
+& 59.70 & 58.47 & 57.50 & 75.37 & 65.10 & 44.03 & 0.2058\\
+
+Random Forest
+& 55.35 & 49.11 & 53.20 & 89.65 & 66.70 & 21.05 & 0.1518\\
+
+Bagging
+& 55.14 & 52.87 & 53.78 & 75.34 & 62.59 & 34.94 & 0.1133\\
+
+Equal Voting
+& 54.88 & 49.08 & 52.99 & 87.74 & 66.00 & 22.03 & 0.1315\\
+
+Static Weighted
+& 54.71 & 47.40 & 52.75 & 91.11 & 66.72 & 18.32 & 0.1461\\
+
+\textbf{Proposed Hybrid}
+& 53.39 & 44.62 & 51.86 & 92.80 & 66.49 & 13.98 & 0.1220\\
+
+\hline
+\multicolumn{8}{l}{\textbf{Panel C: Inner-Accuracy}}\\
+
+TabPFN
+& 65.68 & 61.53 & 93.66 & 35.05 & 49.26 & 96.30 & 0.4057\\
+
+XGBoost
+& 65.52 & 63.83 & 76.87 & 46.40 & 56.74 & 84.64 & 0.3438\\
+
+Random Forest
+& 65.19 & 63.04 & 77.66 & 43.78 & 54.74 & 86.60 & 0.3413\\
+
+Bagging
+& 64.83 & 62.94 & 75.53 & 44.59 & 55.11 & 85.08 & 0.3277\\
+
+Equal Voting
+& 65.05 & 61.74 & 84.29 & 38.39 & 50.97 & 91.71 & 0.3618\\
+
+Static Weighted
+& 65.57 & 62.14 & 86.80 & 37.73 & 51.13 & 93.40 & 0.3795\\
+
+\textbf{Proposed Hybrid}
+& 65.18 & 62.12 & 83.78 & 39.41 & 51.89 & 90.95 & 0.3622\\
+
+\hline
+\multicolumn{8}{l}{\textbf{Panel D: Inner-FPR25}}\\
+
+TabPFN
+& 64.38 & 61.62 & 82.07 & 41.20 & 52.44 & 87.56 & 0.3437\\
+
+XGBoost
+& 64.99 & 63.78 & 73.09 & 49.00 & 57.88 & 80.98 & 0.3221\\
+
+Random Forest
+& 64.37 & 63.34 & 70.73 & 48.73 & 57.44 & 80.00 & 0.3026\\
+
+Bagging
+& 65.17 & 64.11 & 72.02 & 49.99 & 58.47 & 80.35 & 0.3207\\
+
+Equal Voting
+& 66.35 & 65.01 & 75.59 & 49.28 & 58.83 & 83.42 & 0.3522\\
+
+Static Weighted
+& 66.70 & 64.80 & 80.80 & 45.63 & 57.12 & 87.77 & 0.3757\\
+
+\textbf{Proposed Hybrid}
+& 65.98 & 64.55 & 75.45 & 47.89 & 57.88 & 84.08 & 0.3453\\
+
+\hline
+\multicolumn{8}{l}{\textbf{Panel E: Inner-F1}}\\
+
+TabPFN
+& 50.03 & 37.23 & 49.96 & 94.19 & 65.19 & 5.87 & 0.0080\\
+
+XGBoost
+& 55.88 & 50.67 & 54.54 & 83.85 & 65.14 & 27.91 & 0.1526\\
+
+Random Forest
+& 56.49 & 51.54 & 54.80 & 83.45 & 65.25 & 29.52 & 0.1731\\
+
+Bagging
+& 55.01 & 48.87 & 53.11 & 88.29 & 66.15 & 21.73 & 0.1423\\
+
+Equal Voting
+& 53.35 & 43.98 & 52.06 & 92.10 & 66.28 & 14.60 & 0.1099\\
+
+Static Weighted
+& 52.34 & 41.06 & 51.39 & 93.83 & 66.17 & 10.85 & 0.0828\\
+
+\textbf{Proposed Hybrid}
+& 51.69 & 40.51 & 51.04 & 92.49 & 65.44 & 10.89 & 0.0662\\
+
+\hline
+\multicolumn{8}{l}{\textbf{Panel F: Inner-Balanced}}\\
+
+TabPFN
+& 64.21 & 61.55 & 81.37 & 41.87 & 52.67 & 86.56 & 0.3386\\
+
+XGBoost
+& 64.48 & 63.47 & 70.88 & 50.64 & 58.27 & 78.33 & 0.3064\\
+
+Random Forest
+& 63.53 & 62.74 & 68.31 & 50.74 & 57.85 & 76.32 & 0.2814\\
+
+Bagging
+& 62.37 & 61.65 & 66.01 & 53.26 & 58.15 & 71.48 & 0.2560\\
+
+Equal Voting
+& 66.50 & 65.45 & 74.27 & 50.95 & 59.95 & 82.05 & 0.3497\\
+
+Static Weighted
+& 65.35 & 63.59 & 76.29 & 46.63 & 56.66 & 84.07 & 0.3394\\
+
+\textbf{Proposed Hybrid}
+& 64.99 & 63.76 & 72.12 & 50.88 & 58.52 & 79.10 & 0.3197\\
+
+\end{longtable}
+
+\noindent
+{\scriptsize
+\textit{Note:} ACC: Accuracy; W-F1: Weighted F1-score;
+Prec$_1$: Manipulation-class precision;
+Recall$_1$: Manipulation-class recall;
+F1$_1$: Manipulation-class F1-score;
+Spec.: Specificity;
+MCC: Matthews correlation coefficient.
+All metrics except MCC are expressed as percentages.
+Results represent mean values across ten outer test folds
+obtained using two repetitions of five-fold firm-disjoint
+grouped nested cross-validation on 150 original--manipulated
+financial statement pairs, corresponding to 300 observations
+from 144 distinct companies. All inner-validation-based
+decision thresholds were selected exclusively using the
+corresponding training partitions. The matched dataset
+contains 50\% manipulated observations by experimental
+construction. The reported results complement the primary
+duplicate-aware evaluation and are descriptive comparisons
+across alternative decision policies.
+\par}
+
+\endgroup
+
+% =========================================================
+% SUPPLEMENTARY TABLE S55
+% =========================================================
+
+\begin{table}[H]
+\centering
+\caption{\textcolor{red}{Paired statistical comparisons between 
+the proposed framework and reference models on the matched 
+original--manipulated dataset.}}
+\label{tab:S55}
+
+\begingroup
+\color{red}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.10}
+
+\begin{tabular*}{\linewidth}
+{@{\extracolsep{\fill}}llrrrrr@{}}
+\hline
+
+\textbf{Reference model} &
+\textbf{Metric} &
+\textbf{Difference} &
+\shortstack{\textbf{Lower}\\\textbf{95\% CI}} &
+\shortstack{\textbf{Upper}\\\textbf{95\% CI}} &
+\shortstack{\textbf{Raw}\\\textbf{$p$-value}} &
+\shortstack{\textbf{Holm-adjusted}\\\textbf{$p$-value}} \\
+
+\hline
+
+TabPFN
+& ROC-AUC & +0.0125 & -0.0156 & +0.0423 & 0.3737 & 1.0000 \\
+& AP & +0.0093 & -0.0095 & +0.0302 & 0.3689 & 1.0000 \\
+& Brier & -0.0032 & -0.0071 & +0.0009 & 0.1285 & 1.0000 \\
+& Log Loss & -0.0117 & -0.0239 & -0.0006 & 0.0501 & 0.8516 \\
+& WPC & +0.0800 & +0.0229 & +0.1385 & 0.0100 & 0.2100 \\
+
+\hline
+
+XGBoost
+& ROC-AUC & -0.0027 & -0.0206 & +0.0148 & 0.8192 & 1.0000 \\
+& AP & +0.0021 & -0.0093 & +0.0134 & 0.7890 & 1.0000 \\
+& Brier & -0.0126 & -0.0197 & -0.0055 & 0.0004 & \textbf{0.0100} \\
+& Log Loss & -0.0350 & -0.0533 & -0.0172 & 0.0002 & \textbf{0.0056} \\
+& WPC & -0.0133 & -0.0571 & +0.0302 & 0.6125 & 1.0000 \\
+
+\hline
+
+Random Forest
+& ROC-AUC & -0.0054 & -0.0281 & +0.0166 & 0.6581 & 1.0000 \\
+& AP & +0.0012 & -0.0132 & +0.0147 & 0.8823 & 1.0000 \\
+& Brier & -0.0072 & -0.0127 & -0.0021 & 0.0087 & 0.1914 \\
+& Log Loss & -0.0288 & -0.0424 & -0.0156 & 0.0001 & \textbf{0.0030} \\
+& WPC & -0.0783 & -0.1266 & -0.0319 & 0.0019 & \textbf{0.0437} \\
+
+\hline
+
+Bagging
+& ROC-AUC & -0.0009 & -0.0194 & +0.0163 & 0.9117 & 1.0000 \\
+& AP & +0.0125 & +0.0015 & +0.0240 & 0.0284 & 0.5395 \\
+& Brier & -0.0128 & -0.0183 & -0.0073 & 0.0001 & \textbf{0.0030} \\
+& Log Loss & -0.0314 & -0.0463 & -0.0166 & 0.0003 & \textbf{0.0081} \\
+& WPC & -0.0083 & -0.0537 & +0.0355 & 0.7725 & 1.0000 \\
+
+\hline
+
+Equal Voting
+& ROC-AUC & -0.0037 & -0.0142 & +0.0059 & 0.4957 & 1.0000 \\
+& AP & -0.0004 & -0.0067 & +0.0053 & 0.9150 & 1.0000 \\
+& Brier & -0.0025 & -0.0047 & -0.0003 & 0.0306 & 0.5507 \\
+& Log Loss & -0.0101 & -0.0153 & -0.0051 & 0.0003 & \textbf{0.0081} \\
+& WPC & -0.0333 & -0.0600 & -0.0098 & 0.0231 & 0.4620 \\
+
+\hline
+
+Static Weighted
+& ROC-AUC & -0.0002 & -0.0084 & +0.0072 & 0.9521 & 1.0000 \\
+& AP & +0.0015 & -0.0028 & +0.0057 & 0.4908 & 1.0000 \\
+& Brier & -0.0014 & -0.0028 & +0.0000 & 0.0633 & 1.0000 \\
+& Log Loss & -0.0055 & -0.0087 & -0.0023 & 0.0013 & \textbf{0.0312} \\
+& WPC & -0.0100 & -0.0302 & +0.0099 & 0.5126 & 1.0000 \\
+
+\hline
+\end{tabular*}
+
+\par\vspace{1.5mm}
+
+\begin{minipage}{\linewidth}
+\scriptsize
+\textit{Note:} ROC-AUC: Area under the receiver operating
+characteristic curve; AP: Average precision;
+WPC: Within-pair concordance.
+Differences are calculated as the proposed framework minus
+the corresponding reference model. Positive differences
+in ROC-AUC, AP, and WPC and negative differences in Brier
+score and logarithmic loss favour the proposed framework.
+WPC differences are expressed on a scale from $-1$ to $1$.
+
+Statistical comparisons were conducted using pooled
+outer-test predictions from two repetitions of five-fold
+firm-disjoint grouped nested cross-validation on 150
+original--manipulated financial statement pairs,
+corresponding to 300 observations from 144 distinct
+companies.
+
+Unadjusted 95\% confidence intervals were obtained using
+10,000 company-level bootstrap replications.
+Statistical significance was assessed using 10,000 paired
+company-level permutations, with Holm correction across
+all 30 comparisons. Company-level clustering accounts
+for dependence among matched observations and repeated
+outer-test predictions originating from the same company.
+The inference is conditional on the fitted cross-validation
+predictions. Bold adjusted $p$-values indicate statistical
+significance at the 0.05 level.
+
+Eight of the 30 comparisons remained statistically
+significant after Holm correction: seven favoured the
+proposed framework in terms of probabilistic prediction
+performance, whereas one favoured Random Forest in terms
+of within-pair concordance.
+\end{minipage}
+
+\endgroup
+\end{table}
+
+% =========================================================
+% SUPPLEMENTARY TABLE S56
+% =========================================================
+
+\begin{table}[H]
+\centering
+\caption{\textcolor{red}{Component-wise ablation analysis 
+of the proposed framework on the matched 
+original--manipulated dataset.}}
+\label{tab:S56}
+
+\begingroup
+\color{red}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabular*}{\linewidth}
+{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\hline
+
+\textbf{Configuration} &
+\textbf{ACC} &
+\textbf{Recall$_1$} &
+\textbf{F1$_1$} &
+\textbf{Spec.} &
+\textbf{ROC-AUC} &
+\textbf{AP} &
+\textbf{Brier} &
+\textbf{Log Loss}\\
+
+\hline
+\multicolumn{9}{l}
+{\textbf{Panel A: Fixed-configuration ablation}}\\
+
+\textbf{Full Hybrid}
+& 65.54 & 40.35 & 52.50 & 90.73
+& 0.6785 & 0.7497 & 0.2050 & 0.5772\\
+
+Without TabPFN
+& 64.01 & 48.04 & 56.44 & 79.99
+& 0.6842 & 0.7502 & 0.2100 & 0.5898\\
+
+Without XGBoost
+& 65.69 & 39.97 & 52.48 & 91.41
+& 0.6769 & 0.7497 & 0.2051 & 0.5775\\
+
+Without Random Forest
+& 65.37 & 40.98 & 52.68 & 89.76
+& 0.6776 & 0.7485 & 0.2055 & 0.5781\\
+
+Without Bagged Trees
+& 65.70 & 40.33 & 52.76 & 91.07
+& 0.6786 & 0.7498 & 0.2046 & 0.5785\\
+
+Without Additional Ratios ($K=0$)
+& 65.54 & 40.35 & 52.50 & 90.73
+& 0.6779 & 0.7493 & 0.2050 & 0.5773\\
+
+Without Weight Constraint
+& 65.69 & 43.03 & 54.74 & 88.35
+& 0.6785 & 0.7496 & 0.2066 & 0.5803\\
+
+Static Weighted (Fixed $\alpha$)
+& 65.05 & 40.34 & 52.20 & 89.77
+& 0.6795 & 0.7493 & 0.2051 & 0.5796\\
+
+Static Weighted (Unconstrained)
+& 65.38 & 42.67 & 54.12 & 88.08
+& 0.6787 & 0.7482 & 0.2063 & 0.5826\\
+
+Equal Voting
+& 64.37 & 45.40 & 55.31 & 83.34
+& 0.6821 & 0.7501 & 0.2074 & 0.5873\\
+
+\hline
+\multicolumn{9}{l}
+{\textbf{Panel B: Independently optimized ablation}}\\
+
+\textbf{Full Hybrid}
+& 65.54 & 40.35 & 52.50 & 90.73
+& 0.6785 & 0.7497 & 0.2050 & 0.5772\\
+
+Without TabPFN
+& 63.53 & 47.03 & 55.55 & 80.03
+& 0.6832 & 0.7497 & 0.2104 & 0.5907\\
+
+Without XGBoost
+& 66.04 & 41.66 & 54.05 & 90.42
+& 0.6746 & 0.7483 & 0.2054 & 0.5783\\
+
+Without Random Forest
+& 64.71 & 40.34 & 52.09 & 89.08
+& 0.6767 & 0.7479 & 0.2064 & 0.5801\\
+
+Without Bagged Trees
+& 66.04 & 41.99 & 54.01 & 90.10
+& 0.6737 & 0.7473 & 0.2059 & 0.5816\\
+
+Without Additional Ratios ($K=0$)
+& 65.54 & 39.38 & 51.91 & 91.70
+& 0.6778 & 0.7491 & 0.2050 & 0.5773\\
+
+Without Weight Constraint
+& 65.71 & 43.36 & 54.92 & 88.05
+& 0.6784 & 0.7486 & 0.2062 & 0.5796\\
+
+Static Weighted (Tuned $\alpha$)
+& 65.23 & 41.01 & 52.86 & 89.45
+& 0.6791 & 0.7492 & 0.2052 & 0.5797\\
+
+Static Weighted
+& 65.38 & 42.67 & 54.12 & 88.08
+& 0.6787 & 0.7482 & 0.2063 & 0.5826\\
+
+Equal Voting
+& 64.37 & 45.40 & 55.31 & 83.34
+& 0.6821 & 0.7501 & 0.2074 & 0.5873\\
+
+\hline
+\end{tabular*}
+
+\par\vspace{1.5mm}
+
+\begin{minipage}{\linewidth}
+\scriptsize
+\textit{Note:}
+ACC: Accuracy;
+Recall$_1$: Manipulation-class recall;
+F1$_1$: Manipulation-class F1-score;
+Spec.: Specificity;
+ROC-AUC: Area under the receiver operating 
+characteristic curve;
+AP: Average precision.
+
+Classification metrics are expressed as percentages 
+and represent mean values across ten outer test folds 
+at a fixed decision threshold of 0.500.
+ROC-AUC, AP, Brier score, and logarithmic loss 
+were calculated using pooled outer-test probabilities 
+from both repetitions of five-fold firm-disjoint 
+grouped nested cross-validation.
+
+The matched dataset comprises 150 original--manipulated 
+financial statement pairs, corresponding to 300 
+observations from 144 distinct companies.
+
+Panel A presents component-wise ablation results under 
+the fixed-configuration regime, whereas Panel B presents 
+results under independent configuration optimization.
+The configuration with $K=0$ excludes additional 
+financial ratios at the meta-learning stage.
+Static weighting and equal voting represent simpler 
+ensemble alternatives without observation-specific 
+dynamic gating.
+
+The results are descriptive and do not establish 
+statistical superiority of individual architectural 
+components.
+\end{minipage}
+
+\endgroup
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textcolor{red}{Within-pair concordance and 
+predicted probability differences between original 
+and manipulated financial statements.}}
+\label{tab:S57}
+
+\begingroup
+\color{red}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{tabular*}{\linewidth}
+{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\hline
+
+\textbf{Model} &
+\shortstack{\textbf{Positive}\\\textbf{(\%)}} &
+\shortstack{\textbf{Ties}\\\textbf{(\%)}} &
+\shortstack{\textbf{Negative}\\\textbf{(\%)}} &
+\shortstack{\textbf{WPC}\\\textbf{(\%)}} &
+\textbf{95\% CI} &
+\shortstack{\textbf{Mean}\\$\Delta p$} &
+\shortstack{\textbf{Median}\\$\Delta p$}\\
+
+\hline
+
+TabPFN
+& 64.33 & 0.00 & 35.67
+& 64.33 & [57.67, 70.81]
+& 0.1728 & 0.0035\\
+
+XGBoost
+& 71.33 & 4.67 & 24.00
+& 73.67 & [67.52, 79.42]
+& 0.1916 & 0.0775\\
+
+Random Forest
+& \textbf{78.33} & 3.67 & 18.00
+& \textbf{80.17} & [74.68, 85.20]
+& 0.1403 & 0.0433\\
+
+Bagging
+& 62.00 & 22.33 & 15.67
+& 73.17 & [68.33, 77.80]
+& \textbf{0.1976} & \textbf{0.0800}\\
+
+Equal Voting
+& 75.67 & 0.00 & 24.33
+& 75.67 & [69.67, 81.21]
+& 0.1756 & 0.0459\\
+
+Static Weighted
+& 73.33 & 0.00 & 26.67
+& 73.33 & [67.33, 79.11]
+& 0.1791 & 0.0308\\
+
+\textbf{Proposed Hybrid}
+& 72.33 & 0.00 & 27.67
+& 72.33 & [66.23, 78.23]
+& 0.1839 & 0.0247\\
+
+\hline
+\end{tabular*}
+
+\par\vspace{1.5mm}
+
+\begin{minipage}{\linewidth}
+\scriptsize
+\textit{Note:}
+WPC: Within-pair concordance.
+For each matched pair, $\Delta p$ denotes the 
+difference between the predicted manipulation 
+probability of the manipulated financial statement 
+and that of its corresponding original version.
+
+Positive, tied, and negative probability differences 
+correspond to $\Delta p>0$, $\Delta p=0$, and 
+$\Delta p<0$, respectively. Within-pair concordance 
+is calculated as the proportion of positive 
+differences plus one-half of the proportion of ties.
+
+Results are based on 150 original--manipulated 
+financial statement pairs, corresponding to 
+300 observations from 144 distinct companies.
+Pooling both repetitions of five-fold firm-disjoint 
+grouped nested cross-validation yields 300 paired 
+evaluations per model.
+
+The reported 95\% confidence intervals for 
+within-pair concordance are unadjusted company-level 
+bootstrap intervals, conditional on the fitted 
+cross-validation predictions. Mean and median 
+probability differences are expressed on the 
+original probability scale.
+
+Bold numerical values indicate the highest observed 
+positive-difference percentage, within-pair 
+concordance, mean probability difference, and 
+median probability difference, respectively.
+\end{minipage}
+
+\endgroup
+\end{table}
+
+\begingroup
+\color{red}
+
+\section*{S12 Negative-control experiments}
+
+Two complementary negative-control experiments were conducted 
+using 150 matched original--manipulated financial statement 
+pairs from 144 distinct companies.
+
+\begin{table}[H]
+\centering
+\caption{Negative-control results under company-disjoint 
+nested cross-validation.}
+\label{tab:S58}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Invariant features}
+& \multicolumn{2}{c}{Randomized labels} \\
+\cmidrule(lr){2-3}
+\cmidrule(lr){4-5}
+Model & ROC-AUC & WPC (\%) & ROC-AUC & WPC (\%) \\
+\midrule
+TabPFN          & 0.5000 & 49.67 & 0.4957 & 50.33 \\
+XGBoost         & 0.5000 & 50.00 & 0.4806 & 49.83 \\
+Random Forest   & 0.5000 & 50.00 & 0.5096 & 53.83 \\
+Bagged Trees    & 0.5000 & 50.00 & 0.5198 & 52.50 \\
+Equal Voting    & 0.5000 & 49.67 & 0.5014 & 53.00 \\
+Static Weighted & 0.5000 & 49.67 & 0.5051 & 54.00 \\
+Proposed Hybrid & 0.5000 & 49.67 & 0.5011 & 51.67 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+\textcolor{red}{
+Note: WPC denotes within-pair concordance. The invariant-feature 
+experiment uses five empirically invariant financial ratios, 
+whereas the randomized-label experiment retains all 21 financial 
+ratios. Results are pooled across two repetitions of five-fold 
+company-disjoint nested cross-validation. Chance-level 
+performance corresponds to a ROC-AUC of 0.5000 and a WPC 
+of 50\%. None of the reported results differed significantly 
+from chance at the nominal 0.05 significance level.
+The invariant-feature experiment is a
+pipeline sanity check, with chance-level discrimination
+expected by construction under identical within-pair
+predictions.}
+\end{minipage}
+\end{table}
+
+\endgroup
+\end{document}

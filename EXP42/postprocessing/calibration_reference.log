@@ -1,0 +1,32 @@
+Saved 14_calibration_results.xlsx
+Dataset           Model  CITL_Intercept  Calibration_Slope_Beta  ECE_Quantile_10  ECE_Uniform_10  Brier_Score  Log_Loss
+   C150          TabPFN         -0.0370                  0.9000           0.0545          0.0436       0.2082    0.5889
+   C150         XGBoost          0.1026                  0.7064           0.1052          0.0902       0.2176    0.6122
+   C150   Random_Forest          0.0105                  1.1809           0.0715          0.0724       0.2122    0.6060
+   C150         Bagging          0.0514                  0.4501           0.1047          0.0943       0.2178    0.6085
+   C150    Equal_Voting          0.0286                  1.0316           0.0630          0.0704       0.2074    0.5873
+   C150 Static_Weighted          0.0161                  1.0331           0.0552          0.0542       0.2063    0.5826
+   C150      M18_Hybrid         -0.0115                  1.0012           0.0533          0.0496       0.2050    0.5772
+           Table                 Column  Max_Absolute_Difference  N_Different_1e_10
+S54d_Calibration          N_Predictions             0.000000e+00                  0
+S54d_Calibration    Observed_Prevalence             0.000000e+00                  0
+S54d_Calibration    Mean_Predicted_Prob             2.220446e-16                  0
+S54d_Calibration         Mean_Prob_Bias             1.804112e-16                  0
+S54d_Calibration         CITL_Intercept             1.235544e-07                  4
+S54d_Calibration           CITL_CI95_Lo             1.173159e-07                  5
+S54d_Calibration           CITL_CI95_Hi             1.040607e-07                  5
+S54d_Calibration  Recal_Intercept_Alpha             1.163066e-07                  7
+S54d_Calibration Calibration_Slope_Beta             1.576199e-07                  7
+S54d_Calibration          Slope_CI95_Lo             1.375570e-07                  7
+S54d_Calibration          Slope_CI95_Hi             8.296514e-08                  6
+S54d_Calibration        ECE_Quantile_10             8.326673e-17                  0
+S54d_Calibration      RMSCE_Quantile_10             6.938894e-17                  0
+S54d_Calibration        MCE_Quantile_10             5.551115e-17                  0
+S54d_Calibration         ECE_Uniform_10             1.249001e-16                  0
+S54d_Calibration       RMSCE_Uniform_10             8.326673e-17                  0
+S54d_Calibration         MCE_Uniform_10             1.110223e-16                  0
+S54d_Calibration            Brier_Score             5.551115e-17                  0
+S54d_Calibration               Log_Loss             0.000000e+00                  0
+S54d_Calibration Murphy_Reliability_10Q             9.107298e-17                  0
+S54d_Calibration  Murphy_Resolution_10Q             8.326673e-17                  0
+S54d_Calibration     Murphy_Uncertainty             0.000000e+00                  0

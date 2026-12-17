@@ -1,0 +1,7 @@
+Table,Column,Max_Absolute_Difference,N_Different_1e_10
+S57b_Intensity,N_Unique_Pairs,0.0,0
+S57b_Intensity,N_Pair_Evals,0.0,0
+S57b_Intensity,Concordance,1.1102230246251565e-16,0
+S57b_Intensity,Pct_DeltaP_Pos,1.4210854715202004e-14,0
+S57b_Intensity,Mean_DeltaP,1.1102230246251565e-16,0
+S57b_Intensity,Median_DeltaP,1.491862189340054e-16,0

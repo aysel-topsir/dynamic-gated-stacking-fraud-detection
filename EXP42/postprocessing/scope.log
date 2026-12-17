@@ -1,0 +1,63 @@
+RECOMPUTE REFERENCE S57
+Saved 11_within_pair_discrimination.xlsx
+Dataset                                Scope           Model  Concordance  Concordance_CI_Lo  Concordance_CI_Hi  Mean_DeltaP  Median_DeltaP
+   C150                Combined_Both_Repeats          TabPFN       0.6433             0.5767             0.7081       0.1728         0.0035
+   C150                Combined_Both_Repeats         XGBoost       0.7367             0.6752             0.7942       0.1916         0.0775
+   C150                Combined_Both_Repeats   Random_Forest       0.8017             0.7468             0.8520       0.1403         0.0433
+   C150                Combined_Both_Repeats         Bagging       0.7317             0.6833             0.7780       0.1976         0.0800
+   C150                Combined_Both_Repeats    Equal_Voting       0.7567             0.6967             0.8121       0.1756         0.0459
+   C150                Combined_Both_Repeats Static_Weighted       0.7333             0.6733             0.7911       0.1791         0.0308
+   C150                Combined_Both_Repeats      M18_Hybrid       0.7233             0.6623             0.7823       0.1839         0.0247
+   C150 Combined_EqualCompanyPeriod_Weighted          TabPFN       0.6409             0.5743             0.7069       0.1739         0.0035
+   C150 Combined_EqualCompanyPeriod_Weighted         XGBoost       0.7349             0.6757             0.7928       0.1917         0.0774
+   C150 Combined_EqualCompanyPeriod_Weighted   Random_Forest       0.8003             0.7467             0.8510       0.1409         0.0433
+   C150 Combined_EqualCompanyPeriod_Weighted         Bagging       0.7324             0.6854             0.7794       0.1985         0.0800
+   C150 Combined_EqualCompanyPeriod_Weighted    Equal_Voting       0.7550             0.6967             0.8121       0.1762         0.0456
+   C150 Combined_EqualCompanyPeriod_Weighted Static_Weighted       0.7315             0.6733             0.7909       0.1798         0.0306
+   C150 Combined_EqualCompanyPeriod_Weighted      M18_Hybrid       0.7215             0.6601             0.7815       0.1848         0.0246
+RECOMPUTE EXP42 S57
+Saved 11_within_pair_discrimination.xlsx
+Dataset                                Scope           Model  Concordance  Concordance_CI_Lo  Concordance_CI_Hi  Mean_DeltaP  Median_DeltaP
+   C150                Combined_Both_Repeats          TabPFN       0.6367             0.5691             0.7007       0.1727         0.0039
+   C150                Combined_Both_Repeats         XGBoost       0.7433             0.6827             0.7993       0.1907         0.0775
+   C150                Combined_Both_Repeats   Random_Forest       0.8017             0.7468             0.8520       0.1403         0.0433
+   C150                Combined_Both_Repeats         Bagging       0.7317             0.6833             0.7780       0.1976         0.0800
+   C150                Combined_Both_Repeats    Equal_Voting       0.7667             0.7105             0.8207       0.1753         0.0454
+   C150                Combined_Both_Repeats Static_Weighted       0.7467             0.6892             0.8026       0.1787         0.0306
+   C150                Combined_Both_Repeats      M18_Hybrid       0.7400             0.6769             0.7987       0.1825         0.0290
+   C150 Combined_EqualCompanyPeriod_Weighted          TabPFN       0.6342             0.5676             0.7000       0.1739         0.0039
+   C150 Combined_EqualCompanyPeriod_Weighted         XGBoost       0.7416             0.6815             0.7990       0.1908         0.0774
+   C150 Combined_EqualCompanyPeriod_Weighted   Random_Forest       0.8003             0.7467             0.8510       0.1409         0.0433
+   C150 Combined_EqualCompanyPeriod_Weighted         Bagging       0.7324             0.6854             0.7794       0.1985         0.0800
+   C150 Combined_EqualCompanyPeriod_Weighted    Equal_Voting       0.7651             0.7081             0.8197       0.1760         0.0454
+   C150 Combined_EqualCompanyPeriod_Weighted Static_Weighted       0.7450             0.6887             0.8007       0.1795         0.0305
+   C150 Combined_EqualCompanyPeriod_Weighted      M18_Hybrid       0.7383             0.6757             0.7987       0.1833         0.0287
+          Table               Column  Max_Absolute_Difference  N_Different_1e_10
+S57a_WithinPair   N_Pair_Evaluations             0.000000e+00                  0
+S57a_WithinPair Effective_Weight_Sum             0.000000e+00                  0
+S57a_WithinPair   N_Company_Clusters             0.000000e+00                  0
+S57a_WithinPair       Pct_DeltaP_Pos             1.421085e-14                  0
+S57a_WithinPair Pct_DeltaP_Pos_CI_Lo             1.421085e-14                  0
+S57a_WithinPair Pct_DeltaP_Pos_CI_Hi             1.421085e-14                  0
+S57a_WithinPair             Pct_Ties             7.105427e-15                  0
+S57a_WithinPair       Pct_DeltaP_Neg             1.421085e-14                  0
+S57a_WithinPair          Concordance             0.000000e+00                  0
+S57a_WithinPair    Concordance_CI_Lo             0.000000e+00                  0
+S57a_WithinPair    Concordance_CI_Hi             0.000000e+00                  0
+S57a_WithinPair          Mean_DeltaP             5.551115e-17                  0
+S57a_WithinPair    Mean_DeltaP_CI_Lo             5.551115e-17                  0
+S57a_WithinPair    Mean_DeltaP_CI_Hi             8.326673e-17                  0
+S57a_WithinPair        Median_DeltaP             1.457168e-16                  0
+S57a_WithinPair           Q25_DeltaP             1.249001e-16                  0
+S57a_WithinPair           Q75_DeltaP             2.220446e-16                  0
+S57a_WithinPair           IQR_DeltaP             2.220446e-16                  0
+S57a_WithinPair           Min_DeltaP             1.110223e-16                  0
+S57a_WithinPair           Max_DeltaP             1.110223e-16                  0
+NEW TABLE 9 WPC           Model WithinPair_Concordance_95CI
+         TabPFN     63.67% [56.91%, 70.07%]
+        XGBoost     74.33% [68.27%, 79.93%]
+  Random_Forest     80.17% [74.68%, 85.20%]
+        Bagging     73.17% [68.33%, 77.80%]
+   Equal_Voting     76.67% [71.05%, 82.07%]
+Static_Weighted     74.67% [68.92%, 80.26%]
+     M18_Hybrid     74.00% [67.69%, 79.87%]

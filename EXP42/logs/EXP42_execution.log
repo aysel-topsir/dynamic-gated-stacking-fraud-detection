@@ -1,0 +1,146 @@
+{
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "tabpfn": "10.3.0",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.2.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.0",
+    "openpyxl": "3.1.5"
+  }
+}
+
+===========================================================================
+A — ORIGINAL MODEL PIPELINE
+===========================================================================
+
+===========================================================================
+B — CORRECTED DATASET INTEGRITY
+===========================================================================
+{'observations': 300, 'pairs': 150, 'canonical_companies': 144, 'features': 21, 'missing_cells': 12, 'infinite_cells': 0, 'matched_nc_dataset_identity': True, 'class_counts': {0: 150, 1: 150}}
+Changed feature cells: 135
+
+===========================================================================
+C — FIRM-DISJOINT PARTITION AUDIT
+===========================================================================
+Outer partitions: 10/10 verified
+Inner partitions: 20/20 verified
+Company overlap: 0
+Pair overlap: 0
+
+===========================================================================
+E — REFERENCE RESULT VERIFICATION
+===========================================================================
+    Suite           Model  N_OOF  ROC_AUC       AP    Brier  LogLoss  Within_Pair_Concordance
+Primary_7         Bagging    600 0.679394 0.737140 0.217781 0.608523                 0.731667
+Primary_7    Equal_Voting    600 0.682133 0.750091 0.207435 0.587318                 0.756667
+Primary_7      M18_Hybrid    600 0.678478 0.749672 0.204984 0.577171                 0.723333
+Primary_7   Random_Forest    600 0.683856 0.748430 0.212190 0.605958                 0.801667
+Primary_7 Static_Weighted    600 0.678722 0.748189 0.206341 0.582627                 0.733333
+Primary_7          TabPFN    600 0.665944 0.740395 0.208160 0.588855                 0.643333
+Primary_7         XGBoost    600 0.681167 0.747610 0.217617 0.612163                 0.736667
+
+===========================================================================
+F — FULL MATCHED-PAIR RETRAINING
+===========================================================================
+
+================================================================================
+RUNNING STRICT NESTED M18 SUITE ON C150 (N=300)
+================================================================================
+  C150 R1_F1 | M18 AUC=0.6922 (Alpha=0.0, Reg=0.1, K=7) | TabPFN AUC=0.6478 | wall=37.4s
+  C150 R1_F2 | M18 AUC=0.6067 (Alpha=0.6, Reg=0.03, K=0) | TabPFN AUC=0.6000 | wall=31.8s
+  C150 R1_F3 | M18 AUC=0.6143 (Alpha=0.4, Reg=0.1, K=7) | TabPFN AUC=0.6025 | wall=31.5s
+  C150 R1_F4 | M18 AUC=0.8151 (Alpha=0.4, Reg=0.1, K=7) | TabPFN AUC=0.8202 | wall=33.0s
+  C150 R1_F5 | M18 AUC=0.6344 (Alpha=0.4, Reg=0.1, K=14) | TabPFN AUC=0.7011 | wall=19.5s
+  C150 R2_F1 | M18 AUC=0.6409 (Alpha=0.2, Reg=0.1, K=7) | TabPFN AUC=0.5612 | wall=18.5s
+  C150 R2_F2 | M18 AUC=0.7149 (Alpha=0.2, Reg=0.03, K=7) | TabPFN AUC=0.7409 | wall=19.8s
+  C150 R2_F3 | M18 AUC=0.7263 (Alpha=0.2, Reg=0.03, K=14) | TabPFN AUC=0.7003 | wall=17.9s
+  C150 R2_F4 | M18 AUC=0.7500 (Alpha=0.0, Reg=0.1, K=7) | TabPFN AUC=0.7456 | wall=16.6s
+  C150 R2_F5 | M18 AUC=0.6278 (Alpha=0.0, Reg=0.03, K=7) | TabPFN AUC=0.6623 | wall=16.8s
+EXP42 max probability difference: 0.15728036785945687
+
+PRIMARY MODEL COMPARISON
+          Model  ROC_AUC_Reference  ROC_AUC_Reproduced  ROC_AUC_Difference  Brier_Difference  LogLoss_Difference  Within_Pair_Concordance_Difference
+        Bagging           0.679394            0.679394            0.000000          0.000000            0.000000                            0.000000
+   Equal_Voting           0.682133            0.681111           -0.001022          0.000198            0.000441                            0.010000
+     M18_Hybrid           0.678478            0.676200           -0.002278          0.001208            0.003163                            0.016667
+  Random_Forest           0.683856            0.683856            0.000000          0.000000            0.000000                            0.000000
+Static_Weighted           0.678722            0.677333           -0.001389          0.000185            0.000398                            0.013333
+         TabPFN           0.665944            0.665589           -0.000356          0.000093            0.000649                           -0.006667
+        XGBoost           0.681167            0.678589           -0.002578          0.000889            0.002502                            0.006667
+
+===========================================================================
+G — FIGURE GENERATION
+===========================================================================
+
+===========================================================================
+H — NEGATIVE-CONTROL VERIFICATION
+===========================================================================
+
+==============================================================================
+RUNNING NC1_Invariant5_ScalingVerified | N=300, P=5
+==============================================================================
+  NC1_Invariant5_ScalingVerified R1_F1 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 13.1s
+  NC1_Invariant5_ScalingVerified R1_F2 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 13.1s
+  NC1_Invariant5_ScalingVerified R1_F3 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 11.4s
+  NC1_Invariant5_ScalingVerified R1_F4 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.8s
+  NC1_Invariant5_ScalingVerified R1_F5 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.7s
+  NC1_Invariant5_ScalingVerified R2_F1 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.9s
+  NC1_Invariant5_ScalingVerified R2_F2 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.4s
+  NC1_Invariant5_ScalingVerified R2_F3 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.8s
+  NC1_Invariant5_ScalingVerified R2_F4 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.0s
+  NC1_Invariant5_ScalingVerified R2_F5 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.4s
+
+==============================================================================
+RUNNING NC1b_Invariant5_UnmodifiedRaw | N=300, P=5
+==============================================================================
+  NC1b_Invariant5_UnmodifiedRaw R1_F1 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.6s
+  NC1b_Invariant5_UnmodifiedRaw R1_F2 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.6s
+  NC1b_Invariant5_UnmodifiedRaw R1_F3 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.6s
+  NC1b_Invariant5_UnmodifiedRaw R1_F4 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.9s
+  NC1b_Invariant5_UnmodifiedRaw R1_F5 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 13.5s
+  NC1b_Invariant5_UnmodifiedRaw R2_F1 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 11.4s
+  NC1b_Invariant5_UnmodifiedRaw R2_F2 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.6s
+  NC1b_Invariant5_UnmodifiedRaw R2_F3 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.6s
+  NC1b_Invariant5_UnmodifiedRaw R2_F4 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.9s
+  NC1b_Invariant5_UnmodifiedRaw R2_F5 | M18 AUC=0.5000 | TabPFN AUC=0.5000 | 12.4s
+
+==============================================================================
+RUNNING NC2_WithinPairRandLabel_21Feats | N=300, P=21
+==============================================================================
+  NC2_WithinPairRandLabel_21Feats R1_F1 | M18 AUC=0.5889 | TabPFN AUC=0.5111 | 14.0s
+  NC2_WithinPairRandLabel_21Feats R1_F2 | M18 AUC=0.4733 | TabPFN AUC=0.5294 | 14.5s
+  NC2_WithinPairRandLabel_21Feats R1_F3 | M18 AUC=0.4346 | TabPFN AUC=0.5083 | 15.1s
+  NC2_WithinPairRandLabel_21Feats R1_F4 | M18 AUC=0.5332 | TabPFN AUC=0.5510 | 15.0s
+  NC2_WithinPairRandLabel_21Feats R1_F5 | M18 AUC=0.4733 | TabPFN AUC=0.4289 | 15.1s
+  NC2_WithinPairRandLabel_21Feats R2_F1 | M18 AUC=0.4744 | TabPFN AUC=0.5113 | 15.4s
+  NC2_WithinPairRandLabel_21Feats R2_F2 | M18 AUC=0.5234 | TabPFN AUC=0.5760 | 14.7s
+  NC2_WithinPairRandLabel_21Feats R2_F3 | M18 AUC=0.4984 | TabPFN AUC=0.4521 | 14.6s
+  NC2_WithinPairRandLabel_21Feats R2_F4 | M18 AUC=0.5333 | TabPFN AUC=0.5267 | 14.2s
+  NC2_WithinPairRandLabel_21Feats R2_F5 | M18 AUC=0.4946 | TabPFN AUC=0.5428 | 12.8s
+EXP42_NC max probability difference: 0.12700411677360535
+
+===========================================================================
+EXP42 EXECUTION COMPLETED
+===========================================================================
+{
+  "dataset_verified": true,
+  "outer_partitions_verified": 10,
+  "inner_partitions_verified": 20,
+  "company_overlap": 0,
+  "matched_retraining_executed": true,
+  "negative_control_retraining_executed": true,
+  "reference_metrics_recomputed": true,
+  "device": "cuda",
+  "exact_original_environment": false,
+  "raw_KAP_source_audit_completed": false,
+  "primary_450_grouping_resolved": false,
+  "matched_clustered_S54_S55_S57_full_reconstruction": false,
+  "publication_release_approved": false
+}
+Results saved to: /content/drive/MyDrive/Colab Notebooks/Alternative_Model_Experiment/Experiment_42_Corrected_Matched_Pair

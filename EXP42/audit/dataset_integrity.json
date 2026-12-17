@@ -1,0 +1,13 @@
+{
+  "observations": 300,
+  "pairs": 150,
+  "canonical_companies": 144,
+  "features": 21,
+  "missing_cells": 12,
+  "infinite_cells": 0,
+  "matched_nc_dataset_identity": true,
+  "class_counts": {
+    "0": 150,
+    "1": 150
+  }
+}

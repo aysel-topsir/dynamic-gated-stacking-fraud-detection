@@ -1,0 +1,171 @@
+Dataset,Repeat,Fold,Model,Regime,Alpha,Reg,Intercept,K,Corr,FN_Cost,Selected_Features,N_Selected_Features
+C150,1,1,M18_Hybrid,Primary,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | NetDönKarı*/MDV* | EFK/H | FAVÖK/T.DuranV,7
+C150,1,1,Static_Weighted,Primary,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,1,Without_Meta_FS,FixedAbl,0.0,0.1,0.002,0,0.9,1.0,,0
+C150,1,1,Without_TabPFN,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | NetDönKarı*/MDV* | EFK/H | FAVÖK/T.DuranV,7
+C150,1,1,Without_XGBoost,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | NetDönKarı*/MDV* | EFK/H | FAVÖK/T.DuranV,7
+C150,1,1,Without_RF,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | NetDönKarı*/MDV* | EFK/H | FAVÖK/T.DuranV,7
+C150,1,1,Without_BT,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | NetDönKarı*/MDV* | EFK/H | FAVÖK/T.DuranV,7
+C150,1,1,Without_Weight_Constraint,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | NetDönKarı*/MDV* | EFK/H | FAVÖK/T.DuranV,7
+C150,1,1,Static_Weighted_FixedAlpha,FixedAbl,0.0,0.1,0.002,0,0.9,1.0,,0
+C150,1,1,Static_Weighted_Unconstrained,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,1,Without_Meta_FS,OptAbl,0.2,0.1,0.002,0,0.9,1.0,,0
+C150,1,1,Without_TabPFN,OptAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | NetDönKarı*/MDV* | EFK/H | FAVÖK/T.DuranV,7
+C150,1,1,Without_XGBoost,OptAbl,0.4,0.1,0.002,0,0.9,1.0,,0
+C150,1,1,Without_RF,OptAbl,0.4,0.03,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | NetDönKarı*/MDV* | EFK/H | FAVÖK/T.DuranV,7
+C150,1,1,Without_BT,OptAbl,0.4,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | NetDönKarı*/MDV* | EFK/H | FAVÖK/T.DuranV,7
+C150,1,1,Without_Weight_Constraint,OptAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | NetDönKarı*/MDV* | EFK/H | FAVÖK/T.DuranV,7
+C150,1,1,Static_Weighted_TunedAlpha,OptAbl,0.4,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,M18_Hybrid,Primary,0.6,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,Static_Weighted,Primary,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,Without_Meta_FS,FixedAbl,0.6,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,Without_TabPFN,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,Without_XGBoost,FixedAbl,0.6,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,Without_RF,FixedAbl,0.6,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,Without_BT,FixedAbl,0.6,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,Without_Weight_Constraint,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,Static_Weighted_FixedAlpha,FixedAbl,0.6,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,Static_Weighted_Unconstrained,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,Without_Meta_FS,OptAbl,0.6,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,Without_TabPFN,OptAbl,0.0,0.1,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ | SFVÖK-EFK/TV | FAVÖK/T.DuranV | SFVÖK-EFK/MDV | NetDönKarı*/MDV* | SFVÖK/EFK | MDV/TÖ | NAKİT/ TKVY | T.DÖN.V-Stok/ TKVY,14
+C150,1,2,Without_XGBoost,OptAbl,0.6,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,Without_RF,OptAbl,0.2,0.1,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ | SFVÖK-EFK/TV | FAVÖK/T.DuranV | SFVÖK-EFK/MDV | NetDönKarı*/MDV* | SFVÖK/EFK | MDV/TÖ | NAKİT/ TKVY | T.DÖN.V-Stok/ TKVY,14
+C150,1,2,Without_BT,OptAbl,0.2,0.03,0.002,0,0.9,1.0,,0
+C150,1,2,Without_Weight_Constraint,OptAbl,0.0,0.03,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ | SFVÖK-EFK/TV | FAVÖK/T.DuranV | SFVÖK-EFK/MDV | NetDönKarı*/MDV* | SFVÖK/EFK | MDV/TÖ | NAKİT/ TKVY | T.DÖN.V-Stok/ TKVY,14
+C150,1,2,Static_Weighted_TunedAlpha,OptAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,3,M18_Hybrid,Primary,0.4,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFVÖK-EFK/MDV | SFVÖK/EFK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H,7
+C150,1,3,Static_Weighted,Primary,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,3,Without_Meta_FS,FixedAbl,0.4,0.1,0.002,0,0.9,1.0,,0
+C150,1,3,Without_TabPFN,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFVÖK-EFK/MDV | SFVÖK/EFK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H,7
+C150,1,3,Without_XGBoost,FixedAbl,0.4,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFVÖK-EFK/MDV | SFVÖK/EFK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H,7
+C150,1,3,Without_RF,FixedAbl,0.4,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFVÖK-EFK/MDV | SFVÖK/EFK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H,7
+C150,1,3,Without_BT,FixedAbl,0.4,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFVÖK-EFK/MDV | SFVÖK/EFK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H,7
+C150,1,3,Without_Weight_Constraint,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFVÖK-EFK/MDV | SFVÖK/EFK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H,7
+C150,1,3,Static_Weighted_FixedAlpha,FixedAbl,0.4,0.1,0.002,0,0.9,1.0,,0
+C150,1,3,Static_Weighted_Unconstrained,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,3,Without_Meta_FS,OptAbl,0.4,0.03,0.002,0,0.9,1.0,,0
+C150,1,3,Without_TabPFN,OptAbl,0.0,0.03,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFVÖK-EFK/MDV | SFVÖK/EFK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ | SFVÖK-EFK/TV | FAVÖK/T.DuranV | NetDönKarı*/MDV* | MDV/TÖ | İTTB/TB | T.DÖN.V/ TKVY,14
+C150,1,3,Without_XGBoost,OptAbl,0.2,0.1,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFVÖK-EFK/MDV | SFVÖK/EFK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ | SFVÖK-EFK/TV | FAVÖK/T.DuranV | NetDönKarı*/MDV* | MDV/TÖ | İTTB/TB | T.DÖN.V/ TKVY,14
+C150,1,3,Without_RF,OptAbl,0.2,0.03,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFVÖK-EFK/MDV | SFVÖK/EFK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H,7
+C150,1,3,Without_BT,OptAbl,0.6,0.03,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFVÖK-EFK/MDV | SFVÖK/EFK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H,7
+C150,1,3,Without_Weight_Constraint,OptAbl,0.0,0.03,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFVÖK-EFK/MDV | SFVÖK/EFK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ | SFVÖK-EFK/TV | FAVÖK/T.DuranV | NetDönKarı*/MDV* | MDV/TÖ | İTTB/TB | T.DÖN.V/ TKVY,14
+C150,1,3,Static_Weighted_TunedAlpha,OptAbl,0.4,0.03,0.002,0,0.9,1.0,,0
+C150,1,4,M18_Hybrid,Primary,0.4,0.1,0.002,7,0.9,1.0,EFDG/H | EFK/H | EFK/TV | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/TV,7
+C150,1,4,Static_Weighted,Primary,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,4,Without_Meta_FS,FixedAbl,0.4,0.1,0.002,0,0.9,1.0,,0
+C150,1,4,Without_TabPFN,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFDG/H | EFK/H | EFK/TV | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/TV,7
+C150,1,4,Without_XGBoost,FixedAbl,0.4,0.1,0.002,7,0.9,1.0,EFDG/H | EFK/H | EFK/TV | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/TV,7
+C150,1,4,Without_RF,FixedAbl,0.4,0.1,0.002,7,0.9,1.0,EFDG/H | EFK/H | EFK/TV | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/TV,7
+C150,1,4,Without_BT,FixedAbl,0.4,0.1,0.002,7,0.9,1.0,EFDG/H | EFK/H | EFK/TV | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/TV,7
+C150,1,4,Without_Weight_Constraint,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFDG/H | EFK/H | EFK/TV | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/TV,7
+C150,1,4,Static_Weighted_FixedAlpha,FixedAbl,0.4,0.1,0.002,0,0.9,1.0,,0
+C150,1,4,Static_Weighted_Unconstrained,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,4,Without_Meta_FS,OptAbl,0.2,0.03,0.002,0,0.9,1.0,,0
+C150,1,4,Without_TabPFN,OptAbl,0.0,0.1,0.002,14,0.9,1.0,EFDG/H | EFK/H | EFK/TV | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/TV | SFVÖK/EFK | MDV/TÖ | TKVY/TÖ | TY/TÖ | FAVÖK/T.DuranV | SFVÖK-EFK/MDV | NetDönKarı*/MDV*,14
+C150,1,4,Without_XGBoost,OptAbl,0.6,0.03,0.002,0,0.9,1.0,,0
+C150,1,4,Without_RF,OptAbl,0.2,0.03,0.002,7,0.9,1.0,EFDG/H | EFK/H | EFK/TV | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/TV,7
+C150,1,4,Without_BT,OptAbl,0.0,0.1,0.002,0,0.9,1.0,,0
+C150,1,4,Without_Weight_Constraint,OptAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,4,Static_Weighted_TunedAlpha,OptAbl,0.4,0.03,0.002,0,0.9,1.0,,0
+C150,1,5,M18_Hybrid,Primary,0.4,0.1,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | NetDönKarı*/MDV* | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK/EFK | SFVÖK-EFK/TV | FAVÖK/T.DuranV | MDV/TÖ | T.DÖN.V-Stok/ TKVY | İTTB/TB | İTTA/TA,14
+C150,1,5,Static_Weighted,Primary,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,5,Without_Meta_FS,FixedAbl,0.4,0.1,0.002,0,0.9,1.0,,0
+C150,1,5,Without_TabPFN,FixedAbl,0.0,0.1,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | NetDönKarı*/MDV* | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK/EFK | SFVÖK-EFK/TV | FAVÖK/T.DuranV | MDV/TÖ | T.DÖN.V-Stok/ TKVY | İTTB/TB | İTTA/TA,14
+C150,1,5,Without_XGBoost,FixedAbl,0.4,0.1,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | NetDönKarı*/MDV* | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK/EFK | SFVÖK-EFK/TV | FAVÖK/T.DuranV | MDV/TÖ | T.DÖN.V-Stok/ TKVY | İTTB/TB | İTTA/TA,14
+C150,1,5,Without_RF,FixedAbl,0.4,0.1,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | NetDönKarı*/MDV* | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK/EFK | SFVÖK-EFK/TV | FAVÖK/T.DuranV | MDV/TÖ | T.DÖN.V-Stok/ TKVY | İTTB/TB | İTTA/TA,14
+C150,1,5,Without_BT,FixedAbl,0.4,0.1,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | NetDönKarı*/MDV* | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK/EFK | SFVÖK-EFK/TV | FAVÖK/T.DuranV | MDV/TÖ | T.DÖN.V-Stok/ TKVY | İTTB/TB | İTTA/TA,14
+C150,1,5,Without_Weight_Constraint,FixedAbl,0.0,0.1,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | NetDönKarı*/MDV* | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK/EFK | SFVÖK-EFK/TV | FAVÖK/T.DuranV | MDV/TÖ | T.DÖN.V-Stok/ TKVY | İTTB/TB | İTTA/TA,14
+C150,1,5,Static_Weighted_FixedAlpha,FixedAbl,0.4,0.1,0.002,0,0.9,1.0,,0
+C150,1,5,Static_Weighted_Unconstrained,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,5,Without_Meta_FS,OptAbl,0.2,0.1,0.002,0,0.9,1.0,,0
+C150,1,5,Without_TabPFN,OptAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,1,5,Without_XGBoost,OptAbl,0.4,0.1,0.002,0,0.9,1.0,,0
+C150,1,5,Without_RF,OptAbl,0.0,0.03,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | NetDönKarı*/MDV* | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK/EFK | SFVÖK-EFK/TV | FAVÖK/T.DuranV | MDV/TÖ | T.DÖN.V-Stok/ TKVY | İTTB/TB | İTTA/TA,14
+C150,1,5,Without_BT,OptAbl,0.0,0.03,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | NetDönKarı*/MDV* | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK/EFK | SFVÖK-EFK/TV | FAVÖK/T.DuranV | MDV/TÖ | T.DÖN.V-Stok/ TKVY | İTTB/TB | İTTA/TA,14
+C150,1,5,Without_Weight_Constraint,OptAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | NetDönKarı*/MDV* | SFVÖK-EFK/MDV | EFK/H | TY/TÖ,7
+C150,1,5,Static_Weighted_TunedAlpha,OptAbl,0.8,0.03,0.002,0,0.9,1.0,,0
+C150,2,1,M18_Hybrid,Primary,0.2,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | FAVÖK/T.DuranV | TY/TÖ,7
+C150,2,1,Static_Weighted,Primary,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,1,Without_Meta_FS,FixedAbl,0.2,0.1,0.002,0,0.9,1.0,,0
+C150,2,1,Without_TabPFN,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | FAVÖK/T.DuranV | TY/TÖ,7
+C150,2,1,Without_XGBoost,FixedAbl,0.2,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | FAVÖK/T.DuranV | TY/TÖ,7
+C150,2,1,Without_RF,FixedAbl,0.2,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | FAVÖK/T.DuranV | TY/TÖ,7
+C150,2,1,Without_BT,FixedAbl,0.2,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | FAVÖK/T.DuranV | TY/TÖ,7
+C150,2,1,Without_Weight_Constraint,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | FAVÖK/T.DuranV | TY/TÖ,7
+C150,2,1,Static_Weighted_FixedAlpha,FixedAbl,0.2,0.1,0.002,0,0.9,1.0,,0
+C150,2,1,Static_Weighted_Unconstrained,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,1,Without_Meta_FS,OptAbl,0.6,0.1,0.002,0,0.9,1.0,,0
+C150,2,1,Without_TabPFN,OptAbl,0.0,0.1,0.002,0,0.9,1.0,,0
+C150,2,1,Without_XGBoost,OptAbl,0.4,0.03,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | FAVÖK/T.DuranV | TY/TÖ,7
+C150,2,1,Without_RF,OptAbl,0.4,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | FAVÖK/T.DuranV | TY/TÖ,7
+C150,2,1,Without_BT,OptAbl,0.8,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | FAVÖK/T.DuranV | TY/TÖ,7
+C150,2,1,Without_Weight_Constraint,OptAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | FAVÖK/T.DuranV | TY/TÖ,7
+C150,2,1,Static_Weighted_TunedAlpha,OptAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,2,M18_Hybrid,Primary,0.2,0.03,0.002,7,0.9,1.0,EFDG/H | EFK/TV | EFK/H | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | NFB/TÖ,7
+C150,2,2,Static_Weighted,Primary,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,2,Without_Meta_FS,FixedAbl,0.2,0.03,0.002,0,0.9,1.0,,0
+C150,2,2,Without_TabPFN,FixedAbl,0.0,0.03,0.002,7,0.9,1.0,EFDG/H | EFK/TV | EFK/H | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | NFB/TÖ,7
+C150,2,2,Without_XGBoost,FixedAbl,0.2,0.03,0.002,7,0.9,1.0,EFDG/H | EFK/TV | EFK/H | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | NFB/TÖ,7
+C150,2,2,Without_RF,FixedAbl,0.2,0.03,0.002,7,0.9,1.0,EFDG/H | EFK/TV | EFK/H | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | NFB/TÖ,7
+C150,2,2,Without_BT,FixedAbl,0.2,0.03,0.002,7,0.9,1.0,EFDG/H | EFK/TV | EFK/H | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | NFB/TÖ,7
+C150,2,2,Without_Weight_Constraint,FixedAbl,0.0,0.03,0.002,7,0.9,1.0,EFDG/H | EFK/TV | EFK/H | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | NFB/TÖ,7
+C150,2,2,Static_Weighted_FixedAlpha,FixedAbl,0.2,0.03,0.002,0,0.9,1.0,,0
+C150,2,2,Static_Weighted_Unconstrained,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,2,Without_Meta_FS,OptAbl,0.4,0.1,0.002,0,0.9,1.0,,0
+C150,2,2,Without_TabPFN,OptAbl,0.0,0.03,0.002,7,0.9,1.0,EFDG/H | EFK/TV | EFK/H | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | NFB/TÖ,7
+C150,2,2,Without_XGBoost,OptAbl,0.6,0.03,0.002,7,0.9,1.0,EFDG/H | EFK/TV | EFK/H | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | NFB/TÖ,7
+C150,2,2,Without_RF,OptAbl,0.0,0.1,0.002,7,0.9,1.0,EFDG/H | EFK/TV | EFK/H | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | NFB/TÖ,7
+C150,2,2,Without_BT,OptAbl,0.4,0.03,0.002,14,0.9,1.0,EFDG/H | EFK/TV | EFK/H | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | NFB/TÖ | SFVÖK-EFK/TV | SFVÖK/EFK | FAVÖK/T.DuranV | SFVÖK-EFK/MDV | NetDönKarı*/MDV* | MDV/TÖ | NAKİT/ TKVY,14
+C150,2,2,Without_Weight_Constraint,OptAbl,0.0,0.1,0.002,7,0.9,1.0,EFDG/H | EFK/TV | EFK/H | DK(Z)/MDV | DK(Z)/TK | SFDK(Z)/TÖ | NFB/TÖ,7
+C150,2,2,Static_Weighted_TunedAlpha,OptAbl,0.6,0.03,0.002,0,0.9,1.0,,0
+C150,2,3,M18_Hybrid,Primary,0.2,0.03,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | DK(Z)/ TÖ | SFVÖK/EFK | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK-EFK/TV | FAVÖK/T.DuranV | NetDönKarı*/MDV* | MDV/TÖ | İTTB/TB | İTTA/TA | NAKİT/ TKVY,14
+C150,2,3,Static_Weighted,Primary,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,3,Without_Meta_FS,FixedAbl,0.2,0.03,0.002,0,0.9,1.0,,0
+C150,2,3,Without_TabPFN,FixedAbl,0.0,0.03,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | DK(Z)/ TÖ | SFVÖK/EFK | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK-EFK/TV | FAVÖK/T.DuranV | NetDönKarı*/MDV* | MDV/TÖ | İTTB/TB | İTTA/TA | NAKİT/ TKVY,14
+C150,2,3,Without_XGBoost,FixedAbl,0.2,0.03,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | DK(Z)/ TÖ | SFVÖK/EFK | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK-EFK/TV | FAVÖK/T.DuranV | NetDönKarı*/MDV* | MDV/TÖ | İTTB/TB | İTTA/TA | NAKİT/ TKVY,14
+C150,2,3,Without_RF,FixedAbl,0.2,0.03,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | DK(Z)/ TÖ | SFVÖK/EFK | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK-EFK/TV | FAVÖK/T.DuranV | NetDönKarı*/MDV* | MDV/TÖ | İTTB/TB | İTTA/TA | NAKİT/ TKVY,14
+C150,2,3,Without_BT,FixedAbl,0.2,0.03,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | DK(Z)/ TÖ | SFVÖK/EFK | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK-EFK/TV | FAVÖK/T.DuranV | NetDönKarı*/MDV* | MDV/TÖ | İTTB/TB | İTTA/TA | NAKİT/ TKVY,14
+C150,2,3,Without_Weight_Constraint,FixedAbl,0.0,0.03,0.002,14,0.9,1.0,EFK/TV | DK(Z)/TK | DK(Z)/ TÖ | SFVÖK/EFK | SFVÖK-EFK/MDV | EFK/H | TY/TÖ | SFVÖK-EFK/TV | FAVÖK/T.DuranV | NetDönKarı*/MDV* | MDV/TÖ | İTTB/TB | İTTA/TA | NAKİT/ TKVY,14
+C150,2,3,Static_Weighted_FixedAlpha,FixedAbl,0.2,0.03,0.002,0,0.9,1.0,,0
+C150,2,3,Static_Weighted_Unconstrained,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,3,Without_Meta_FS,OptAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,3,Without_TabPFN,OptAbl,0.0,0.03,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | DK(Z)/ TÖ | SFVÖK/EFK | SFVÖK-EFK/MDV | EFK/H | TY/TÖ,7
+C150,2,3,Without_XGBoost,OptAbl,0.0,0.03,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | DK(Z)/ TÖ | SFVÖK/EFK | SFVÖK-EFK/MDV | EFK/H | TY/TÖ,7
+C150,2,3,Without_RF,OptAbl,0.0,0.03,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | DK(Z)/ TÖ | SFVÖK/EFK | SFVÖK-EFK/MDV | EFK/H | TY/TÖ,7
+C150,2,3,Without_BT,OptAbl,0.0,0.1,0.002,0,0.9,1.0,,0
+C150,2,3,Without_Weight_Constraint,OptAbl,0.0,0.03,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | DK(Z)/ TÖ | SFVÖK/EFK | SFVÖK-EFK/MDV | EFK/H | TY/TÖ,7
+C150,2,3,Static_Weighted_TunedAlpha,OptAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,4,M18_Hybrid,Primary,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/MDV | EFDG/H | SFVÖK-EFK/TV | MDV/TÖ,7
+C150,2,4,Static_Weighted,Primary,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,4,Without_Meta_FS,FixedAbl,0.0,0.1,0.002,0,0.9,1.0,,0
+C150,2,4,Without_TabPFN,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/MDV | EFDG/H | SFVÖK-EFK/TV | MDV/TÖ,7
+C150,2,4,Without_XGBoost,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/MDV | EFDG/H | SFVÖK-EFK/TV | MDV/TÖ,7
+C150,2,4,Without_RF,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/MDV | EFDG/H | SFVÖK-EFK/TV | MDV/TÖ,7
+C150,2,4,Without_BT,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/MDV | EFDG/H | SFVÖK-EFK/TV | MDV/TÖ,7
+C150,2,4,Without_Weight_Constraint,FixedAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/MDV | EFDG/H | SFVÖK-EFK/TV | MDV/TÖ,7
+C150,2,4,Static_Weighted_FixedAlpha,FixedAbl,0.0,0.1,0.002,0,0.9,1.0,,0
+C150,2,4,Static_Weighted_Unconstrained,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,4,Without_Meta_FS,OptAbl,0.2,0.1,0.002,0,0.9,1.0,,0
+C150,2,4,Without_TabPFN,OptAbl,0.0,0.03,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/MDV | EFDG/H | SFVÖK-EFK/TV | MDV/TÖ,7
+C150,2,4,Without_XGBoost,OptAbl,0.0,0.03,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/MDV | EFDG/H | SFVÖK-EFK/TV | MDV/TÖ,7
+C150,2,4,Without_RF,OptAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/MDV | EFDG/H | SFVÖK-EFK/TV | MDV/TÖ,7
+C150,2,4,Without_BT,OptAbl,0.2,0.03,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/MDV | EFDG/H | SFVÖK-EFK/TV | MDV/TÖ,7
+C150,2,4,Without_Weight_Constraint,OptAbl,0.0,0.1,0.002,7,0.9,1.0,EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | SFVÖK-EFK/MDV | EFDG/H | SFVÖK-EFK/TV | MDV/TÖ,7
+C150,2,4,Static_Weighted_TunedAlpha,OptAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,5,M18_Hybrid,Primary,0.0,0.03,0.002,7,0.9,1.0,NetDönKarı*/MDV* | EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ,7
+C150,2,5,Static_Weighted,Primary,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,5,Without_Meta_FS,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,5,Without_TabPFN,FixedAbl,0.0,0.03,0.002,7,0.9,1.0,NetDönKarı*/MDV* | EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ,7
+C150,2,5,Without_XGBoost,FixedAbl,0.0,0.03,0.002,7,0.9,1.0,NetDönKarı*/MDV* | EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ,7
+C150,2,5,Without_RF,FixedAbl,0.0,0.03,0.002,7,0.9,1.0,NetDönKarı*/MDV* | EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ,7
+C150,2,5,Without_BT,FixedAbl,0.0,0.03,0.002,7,0.9,1.0,NetDönKarı*/MDV* | EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ,7
+C150,2,5,Without_Weight_Constraint,FixedAbl,0.0,0.03,0.002,7,0.9,1.0,NetDönKarı*/MDV* | EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ,7
+C150,2,5,Static_Weighted_FixedAlpha,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,5,Static_Weighted_Unconstrained,FixedAbl,0.0,0.03,0.002,0,0.9,1.0,,0
+C150,2,5,Without_Meta_FS,OptAbl,0.2,0.03,0.002,0,0.9,1.0,,0
+C150,2,5,Without_TabPFN,OptAbl,0.0,0.03,0.002,14,0.9,1.0,NetDönKarı*/MDV* | EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ | SFVÖK/EFK | SFVÖK-EFK/TV | FAVÖK/T.DuranV | SFVÖK-EFK/MDV | MDV/TÖ | İTTB/TB | İTTA/TA,14
+C150,2,5,Without_XGBoost,OptAbl,0.0,0.03,0.002,14,0.9,1.0,NetDönKarı*/MDV* | EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ | SFVÖK/EFK | SFVÖK-EFK/TV | FAVÖK/T.DuranV | SFVÖK-EFK/MDV | MDV/TÖ | İTTB/TB | İTTA/TA,14
+C150,2,5,Without_RF,OptAbl,0.0,0.03,0.002,14,0.9,1.0,NetDönKarı*/MDV* | EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ | SFVÖK/EFK | SFVÖK-EFK/TV | FAVÖK/T.DuranV | SFVÖK-EFK/MDV | MDV/TÖ | İTTB/TB | İTTA/TA,14
+C150,2,5,Without_BT,OptAbl,0.4,0.03,0.002,0,0.9,1.0,,0
+C150,2,5,Without_Weight_Constraint,OptAbl,0.0,0.03,0.002,7,0.9,1.0,NetDönKarı*/MDV* | EFK/TV | DK(Z)/TK | SFDK(Z)/TÖ | DK(Z)/MDV | EFK/H | TY/TÖ,7
+C150,2,5,Static_Weighted_TunedAlpha,OptAbl,0.4,0.03,0.002,0,0.9,1.0,,0

@@ -1,0 +1,9 @@
+Table,Rows,Numeric_Cells,Changed_Numeric_Cells
+S54a_Classif_Perf,28,1288,780
+S54b_Cluster_CIs,35,210,75
+S54d_Calibration,7,154,106
+S55_Paired_Stats,30,330,197
+S56a_Ablation_Fixed,40,1840,1726
+S56b_Ablation_Opt,40,1840,1714
+S57a_WithinPair,28,560,319
+S57b_Intensity,35,210,86

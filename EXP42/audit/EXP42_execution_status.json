@@ -1,0 +1,15 @@
+{
+  "dataset_verified": true,
+  "outer_partitions_verified": 10,
+  "inner_partitions_verified": 20,
+  "company_overlap": 0,
+  "matched_retraining_executed": true,
+  "negative_control_retraining_executed": true,
+  "reference_metrics_recomputed": true,
+  "device": "cuda",
+  "exact_original_environment": false,
+  "raw_KAP_source_audit_completed": false,
+  "primary_450_grouping_resolved": false,
+  "matched_clustered_S54_S55_S57_full_reconstruction": false,
+  "publication_release_approved": false
+}

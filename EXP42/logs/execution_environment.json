@@ -1,0 +1,16 @@
+{
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "tabpfn": "10.3.0",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.2.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.0",
+    "openpyxl": "3.1.5"
+  }
+}

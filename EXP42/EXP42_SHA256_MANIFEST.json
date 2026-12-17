@@ -1,0 +1,177 @@
+[
+  {
+    "file": "code/EXP42_adapted_matched_model.py",
+    "size_bytes": 37071,
+    "sha256": "e71b79ac6b3e0be80ab2cbdd374539a185d52ca8a3e611a0f20ba3ec618a565b"
+  },
+  {
+    "file": "code/EXP42_adapted_negative_control.py",
+    "size_bytes": 25602,
+    "sha256": "07d53035fde4f25c47e206c708bcdcd6db87c38382eccb738672af15e132e35b"
+  },
+  {
+    "file": "code/EXP42_corrected_matched_pair_reproduction.py",
+    "size_bytes": 21297,
+    "sha256": "5d47b133a249972c4055f6e5b31de16a31c04a5b25668b6107637a4bb990b962"
+  },
+  {
+    "file": "results/EXP42_NC1_oof.csv",
+    "size_bytes": 657610,
+    "sha256": "12fdd341ad243ea705811ea181a11641a9c0d386c939e85bede180e3011249b3"
+  },
+  {
+    "file": "results/EXP42_NC1b_oof.csv",
+    "size_bytes": 653372,
+    "sha256": "eb0589f640eb44f2b63b3200482ca16c0a5f4ee8fc6ed8dec0dbb12ad6cb691e"
+  },
+  {
+    "file": "results/EXP42_NC2_oof.csv",
+    "size_bytes": 652634,
+    "sha256": "370d551cdf0550db193f960280676121c8bd5c9d8102ff9bdec03b5e02c71bed"
+  },
+  {
+    "file": "results/EXP42_NC_prediction_comparison.csv",
+    "size_bytes": 3585077,
+    "sha256": "81357c667bd19abe55b3a8110a5bccd28bfbea8cf81f24d8be260d8f4913ed50"
+  },
+  {
+    "file": "results/EXP42_metric_comparison.csv",
+    "size_bytes": 7382,
+    "sha256": "39068b8a1063c2c4916b534cbd76861e46feac2ad767f3d25928bfa85139439e"
+  },
+  {
+    "file": "results/EXP42_model_performance.xlsx",
+    "size_bytes": 329583,
+    "sha256": "2ce525a04ba77954d9c454c6d32819ff95161c59d14f1b22f38fc1457cf3a871"
+  },
+  {
+    "file": "results/EXP42_negative_control_comparison.csv",
+    "size_bytes": 6216,
+    "sha256": "94d661a11c2c31ae39750f3cab4f855c2449018f67715969edfff5a9585acf91"
+  },
+  {
+    "file": "results/EXP42_negative_control_metrics.csv",
+    "size_bytes": 2469,
+    "sha256": "10bfe236200ac12204cbf178780b333659d8af8c78e45a4c49c4cbc5143f1564"
+  },
+  {
+    "file": "results/EXP42_negative_control_oof.csv",
+    "size_bytes": 1963252,
+    "sha256": "7df31a7accfc5469e596b8d436497c2ff2fed23a1237e9be8a06567303b2af4a"
+  },
+  {
+    "file": "results/EXP42_negative_control_statistics.xlsx",
+    "size_bytes": 390738,
+    "sha256": "5e8d32fa2e1ab0af6944d9d06c37685a5cebd8b5a4ecbb129f194382d5574bcc"
+  },
+  {
+    "file": "results/EXP42_prediction_comparison.csv",
+    "size_bytes": 4526837,
+    "sha256": "ee8c2cfd17dcdf2f24dc8e96a34cff12afa3ef023db2f06ca474d35e91e70782"
+  },
+  {
+    "file": "results/EXP42_reproduced_oof.csv",
+    "size_bytes": 2349649,
+    "sha256": "97245e05a052fde8ebde484581a704f6255c026431c3be1c0f67032eee2ca5da"
+  },
+  {
+    "file": "results/within_pair_probability_differences.csv",
+    "size_bytes": 155344,
+    "sha256": "36b043abef9dbff69d8892da9efbf0f497a8ee428cd6905dff62987a20adaf7b"
+  },
+  {
+    "file": "logs/EXP42_execution.log",
+    "size_bytes": 9123,
+    "sha256": "0836239ec16c654cfab19e47265856e01f2c3228416e7c340e23dd772ad98e23"
+  },
+  {
+    "file": "logs/dynamic_gate_weights.csv",
+    "size_bytes": 138203,
+    "sha256": "16bcd0f7da4d681181f91d9ebd8d1d090b5a6966012a5fcd6856b5f588a7b06e"
+  },
+  {
+    "file": "logs/execution_environment.json",
+    "size_bytes": 356,
+    "sha256": "737979b5ef61c94bf2db0c2ef519957d8171486d63ed28524279ce9dfe4e2cb8"
+  },
+  {
+    "file": "logs/runtime_benchmarks.csv",
+    "size_bytes": 2031,
+    "sha256": "8a250a5f2e25adbee32e774d1a634efb94d7e17b6148cbc2611f9595f032040e"
+  },
+  {
+    "file": "logs/selected_configs_and_thresholds.csv",
+    "size_bytes": 20768,
+    "sha256": "6331648bbae76153606d819223b1a01f7cc0ca287512fe05dd684ce210b25f50"
+  },
+  {
+    "file": "figures/EXP42_Calibration.pdf",
+    "size_bytes": 17530,
+    "sha256": "1aefd38f2c6eb4de2d21b69685b34757ae049eece62032f109930691eca4affb"
+  },
+  {
+    "file": "figures/EXP42_Calibration.png",
+    "size_bytes": 337710,
+    "sha256": "d33e2be242c63563211de008acb5ab114874ce639f39da75215a916678168a71"
+  },
+  {
+    "file": "figures/EXP42_PR.pdf",
+    "size_bytes": 28371,
+    "sha256": "be3542476cee6f131372f35227674e8df2d000f28b499ed4e671721316cd36ce"
+  },
+  {
+    "file": "figures/EXP42_PR.png",
+    "size_bytes": 247244,
+    "sha256": "a1a91931930539550f0515adb1eeeb8d6ced08468a8170bacce612efde9e29ac"
+  },
+  {
+    "file": "figures/EXP42_ROC.pdf",
+    "size_bytes": 25048,
+    "sha256": "488212a06796460d7b0a4972125926cb5b733d1f9cc88180c6550abf10da4bc9"
+  },
+  {
+    "file": "figures/EXP42_ROC.png",
+    "size_bytes": 248373,
+    "sha256": "1a5d0bd47c95f0b5118f1613a9d10f67a08fda58f1566729e248888683ecef65"
+  },
+  {
+    "file": "figures/EXP42_Within_Pair.pdf",
+    "size_bytes": 16881,
+    "sha256": "e99989edef5a2c2729a484cfda1875f9e4df8f1483290bf33829c8c47d6550c3"
+  },
+  {
+    "file": "figures/EXP42_Within_Pair.png",
+    "size_bytes": 165357,
+    "sha256": "853b37407cb3636b8286c78bc31515501e1015b96fb5e8e20784fd03e7aa7b63"
+  },
+  {
+    "file": "audit/EXP42_execution_status.json",
+    "size_bytes": 498,
+    "sha256": "59d407b5ea6e9a172f963ef782a3dd4f4eed27c40b328b6d282a29eb66240552"
+  },
+  {
+    "file": "audit/dataset_integrity.json",
+    "size_bytes": 226,
+    "sha256": "1d4afb4fe211bb23dfcca22110ddc4b21b1f5f38c31ed557d0aaf984cc36e5a8"
+  },
+  {
+    "file": "audit/feature_level_correction_audit.csv",
+    "size_bytes": 8536,
+    "sha256": "a0188b642d6532004f8b630c291d67a54635551d832beb01959bb6a654b01db3"
+  },
+  {
+    "file": "audit/locked_partition_integrity.csv",
+    "size_bytes": 813,
+    "sha256": "af065aa48066f8d59af8984a7b4b5718fec5fd6c20398511f2899b3c0983aa9b"
+  },
+  {
+    "file": "audit/negative_control_reference_metrics.csv",
+    "size_bytes": 2714,
+    "sha256": "0c5baa9e16a69441e7838048a034b315aec9f0a73269d85cad404c507b35b45b"
+  },
+  {
+    "file": "audit/reference_metrics_recomputed.csv",
+    "size_bytes": 2723,
+    "sha256": "189f44129b0f952be08bbb7a9a45f1ea2b9912b8d3344c55da110bcc86534cce"
+  }
+]
